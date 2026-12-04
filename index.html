@@ -255,7 +255,7 @@
       }
     }
 
-    /* ================= INTERACTIVE THEME DOWNLOAD BUTTON ================= */
+    /* ================= INTERACTIVE THEME LINK / BUTTON ================= */
     .rahul-tool-btn {
       position: relative;
       display: inline-flex;
@@ -429,7 +429,7 @@
       flex-direction: column;
     }
 
-    #pdfPreviewEmbed {
+    #pdfPreviewFrame {
       width: 100%;
       height: 100%;
       flex: 1;
@@ -525,6 +525,10 @@
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
           <span>Install App</span>
+        </button>
+
+        <button id="adminToggleBtn" onclick="openAdminModal()" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow-lg shadow-cyan-500/20 transition">
+          🔐 Admin Panel
         </button>
       </div>
     </div>
@@ -791,62 +795,50 @@
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Softwares</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
           <div>
-            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+            <a href="https://get.adobe.com/reader/"
+               target="_blank"
+               rel="noopener noreferrer"
                onclick="triggerToolDownloadFeedback(this)"
                class="rahul-tool-btn"
-               title="Download Rahul Exam Tool Extension (ZIP)">
-              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span class="tool-btn-label">RAHUL EXAM TOOL</span>
-              <span class="version-pill">v5.0</span>
-            </a>
-          </div>
-
-          <div>
-            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
-               onclick="triggerToolDownloadFeedback(this)"
-               class="rahul-tool-btn"
-               title="Download Rahul Exam Tool Extension (ZIP)">
+               title="Open Adobe Reader">
               <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
               <span class="tool-btn-label">ADOBE READER</span>
-              <span class="version-pill">v5.0</span>
             </a>
           </div>
 
           <div>
-            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+            <a href="https://www.office.com/"
+               target="_blank"
+               rel="noopener noreferrer"
                onclick="triggerToolDownloadFeedback(this)"
                class="rahul-tool-btn"
-               title="Download Rahul Exam Tool Extension (ZIP)">
+               title="Open Microsoft Office">
               <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
               <span class="tool-btn-label">MICROSOFT OFFICE</span>
-              <span class="version-pill">v5.0</span>
             </a>
           </div>
 
           <div>
-            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+            <a href="https://www.cisco.com/"
+               target="_blank"
+               rel="noopener noreferrer"
                onclick="triggerToolDownloadFeedback(this)"
                class="rahul-tool-btn"
-               title="Download Rahul Exam Tool Extension (ZIP)">
+               title="Open Cisco VPN">
               <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
               <span class="tool-btn-label">CISCO VPN</span>
-              <span class="version-pill">v5.0</span>
             </a>
           </div>
         </div>
@@ -855,7 +847,7 @@
       <!-- Forms Section -->
       <div class="glass-card rounded-xl p-6">
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Forms</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
           <div>
             <a href="javascript:void(0)"
                data-pdf-url="./gd.pdf"
@@ -874,42 +866,6 @@
                onclick="openPdfPreviewModal(this)"
                class="rahul-tool-btn"
                title="Preview & Print EL Form">
-              <span class="tool-btn-label">EL FORM</span>
-            </a>
-          </div>
-
-          <div>
-            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
-               onclick="triggerToolDownloadFeedback(this)"
-               class="rahul-tool-btn"
-               title="Download Rahul Exam Tool Extension (ZIP)">
-              <span class="tool-btn-label">EL FORM</span>
-            </a>
-          </div>
-
-          <div>
-            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
-               onclick="triggerToolDownloadFeedback(this)"
-               class="rahul-tool-btn"
-               title="Download Rahul Exam Tool Extension (ZIP)">
-              <span class="tool-btn-label">EL FORM</span>
-            </a>
-          </div>
-
-          <div>
-            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
-               onclick="triggerToolDownloadFeedback(this)"
-               class="rahul-tool-btn"
-               title="Download Rahul Exam Tool Extension (ZIP)">
-              <span class="tool-btn-label">EL FORM</span>
-            </a>
-          </div>
-
-          <div>
-            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
-               onclick="triggerToolDownloadFeedback(this)"
-               class="rahul-tool-btn"
-               title="Download Rahul Exam Tool Extension (ZIP)">
               <span class="tool-btn-label">EL FORM</span>
             </a>
           </div>
@@ -917,7 +873,52 @@
       </div>
     </div>
 
-    <!-- Data Table -->
+    <!-- Filters (Matched to Sheet Columns: PNO, Name, Rank, Posting District, Posting Unit, Mobile Number) -->
+    <div class="glass-card rounded-xl p-5 no-print">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-semibold text-cyan-300 uppercase tracking-wider">🔍 Data Filters (CCTNS PHONEBOOK)</h3>
+        <button onclick="resetFilters()" class="text-xs text-cyan-400 hover:underline">Reset All Filters</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">SEARCH PNO / NAME / MOBILE</label>
+          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="ENTER PNO, NAME OR MOBILE..."
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">RANK</label>
+          <select id="rankFilter" onchange="applyFilters()"
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <option value="ALL">ALL RANKS</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">POSTING DISTRICT</label>
+          <select id="zoneFilter" onchange="onZoneChange()"
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <option value="ALL">ALL DISTRICTS</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">POSTING UNIT</label>
+          <select id="unitFilter" onchange="applyFilters()"
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <option value="ALL">ALL UNITS</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">MOBILE STATUS</label>
+          <select id="mobileFilter" onchange="applyFilters()"
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <option value="ALL">ALL RECORDS</option>
+            <option value="AVAILABLE">MOBILE AVAILABLE</option>
+            <option value="MISSING">MOBILE MISSING</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table (Matched to Sheet Columns: PNO, Name, Rank, Posting District, Posting Unit, Mobile Number) -->
     <div id="printableArea" class="glass-card rounded-xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -944,14 +945,11 @@
               <th class="py-3 px-4">PNO</th>
               <th class="py-3 px-4">Name</th>
               <th class="py-3 px-4">Rank</th>
-              <th class="py-3 px-4">Assigned Target Zone</th>
+              <th class="py-3 px-4">Posting District</th>
               <th class="py-3 px-4 cursor-pointer hover:text-cyan-400 transition select-none" onclick="toggleSortPostingUnit()">
-                Assigned Target Unit<span id="sortIndicator" class="text-cyan-400">↕️</span>
+                Posting Unit <span id="sortIndicator" class="text-cyan-400">↕️</span>
               </th>
-              <th class="py-3 px-4 text-center">CCTNS Cert.</th>
-              <th class="py-3 px-4 text-center">CCTNS Grade</th>
-              <th class="py-3 px-4 text-center">New Laws Cert.</th>
-              <th class="py-3 px-4 text-center">New Laws Grade</th>
+              <th class="py-3 px-4">Mobile Number</th>
             </tr>
           </thead>
           <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
@@ -960,7 +958,7 @@
     </div>
   </main>
 
- <!-- Interactive PDF Preview Modal -->
+  <!-- Interactive PDF Preview Modal -->
   <div id="pdfPreviewModal" class="pdf-modal-overlay" aria-hidden="true">
     <div class="pdf-modal-window">
       <div class="pdf-modal-header">
@@ -969,7 +967,10 @@
           <h3 id="pdfModalTitle">EL FORM - Preview</h3>
         </div>
         <div class="pdf-modal-actions">
-                    <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
+          <a id="pdfOpenNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="pdf-action-btn" style="background:#0284c7;" title="Open PDF in New Tab">
+            ↗ New Tab
+          </a>
+          <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
             ✕
           </button>
         </div>
@@ -1011,7 +1012,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDpzTkWp7zHodzgI8XeiaS7yI8hhcdQ-ueLvrs3HYI7--Dlrvmn3qfs8uItzYwEMxShw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3yrY4ETTYDhiSW5iKuoEDD5B1K-o08O-0rBIWHBtdJpk2PYC5Y0zbLC27ocp-l0Ls/exec";
     const AUTO_REFRESH_INTERVAL_MS = 120000;
 
     let masterData = [];
@@ -1063,6 +1064,117 @@
       return rawTime;
     }
 
+    function escapeHtmlText(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function escapeHtmlAttr(str) {
+      return escapeHtmlText(str);
+    }
+
+    function getRowName(row) {
+      return String(row["Name"] || row["Nam"] || "").trim();
+    }
+
+    function getRowMobile(row) {
+      return String(row["Mobile Number"] || "").trim();
+    }
+
+    function populateFilterOptions() {
+      const rankSelect = document.getElementById("rankFilter");
+      const zoneSelect = document.getElementById("zoneFilter");
+
+      const currentRank = rankSelect ? rankSelect.value : "ALL";
+      const currentZone = zoneSelect ? zoneSelect.value : "ALL";
+      const currentUnit = document.getElementById("unitFilter")?.value || "ALL";
+
+      if (rankSelect) {
+        const ranks = [...new Set(masterData.map(r => String(r["Rank"] || "").trim()).filter(Boolean))].sort();
+        rankSelect.innerHTML = `<option value="ALL">ALL RANKS</option>` +
+          ranks.map(rk => `<option value="${escapeHtmlAttr(rk)}">${escapeHtmlText(rk)}</option>`).join("");
+        rankSelect.value = ranks.includes(currentRank) ? currentRank : "ALL";
+      }
+
+      if (zoneSelect) {
+        const zones = [...new Set(masterData.map(r => String(r["Posting District"] || "").trim()).filter(Boolean))].sort();
+        zoneSelect.innerHTML = `<option value="ALL">ALL DISTRICTS</option>` +
+          zones.map(zn => `<option value="${escapeHtmlAttr(zn)}">${escapeHtmlText(zn)}</option>`).join("");
+        zoneSelect.value = zones.includes(currentZone) ? currentZone : "ALL";
+      }
+
+      populateUnitOptions(zoneSelect ? zoneSelect.value : "ALL", currentUnit);
+    }
+
+    function populateUnitOptions(selectedZone = "ALL", preferredUnit = "ALL") {
+      const unitSelect = document.getElementById("unitFilter");
+      if (!unitSelect) return;
+
+      const sourceRows = (!selectedZone || selectedZone === "ALL")
+        ? masterData
+        : masterData.filter(r => String(r["Posting District"] || "").trim() === selectedZone);
+
+      const units = [...new Set(sourceRows.map(r => String(r["Posting Unit"] || "").trim()).filter(Boolean))].sort();
+      unitSelect.innerHTML = `<option value="ALL">ALL UNITS</option>` +
+        units.map(u => `<option value="${escapeHtmlAttr(u)}">${escapeHtmlText(u)}</option>`).join("");
+
+      unitSelect.value = units.includes(preferredUnit) ? preferredUnit : "ALL";
+    }
+
+    function onZoneChange() {
+      const zoneVal = document.getElementById("zoneFilter")?.value || "ALL";
+      populateUnitOptions(zoneVal, "ALL");
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+      const rankVal = document.getElementById("rankFilter")?.value || "ALL";
+      const zoneVal = document.getElementById("zoneFilter")?.value || "ALL";
+      const unitVal = document.getElementById("unitFilter")?.value || "ALL";
+      const mobileVal = document.getElementById("mobileFilter")?.value || "ALL";
+
+      filteredData = masterData.filter(row => {
+        const pno = String(row["PNO"] || "").toLowerCase();
+        const name = getRowName(row).toLowerCase();
+        const mobile = getRowMobile(row).toLowerCase();
+        const rank = String(row["Rank"] || "").trim();
+        const zone = String(row["Posting District"] || "").trim();
+        const unit = String(row["Posting Unit"] || "").trim();
+
+        if (query && !pno.includes(query) && !name.includes(query) && !mobile.includes(query)) return false;
+        if (rankVal !== "ALL" && rank !== rankVal) return false;
+        if (zoneVal !== "ALL" && zone !== zoneVal) return false;
+        if (unitVal !== "ALL" && unit !== unitVal) return false;
+
+        if (mobileVal === "AVAILABLE" && (!mobile || mobile === "-" || mobile.toLowerCase() === "n/a")) return false;
+        if (mobileVal === "MISSING" && mobile && mobile !== "-" && mobile.toLowerCase() !== "n/a") return false;
+
+        return true;
+      });
+
+      currentPage = 1;
+      renderTable();
+    }
+
+    function resetFilters() {
+      const searchEl = document.getElementById("searchInput");
+      const rankEl = document.getElementById("rankFilter");
+      const zoneEl = document.getElementById("zoneFilter");
+      const mobileEl = document.getElementById("mobileFilter");
+
+      if (searchEl) searchEl.value = "";
+      if (rankEl) rankEl.value = "ALL";
+      if (zoneEl) zoneEl.value = "ALL";
+      if (mobileEl) mobileEl.value = "ALL";
+
+      populateUnitOptions("ALL", "ALL");
+      filteredData = [...masterData];
+      currentPage = 1;
+      renderTable();
+    }
+
     async function fetchLiveCloudData(isAuto = false) {
       if (isFetchingCloud) return;
       isFetchingCloud = true;
@@ -1095,9 +1207,8 @@
           badge.className = "text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
           badge.textContent = `● Last Updated: ${formattedTime}`;
 
-          filteredData = [...masterData];
-          currentPage = 1;
-          renderTable();
+          populateFilterOptions();
+          applyFilters();
         } else {
           throw new Error(data.message || "Failed to load data");
         }
@@ -1115,8 +1226,8 @@
 
     function toggleSortPostingUnit() {
       filteredData.sort((a, b) => {
-        let unitA = String(a["Posting Unit"] || "").trim().toLowerCase();
-        let unitB = String(b["Posting Unit"] || "").trim().toLowerCase();
+        const unitA = String(a["Posting Unit"] || "").trim().toLowerCase();
+        const unitB = String(b["Posting Unit"] || "").trim().toLowerCase();
 
         if (unitA < unitB) return isUnitAscending ? -1 : 1;
         if (unitA > unitB) return isUnitAscending ? 1 : -1;
@@ -1147,7 +1258,7 @@
       document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
 
       if (pageRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">कोई डेटा उपलब्ध नहीं है।</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">कोई डेटा उपलब्ध नहीं है।</td></tr>`;
         return;
       }
 
@@ -1155,44 +1266,16 @@
 
       tbody.innerHTML = pageRows.map((r, index) => {
         const srNo = start + index + 1;
+        const nameVal = getRowName(r);
+        const mobileVal = getRowMobile(r);
 
-        const cctnsCertVal = String(r["CCTNS Certified"] || "No").trim();
-        const cctnsCertBadge = cctnsCertVal === "Yes"
-          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Yes</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">No</span>`;
-
-        const nlCertVal = String(r["New Laws Certified"] || "No").trim();
-        const nlCertBadge = nlCertVal === "Yes" || nlCertVal.toLowerCase() === "yes"
-          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Yes</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">${nlCertVal}</span>`;
-
-        function getGradeBadge(gradeVal) {
-          let g = String(gradeVal || "-").trim().toUpperCase();
-          if (g === "" || g === "N/A" || g === "NULL" || g === "-") g = "PENDING";
-
-          let styleClass = "text-red-300 bg-red-500/15 border-red-500/30";
-          if (g === "AA") {
-            styleClass = "text-emerald-300 bg-emerald-500/15 border-emerald-500/30";
-          } else if (g === "A") {
-            styleClass = "text-blue-300 bg-blue-500/15 border-blue-500/30";
-          } else if (g === "B") {
-            styleClass = "text-yellow-300 bg-yellow-500/15 border-yellow-500/30";
-          } else if (g === "C") {
-            styleClass = "text-orange-300 bg-orange-500/15 border-orange-500/30";
-          }
-          return `<span class="px-2 py-0.5 rounded border font-bold ${styleClass}">${g}</span>`;
-        }
-
-        const cctnsGradeBadge = getGradeBadge(r["CCTNS Best Grade"]);
-        const nlGradeBadge = getGradeBadge(r["New Laws Best Grade"]);
-
-        let postingUnitCell = `<span class="text-slate-300">${r["Posting Unit"] || "N/A"}</span>`;
+        let postingUnitCell = `<span class="text-slate-300">${escapeHtmlText(r["Posting Unit"] || "N/A")}</span>`;
         if (isEditingAllowed) {
           postingUnitCell = `
             <div class="flex items-center gap-1.5">
-              <input type="text" id="unit-input-${r["PNO"]}" value="${r["Posting Unit"] || ""}"
+              <input type="text" id="unit-input-${escapeHtmlAttr(r["PNO"])}" value="${escapeHtmlAttr(r["Posting Unit"] || "")}"
                 class="w-32 px-2 py-1 bg-slate-900 border border-cyan-500/50 rounded text-white text-xs focus:outline-none focus:border-cyan-400" />
-              <button onclick="saveSingleUnit('${r["PNO"]}')" title="Google Sheet में सेव करें"
+              <button onclick="saveSingleUnit('${escapeHtmlAttr(r["PNO"])}')" title="Google Sheet में सेव करें"
                 class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs transition shadow font-bold">
                 ✔️
               </button>
@@ -1200,18 +1283,19 @@
           `;
         }
 
+        const mobileCell = mobileVal
+          ? `<a href="tel:${escapeHtmlAttr(mobileVal)}" class="font-mono text-emerald-300 hover:underline">${escapeHtmlText(mobileVal)}</a>`
+          : `<span class="text-slate-500 italic">-</span>`;
+
         return `
           <tr class="hover:bg-slate-800/50 transition">
             <td class="py-2.5 px-4 font-mono text-cyan-400 font-bold">${srNo}</td>
-            <td class="py-2.5 px-4 font-mono text-cyan-300">${r["PNO"]}</td>
-            <td class="py-2.5 px-4 font-medium text-white">${r["Name"]}</td>
-            <td class="py-2.5 px-4 text-slate-300">${r["Rank"]}</td>
-            <td class="py-2.5 px-4 text-slate-400">${r["Posting District"]}</td>
+            <td class="py-2.5 px-4 font-mono text-cyan-300">${escapeHtmlText(r["PNO"] || "")}</td>
+            <td class="py-2.5 px-4 font-medium text-white">${escapeHtmlText(nameVal)}</td>
+            <td class="py-2.5 px-4 text-slate-300">${escapeHtmlText(r["Rank"] || "")}</td>
+            <td class="py-2.5 px-4 text-slate-400">${escapeHtmlText(r["Posting District"] || "")}</td>
             <td class="py-2.5 px-4">${postingUnitCell}</td>
-            <td class="py-2.5 px-4 text-center">${cctnsCertBadge}</td>
-            <td class="py-2.5 px-4 text-center">${cctnsGradeBadge}</td>
-            <td class="py-2.5 px-4 text-center">${nlCertBadge}</td>
-            <td class="py-2.5 px-4 text-center">${nlGradeBadge}</td>
+            <td class="py-2.5 px-4 font-mono">${mobileCell}</td>
           </tr>
         `;
       }).join("");
@@ -1244,7 +1328,8 @@
           if (found) {
             found["Posting Unit"] = newUnitValue;
           }
-          renderTable();
+          populateFilterOptions();
+          applyFilters();
         } else {
           alert(`❌ त्रुटि: ${result.message}`);
           inputEl.disabled = false;
@@ -1266,15 +1351,12 @@
       tbody.innerHTML = filteredData.map((r, index) => `
         <tr style="border-bottom: 1px solid #cbd5e1; color: #000000 !important; background-color: #ffffff !important;">
           <td style="padding: 6px 8px; font-weight: bold;">${index + 1}</td>
-          <td style="padding: 6px 8px; font-family: monospace;">${r["PNO"]}</td>
-          <td style="padding: 6px 8px; font-weight: 500;">${r["Name"]}</td>
-          <td style="padding: 6px 8px;">${r["Rank"]}</td>
-          <td style="padding: 6px 8px;">${r["Posting District"]}</td>
-          <td style="padding: 6px 8px;">${r["Posting Unit"] || "N/A"}</td>
-          <td style="padding: 6px 8px; text-align: center;">${r["CCTNS Certified"]}</td>
-          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${r["CCTNS Best Grade"] || "-"}</td>
-          <td style="padding: 6px 8px; text-align: center;">${r["New Laws Certified"]}</td>
-          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${r["New Laws Best Grade"] || "-"}</td>
+          <td style="padding: 6px 8px; font-family: monospace;">${escapeHtmlText(r["PNO"] || "")}</td>
+          <td style="padding: 6px 8px; font-weight: 500;">${escapeHtmlText(getRowName(r))}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(r["Rank"] || "")}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(r["Posting District"] || "")}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(r["Posting Unit"] || "N/A")}</td>
+          <td style="padding: 6px 8px; font-family: monospace;">${escapeHtmlText(getRowMobile(r) || "-")}</td>
         </tr>
       `).join("");
 
@@ -1288,6 +1370,15 @@
     function changePage(delta) {
       currentPage += delta;
       renderTable();
+    }
+
+    function openAdminModal() {
+      if (adminCreds) {
+        document.getElementById("adminPanelBar").classList.toggle("hidden");
+        return;
+      }
+      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("adminModal").classList.remove("hidden");
     }
 
     function closeAdminModal() {
@@ -1317,6 +1408,11 @@
           adminCreds = { username, password };
           closeAdminModal();
           document.getElementById("adminPanelBar").classList.remove("hidden");
+          const toggleBtn = document.getElementById("adminToggleBtn");
+          if (toggleBtn) {
+            toggleBtn.textContent = "⚙️ Admin Controls";
+            toggleBtn.classList.replace("bg-cyan-600", "bg-amber-600");
+          }
           renderTable();
         } else {
           errEl.textContent = `❌ ${data.message || "गलत Username या Password!"}`;
@@ -1334,6 +1430,11 @@
     function logoutAdmin() {
       adminCreds = null;
       document.getElementById("adminPanelBar").classList.add("hidden");
+      const toggleBtn = document.getElementById("adminToggleBtn");
+      if (toggleBtn) {
+        toggleBtn.textContent = "🔐 Admin Panel";
+        toggleBtn.classList.replace("bg-amber-600", "bg-cyan-600");
+      }
       renderTable();
     }
   </script>
@@ -1393,67 +1494,67 @@
       }, 2000);
     }
 
-let pdfLoaderTimer = null;
+    let pdfLoaderTimer = null;
 
-function openPdfPreviewModal(btnElement) {
-  const rawUrl = btnElement ? btnElement.getAttribute("data-pdf-url") : "";
-  const docTitle = (btnElement && btnElement.getAttribute("data-doc-title")) || "Document Preview";
+    function openPdfPreviewModal(btnElement) {
+      const rawUrl = btnElement ? btnElement.getAttribute("data-pdf-url") : "";
+      const docTitle = (btnElement && btnElement.getAttribute("data-doc-title")) || "Document Preview";
 
-  if (!rawUrl || !rawUrl.trim()) {
-    alert("PDF फाइल का लिंक सेट नहीं है!");
-    return;
-  }
+      if (!rawUrl || !rawUrl.trim()) {
+        alert("PDF फाइल का लिंक सेट नहीं है!");
+        return;
+      }
 
-  const pdfUrl = rawUrl.trim();
-  const modal = document.getElementById("pdfPreviewModal");
-  const frameEl = document.getElementById("pdfPreviewFrame");
-  const loader = document.getElementById("pdfLoader");
-  const titleEl = document.getElementById("pdfModalTitle");
-  const newTabLink = document.getElementById("pdfOpenNewTabLink");
+      const pdfUrl = rawUrl.trim();
+      const modal = document.getElementById("pdfPreviewModal");
+      const frameEl = document.getElementById("pdfPreviewFrame");
+      const loader = document.getElementById("pdfLoader");
+      const titleEl = document.getElementById("pdfModalTitle");
+      const newTabLink = document.getElementById("pdfOpenNewTabLink");
 
-  if (!modal || !frameEl) return;
+      if (!modal || !frameEl) return;
 
-  if (titleEl) titleEl.textContent = docTitle;
-  if (newTabLink) newTabLink.href = pdfUrl;
-  if (loader) loader.style.display = "flex";
+      if (titleEl) titleEl.textContent = docTitle;
+      if (newTabLink) newTabLink.href = pdfUrl;
+      if (loader) loader.style.display = "flex";
 
-  clearTimeout(pdfLoaderTimer);
+      clearTimeout(pdfLoaderTimer);
 
-  const targetSrc = pdfUrl.includes("#") ? pdfUrl : `${pdfUrl}#toolbar=1&navpanes=0`;
-  frameEl.src = "about:blank";
+      const targetSrc = pdfUrl.includes("#") ? pdfUrl : `${pdfUrl}#toolbar=1&navpanes=0`;
+      frameEl.src = "about:blank";
 
-  requestAnimationFrame(() => {
-    frameEl.src = targetSrc;
-  });
+      requestAnimationFrame(() => {
+        frameEl.src = targetSrc;
+      });
 
-  frameEl.onload = function () {
-    clearTimeout(pdfLoaderTimer);
-    if (loader) loader.style.display = "none";
-  };
+      frameEl.onload = function () {
+        clearTimeout(pdfLoaderTimer);
+        if (loader) loader.style.display = "none";
+      };
 
-  pdfLoaderTimer = setTimeout(function () {
-    if (loader) loader.style.display = "none";
-  }, 1500);
+      pdfLoaderTimer = setTimeout(function () {
+        if (loader) loader.style.display = "none";
+      }, 1500);
 
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
 
-function closePdfPreviewModal() {
-  const modal = document.getElementById("pdfPreviewModal");
-  const frameEl = document.getElementById("pdfPreviewFrame");
+    function closePdfPreviewModal() {
+      const modal = document.getElementById("pdfPreviewModal");
+      const frameEl = document.getElementById("pdfPreviewFrame");
 
-  clearTimeout(pdfLoaderTimer);
-  if (modal) {
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-  }
-  if (frameEl) {
-    frameEl.src = "about:blank";
-  }
-  document.body.style.overflow = "";
-}
+      clearTimeout(pdfLoaderTimer);
+      if (modal) {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+      }
+      if (frameEl) {
+        frameEl.src = "about:blank";
+      }
+      document.body.style.overflow = "";
+    }
   </script>
 </body>
 </html>
