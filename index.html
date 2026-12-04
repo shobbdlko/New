@@ -417,12 +417,6 @@
       transition: all 0.2s ease;
     }
 
-    .print-btn { background: #0284c7; }
-    .print-btn:hover { background: #0369a1; }
-
-    .download-btn { background: #16a34a; }
-    .download-btn:hover { background: #15803d; }
-
     .close-btn { background: #ef4444; padding: 7px 11px; }
     .close-btn:hover { background: #dc2626; }
 
@@ -454,21 +448,6 @@
       font-size: 15px;
       pointer-events: none;
       z-index: 1;
-    }
-
-    .pdf-fallback-box {
-      position: absolute;
-      inset: 0;
-      background: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 20px;
-      text-align: center;
-      z-index: 2;
     }
   </style>
 </head>
@@ -624,7 +603,6 @@
           </a>
         </div>
 
-        <!-- Group 2 -->
         <div>
           <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">HELP DESK</p>
@@ -685,7 +663,6 @@
           </a>
         </div>
 
-        <!-- Group 3 -->
         <div>
           <a href="https://ts.uppolice.gov.in/fcr/Login.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">FCR</p>
@@ -746,7 +723,6 @@
           </a>
         </div>
 
-        <!-- Group 4 -->
         <div>
           <a href="https://up.cmdashboard.nic.in/login.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">DARPAN</p>
@@ -881,25 +857,25 @@
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Forms</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
           <div>
-                   <a href="javascript:void(0)"
-   data-pdf-url="./gd.pdf"
-   data-doc-title="EL FORM - Preview"
-   onclick="openPdfPreviewModal(this)"
-   class="rahul-tool-btn"
-   title="Preview & Print EL Form">
-  <span class="tool-btn-label">EL FORM</span>
-</a>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
           </div>
 
           <div>
             <a href="javascript:void(0)"
-   data-pdf-url="./gd.pdf"
-   data-doc-title="EL FORM - Preview"
-   onclick="openPdfPreviewModal(this)"
-   class="rahul-tool-btn"
-   title="Preview & Print EL Form">
-  <span class="tool-btn-label">EL FORM</span>
-</a>
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
           </div>
 
           <div>
@@ -978,13 +954,13 @@
               <th class="py-3 px-4 text-center">New Laws Grade</th>
             </tr>
           </thead>
-         <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
+          <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
         </table>
       </div>
     </div>
   </main>
 
-  <!-- Interactive PDF Preview Modal -->
+ <!-- Interactive PDF Preview Modal -->
   <div id="pdfPreviewModal" class="pdf-modal-overlay" aria-hidden="true">
     <div class="pdf-modal-window">
       <div class="pdf-modal-header">
@@ -993,7 +969,7 @@
           <h3 id="pdfModalTitle">EL FORM - Preview</h3>
         </div>
         <div class="pdf-modal-actions">
-          <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
+                    <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
             ✕
           </button>
         </div>
@@ -1001,7 +977,7 @@
 
       <div class="pdf-modal-body">
         <div id="pdfLoader" class="pdf-loader">लोड हो रहा है... (Loading PDF Preview...)</div>
-        <embed id="pdfPreviewEmbed" src="" type="application/pdf" />
+        <iframe id="pdfPreviewFrame" src="" title="PDF Preview" style="width:100%;height:100%;flex:1;display:block;background:#ffffff;border:none;"></iframe>
       </div>
     </div>
   </div>
@@ -1417,32 +1393,46 @@
       }, 2000);
     }
 
-function openPdfPreviewModal(btnElement) {
-  const rawUrl = btnElement.getAttribute("data-pdf-url");
-  const docTitle = btnElement.getAttribute("data-doc-title") || "Document Preview";
+let pdfLoaderTimer = null;
 
-  if (!rawUrl) {
+function openPdfPreviewModal(btnElement) {
+  const rawUrl = btnElement ? btnElement.getAttribute("data-pdf-url") : "";
+  const docTitle = (btnElement && btnElement.getAttribute("data-doc-title")) || "Document Preview";
+
+  if (!rawUrl || !rawUrl.trim()) {
     alert("PDF फाइल का लिंक सेट नहीं है!");
     return;
   }
 
   const pdfUrl = rawUrl.trim();
   const modal = document.getElementById("pdfPreviewModal");
-  const embedEl = document.getElementById("pdfPreviewEmbed");
+  const frameEl = document.getElementById("pdfPreviewFrame");
   const loader = document.getElementById("pdfLoader");
   const titleEl = document.getElementById("pdfModalTitle");
+  const newTabLink = document.getElementById("pdfOpenNewTabLink");
 
-  titleEl.textContent = docTitle;
-  loader.style.display = "flex";
+  if (!modal || !frameEl) return;
 
-  embedEl.onload = function () {
-    loader.style.display = "none";
+  if (titleEl) titleEl.textContent = docTitle;
+  if (newTabLink) newTabLink.href = pdfUrl;
+  if (loader) loader.style.display = "flex";
+
+  clearTimeout(pdfLoaderTimer);
+
+  const targetSrc = pdfUrl.includes("#") ? pdfUrl : `${pdfUrl}#toolbar=1&navpanes=0`;
+  frameEl.src = "about:blank";
+
+  requestAnimationFrame(() => {
+    frameEl.src = targetSrc;
+  });
+
+  frameEl.onload = function () {
+    clearTimeout(pdfLoaderTimer);
+    if (loader) loader.style.display = "none";
   };
 
-  embedEl.src = pdfUrl.includes("#") ? pdfUrl : pdfUrl + "#toolbar=0&navpanes=0";
-
-  setTimeout(function () {
-    loader.style.display = "none";
+  pdfLoaderTimer = setTimeout(function () {
+    if (loader) loader.style.display = "none";
   }, 1500);
 
   modal.classList.add("active");
@@ -1452,11 +1442,16 @@ function openPdfPreviewModal(btnElement) {
 
 function closePdfPreviewModal() {
   const modal = document.getElementById("pdfPreviewModal");
-  const embedEl = document.getElementById("pdfPreviewEmbed");
+  const frameEl = document.getElementById("pdfPreviewFrame");
 
-  modal.classList.remove("active");
-  modal.setAttribute("aria-hidden", "true");
-  embedEl.src = "";
+  clearTimeout(pdfLoaderTimer);
+  if (modal) {
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+  }
+  if (frameEl) {
+    frameEl.src = "about:blank";
+  }
   document.body.style.overflow = "";
 }
   </script>
