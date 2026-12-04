@@ -882,7 +882,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
           <div>
                    <a href="javascript:void(0)"
-   data-pdf-url="./gd.pdf"
+   data-pdf-url="https://github.com/shobbdlko/NEW/gd.pdf"
    data-doc-title="EL FORM - Preview"
    onclick="openPdfPreviewModal(this)"
    class="rahul-tool-btn"
@@ -893,7 +893,7 @@
 
           <div>
             <a href="javascript:void(0)"
-   data-pdf-url="./gd.pdf"
+   data-pdf-url="https://github.com/shobbdlko/NEW/gd.pdf"
    data-doc-title="EL FORM - Preview"
    onclick="openPdfPreviewModal(this)"
    class="rahul-tool-btn"
@@ -978,7 +978,7 @@
               <th class="py-3 px-4 text-center">New Laws Grade</th>
             </tr>
           </thead>
-          <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
+         <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
         </table>
       </div>
     </div>
@@ -993,12 +993,6 @@
           <h3 id="pdfModalTitle">EL FORM - Preview</h3>
         </div>
         <div class="pdf-modal-actions">
-          <button type="button" onclick="printPreviewPdf()" class="pdf-action-btn print-btn" title="Print PDF">
-            🖨️ Print
-          </button>
-          <a id="pdfModalDownloadLink" href="#" download class="pdf-action-btn download-btn" title="Download PDF">
-            ⬇️ Download
-          </a>
           <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
             ✕
           </button>
@@ -1008,12 +1002,6 @@
       <div class="pdf-modal-body">
         <div id="pdfLoader" class="pdf-loader">लोड हो रहा है... (Loading PDF Preview...)</div>
         <embed id="pdfPreviewEmbed" src="" type="application/pdf" />
-        <div id="pdfFallbackBox" class="pdf-fallback-box" style="display: none;">
-          <p>इस ब्राउज़र या सर्वर नीति के कारण इन-विंडो प्रिव्यू नहीं खुल पा रहा है।</p>
-          <a id="pdfDirectOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="pdf-action-btn print-btn">
-            ↗ नए टैब में PDF खोलें
-          </a>
-        </div>
       </div>
     </div>
   </div>
@@ -1429,8 +1417,6 @@
       }, 2000);
     }
 
-let currentPdfUrl = "";
-
 function openPdfPreviewModal(btnElement) {
   const rawUrl = btnElement.getAttribute("data-pdf-url");
   const docTitle = btnElement.getAttribute("data-doc-title") || "Document Preview";
@@ -1441,23 +1427,19 @@ function openPdfPreviewModal(btnElement) {
   }
 
   const pdfUrl = rawUrl.trim();
-  currentPdfUrl = pdfUrl;
-
   const modal = document.getElementById("pdfPreviewModal");
   const embedEl = document.getElementById("pdfPreviewEmbed");
   const loader = document.getElementById("pdfLoader");
   const titleEl = document.getElementById("pdfModalTitle");
-  const downloadLink = document.getElementById("pdfModalDownloadLink");
 
   titleEl.textContent = docTitle;
-  downloadLink.href = pdfUrl;
   loader.style.display = "flex";
 
   embedEl.onload = function () {
     loader.style.display = "none";
   };
 
-  embedEl.src = pdfUrl.includes("#") ? pdfUrl : pdfUrl + "#toolbar=1&navpanes=0";
+  embedEl.src = pdfUrl.includes("#") ? pdfUrl : pdfUrl + "#toolbar=0&navpanes=0";
 
   setTimeout(function () {
     loader.style.display = "none";
@@ -1476,18 +1458,6 @@ function closePdfPreviewModal() {
   modal.setAttribute("aria-hidden", "true");
   embedEl.src = "";
   document.body.style.overflow = "";
-}
-
-function printPreviewPdf() {
-  const embedEl = document.getElementById("pdfPreviewEmbed");
-  try {
-    embedEl.focus();
-    if (embedEl.contentWindow) {
-      embedEl.contentWindow.print();
-    }
-  } catch (e) {
-    console.warn("Embedded PDF print error:", e);
-  }
 }
   </script>
 </body>
