@@ -793,7 +793,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
       <div class="glass-card rounded-xl p-5">
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Softwares</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
           <div>
             <a href="https://get.adobe.com/reader/"
                target="_blank"
@@ -826,28 +826,45 @@
             </a>
           </div>
 
-          <div>
-            <a href="https://www.cisco.com/"
+             <div>
+            <a href="https://www.office.com/"
                target="_blank"
                rel="noopener noreferrer"
                onclick="triggerToolDownloadFeedback(this)"
                class="rahul-tool-btn"
-               title="Open Cisco VPN">
+               title="Open Microsoft Office">
               <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span class="tool-btn-label">CISCO VPN</span>
+              <span class="tool-btn-label">MICROSOFT OFFICE</span>
             </a>
           </div>
+ <div>
+            <a href="https://get.adobe.com/reader/"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Open Adobe Reader">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">ADOBE READER</span>
+            </a>
+          </div>
+
+
         </div>
       </div>
 
       <!-- Forms Section -->
       <div class="glass-card rounded-xl p-6">
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Forms</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
           <div>
             <a href="javascript:void(0)"
                data-pdf-url="./gd.pdf"
@@ -859,6 +876,38 @@
             </a>
           </div>
 
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
           <div>
             <a href="javascript:void(0)"
                data-pdf-url="./gd.pdf"
@@ -876,7 +925,7 @@
     <!-- Filters (Matched to Sheet Columns: PNO, Name, Rank, Posting District, Posting Unit, Mobile Number) -->
     <div class="glass-card rounded-xl p-5 no-print">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-semibold text-cyan-300 uppercase tracking-wider">🔍 Data Filters (CCTNS PHONEBOOK)</h3>
+        <h3 class="text-sm font-semibold text-cyan-300 uppercase tracking-wider">🔍 CCTNS PHONEBOOK</h3>
         <button onclick="resetFilters()" class="text-xs text-cyan-400 hover:underline">Reset All Filters</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -967,10 +1016,7 @@
           <h3 id="pdfModalTitle">EL FORM - Preview</h3>
         </div>
         <div class="pdf-modal-actions">
-          <a id="pdfOpenNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="pdf-action-btn" style="background:#0284c7;" title="Open PDF in New Tab">
-            ↗ New Tab
-          </a>
-          <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
+                    <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
             ✕
           </button>
         </div>
