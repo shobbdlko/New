@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- PWA Manifest & iOS Support -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-1.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CCTNS Training" />
+  <title>CCTNS Training Analytics Dashboard | Commissionerate Lucknow</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
+    .brand-font { font-family: 'Orbitron', sans-serif; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+    /* ================= PWA SPLASH SCREEN ================= */
+    #appSplash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #111c33 0%, #0b1120 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #appSplash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo-wrap {
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      animation: iconPulse 1.4s ease-in-out infinite;
+    }
+
+    .splash-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    .splash-title {
+      font-family: 'Orbitron', sans-serif;
+      color: #f8fafc;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 20px 0 6px;
+      letter-spacing: 0.6px;
+      text-align: center;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .splash-subtitle {
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 500;
+      margin: 0 0 22px;
+      letter-spacing: 0.4px;
+      text-align: center;
+      animation: fadeUp 0.5s ease 0.15s forwards;
+    }
+
+    .splash-loader {
+      width: 170px;
+      height: 4px;
+      background: rgba(56, 189, 248, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .splash-loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 99px;
+      animation: loadProgress 1.35s ease-in-out forwards;
+    }
+
+    /* ================= PWA INSTALL BUTTON & OVERLAY ================= */
+    .btn-install-animated {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: #0284c7;
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      animation: pulseGlow 2s infinite;
+      transition: background 0.2s ease;
+    }
+
+    .btn-install-animated:hover {
+      background: #0369a1;
+    }
+
+    #installOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #installOverlay.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .install-card {
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 28px 36px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transform: scale(0.8);
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .checkmark {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+    }
+
+    .checkmark-circle {
+      stroke: #22c55e;
+      stroke-width: 3;
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+
+    .checkmark-check {
+      stroke: #22c55e;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
+    }
+
+    @keyframes iconPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(56, 189, 248, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+      70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    @keyframes fadeUp {
+      0% { transform: translateY(6px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes popIn {
+      to { transform: scale(1); }
+    }
+
+    @keyframes stroke {
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableArea, #printableArea * { visibility: visible; }
+      #printableArea {
+        position: absolute; left: 0; top: 0; width: 100%;
+        background-color: #ffffff !important; color: #000000 !important; padding: 10px;
+      }
+      #printableArea th {
+        background-color: #f1f5f9 !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .no-print { display: none !important; }
+    }
+
+    .install-app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .install-app-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-1px);
+    }
+
+    @media print {
+      .install-app-btn {
+        display: none !important;
+      }
+    }
+
+    /* ================= INTERACTIVE THEME DOWNLOAD BUTTON ================= */
+    .rahul-tool-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(15, 23, 42, 0.92));
+      color: #e0f2fe;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .rahul-tool-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(56, 189, 248, 0.35),
+        transparent
+      );
+      transition: left 0.55s ease;
+    }
+
+    .rahul-tool-btn:hover::before {
+      left: 140%;
+    }
+
+    .rahul-tool-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.75), rgba(15, 23, 42, 0.95));
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .rahul-tool-btn:active {
+      transform: scale(0.97);
+    }
+
+    .rahul-tool-btn .dl-icon {
+      color: #38bdf8;
+      transition: transform 0.25s ease;
+    }
+
+    .rahul-tool-btn:hover .dl-icon {
+      transform: translateY(2px);
+      color: #ffffff;
+    }
+
+    .rahul-tool-btn .version-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .rahul-tool-btn.downloading {
+      border-color: #22c55e;
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
+    }
+
+    /* ================= PDF PREVIEW MODAL ================= */
+    .pdf-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 10, 20, 0.85);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .pdf-modal-overlay.active {
+      display: flex;
+    }
+
+    .pdf-modal-window {
+      width: 100%;
+      max-width: 960px;
+      height: 90vh;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .pdf-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      color: #f8fafc;
+      gap: 10px;
+    }
+
+    .pdf-modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pdf-status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .pdf-modal-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .pdf-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-action-btn {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .print-btn { background: #0284c7; }
+    .print-btn:hover { background: #0369a1; }
+
+    .download-btn { background: #16a34a; }
+    .download-btn:hover { background: #15803d; }
+
+    .close-btn { background: #ef4444; padding: 7px 11px; }
+    .close-btn:hover { background: #dc2626; }
+
+    .pdf-modal-body {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #334155;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #pdfPreviewEmbed {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      display: block;
+      background: #ffffff;
+      border: none;
+    }
+
+    .pdf-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+      font-size: 15px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .pdf-fallback-box {
+      position: absolute;
+      inset: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1. PWA SPLASH SCREEN -->
+  <div id="appSplash">
+    <div class="splash-logo-wrap">
+      <img src="icon-1.png" alt="iGOT Dashboard Logo">
+    </div>
+    <h2 class="splash-title">CCTNS Training Analytics</h2>
+    <p class="splash-subtitle">Commissionerate Lucknow</p>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- 2. PWA INSTALL SUCCESS OVERLAY (Dark Theme) -->
+  <div id="installOverlay">
+    <div class="install-card">
+      <svg class="checkmark" viewBox="0 0 52 52">
+        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+      </svg>
+      <h3 style="margin: 0 0 6px; color: #f8fafc; font-family: 'Orbitron', sans-serif; font-size: 16px;">App Installed!</h3>
+      <p style="margin: 0; color: #94a3b8; font-size: 13px;">
+        CCTNS Analytics Dashboard ab aapki Home Screen par taiyar hai.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const splash = document.getElementById('appSplash');
+
+      if (!isStandalone) {
+        if (splash) splash.remove();
+        return;
+      }
+
+      setTimeout(() => {
+        if (splash) {
+          splash.classList.add('hide');
+          setTimeout(() => splash.remove(), 450);
+        }
+      }, 1500);
+    })();
+  </script>
+
+  <!-- Top Navbar -->
+  <header class="glass-card sticky top-0 z-40 border-b border-cyan-500/30 px-6 py-4 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-cyan-500/20 border border-cyan-400 flex items-center justify-center text-cyan-400 font-bold text-xl">
+          📊
+        </div>
+        <div>
+          <h1 class="brand-font text-lg md:text-xl font-bold text-cyan-400 tracking-wide">
+            IT SOLUTION
+          </h1>
+          <p class="text-xs text-slate-400">One Solution For Any Computer Related Problems</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="syncStatusBadge" class="text-xs px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          ⏳ Connecting to Cloud...
+        </span>
+
+        <button id="pwaInstallBtn" class="install-app-btn" style="display: none;" title="Install Dashboard App">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Install App</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Control Drawer -->
+  <section id="adminPanelBar" class="hidden no-print bg-gradient-to-r from-indigo-950 via-slate-900 to-cyan-950 border-b border-cyan-400/40 px-6 py-5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-[11px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/40 rounded">Admin Cloud Mode</span>
+          <h2 class="text-base font-bold text-white">डेटा अपडेट पैनल</h2>
+        </div>
+        <p class="text-xs text-slate-300 mt-1">
+          <span class="text-cyan-300 font-semibold">नीचे टेबल में सीधे Posting Unit एडिट करके ✔️ दबाएँ</span>
+        </p>
+      </div>
+      <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 text-xs font-semibold transition">
+        🚪 Logout
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 space-y-6">
+
+    <!-- Important Links -->
+    <div class="glass-card rounded-xl p-5 no-print">
+      <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Links</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-stretch no-print">
+        <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+          <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">UP POLICE OFFICIAL</p>
+        </a>
+
+        <a href="http://10.135.55.21/cctnsweb/login.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+          <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">ONLINE CCTNS</p>
+        </a>
+
+        <a href="http://10.135.55.21/cctnsweb/login.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+          <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">CCTNS CAS REPORTS</p>
+        </a>
+
+        <a href="https://yaksh.ai/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+          <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">YAKSH AI</p>
+        </a>
+
+        <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+          <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">SSO PORTAL</p>
+        </a>
+
+        <a href="https://missionvatsalya.wcd.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+          <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">VATSALYA PORTAL</p>
+        </a>
+
+        <div>
+          <a href="https://irad.parivahan.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">IDAR PORTAL</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">SACCESS</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">CCTV CAMERA</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">LUCKNOW POLICE</p>
+          </a>
+        </div>
+
+        <!-- Group 2 -->
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">HELP DESK</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.igotkarmayogi.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">IGOT PORTAL</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://ts.uppolice.gov.in/CCTNS-Training/index.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">CCTNS TRAINING</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">112 EVENT CLOSER</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.ceir.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">CEIR PORTAL</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">CYBER POLICE</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">FOOT PETROLING</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">UP TRAFFIC</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">Police Parade</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://edistrict.up.gov.in/edistrictup/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">E DISTRCT</p>
+          </a>
+        </div>
+
+        <!-- Group 3 -->
+        <div>
+          <a href="https://ts.uppolice.gov.in/fcr/Login.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">FCR</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://police.upeoffice.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">E OFFICE</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://ehrms.upsdc.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">MANAV SAMPADA</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://homeguard.up.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">HOME GAURD</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://ts.uppolice.gov.in/operationtrinetra/login.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">OPERATION TRINETRA</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">M PASSPORT</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://crimac.saccess.nic.in/crimac/login" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">CRIMAC</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.eci.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">ECI</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://icjsnidaan.saccess.nic.in/NIDAAN/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">NIDAAN</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">JANSUNWAI</p>
+          </a>
+        </div>
+
+        <!-- Group 4 -->
+        <div>
+          <a href="https://up.cmdashboard.nic.in/login.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">DARPAN</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://icjs.saccess.nic.in/ICJS/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">ICJS</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.ecourts.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">E COURTS</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://icjsesummons.saccess.nic.in/esummons/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">E SUMMONS</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://icjs.gov.in/ITSSO/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">ITSSO</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://shebox.wcd.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">SHE BOX</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">NCRP</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://www.eci.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">ECI</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://icjsnidaan.saccess.nic.in/NIDAAN/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">NIDAAN</p>
+          </a>
+        </div>
+
+        <div>
+          <a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CLICK HERE">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">JANSUNWAI</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Software & Forms Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+      <div class="glass-card rounded-xl p-5">
+        <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Softwares</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
+          <div>
+            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Download Rahul Exam Tool Extension (ZIP)">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">RAHUL EXAM TOOL</span>
+              <span class="version-pill">v5.0</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Download Rahul Exam Tool Extension (ZIP)">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">ADOBE READER</span>
+              <span class="version-pill">v5.0</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Download Rahul Exam Tool Extension (ZIP)">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">MICROSOFT OFFICE</span>
+              <span class="version-pill">v5.0</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Download Rahul Exam Tool Extension (ZIP)">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">CISCO VPN</span>
+              <span class="version-pill">v5.0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forms Section -->
+      <div class="glass-card rounded-xl p-6">
+        <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Forms</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="https://ts.uppolice.gov.in/CCTNS-Training/pdf/gd.pdf"
+               data-doc-title="GD FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print GD Form">
+              <span class="tool-btn-label">GD FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./EL_FORM.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Download Rahul Exam Tool Extension (ZIP)">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Download Rahul Exam Tool Extension (ZIP)">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Download Rahul Exam Tool Extension (ZIP)">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Download Rahul Exam Tool Extension (ZIP)">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div id="printableArea" class="glass-card rounded-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <h3 class="text-sm font-semibold text-cyan-300">📋 Personnel Detailed Records</h3>
+          <button onclick="downloadFilteredPDF()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow transition flex items-center gap-1.5 no-print">
+            📄 Download PDF (A4)
+          </button>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-slate-400">
+          <span id="tableCountInfo">Showing 0 records</span>
+          <div class="flex items-center gap-1 no-print">
+            <button onclick="changePage(-1)" id="prevPageBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40">Prev</button>
+            <span id="pageIndicator" class="px-2 text-slate-200 font-medium">1 / 1</span>
+            <button onclick="changePage(1)" id="nextPageBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-900/90 text-slate-300 border-b border-slate-700 uppercase">
+              <th class="py-3 px-4">SR.NO.</th>
+              <th class="py-3 px-4">PNO</th>
+              <th class="py-3 px-4">Name</th>
+              <th class="py-3 px-4">Rank</th>
+              <th class="py-3 px-4">Assigned Target Zone</th>
+              <th class="py-3 px-4 cursor-pointer hover:text-cyan-400 transition select-none" onclick="toggleSortPostingUnit()">
+                Assigned Target Unit<span id="sortIndicator" class="text-cyan-400">↕️</span>
+              </th>
+              <th class="py-3 px-4 text-center">CCTNS Cert.</th>
+              <th class="py-3 px-4 text-center">CCTNS Grade</th>
+              <th class="py-3 px-4 text-center">New Laws Cert.</th>
+              <th class="py-3 px-4 text-center">New Laws Grade</th>
+            </tr>
+          </thead>
+          <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive PDF Preview Modal -->
+  <div id="pdfPreviewModal" class="pdf-modal-overlay" aria-hidden="true">
+    <div class="pdf-modal-window">
+      <div class="pdf-modal-header">
+        <div class="pdf-modal-title-group">
+          <span class="pdf-status-dot"></span>
+          <h3 id="pdfModalTitle">EL FORM - Preview</h3>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" onclick="printPreviewPdf()" class="pdf-action-btn print-btn" title="Print PDF">
+            🖨️ Print
+          </button>
+          <a id="pdfModalDownloadLink" href="#" download class="pdf-action-btn download-btn" title="Download PDF">
+            ⬇️ Download
+          </a>
+          <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="pdf-modal-body">
+        <div id="pdfLoader" class="pdf-loader">लोड हो रहा है... (Loading PDF Preview...)</div>
+        <embed id="pdfPreviewEmbed" src="" type="application/pdf" />
+        <div id="pdfFallbackBox" class="pdf-fallback-box" style="display: none;">
+          <p>इस ब्राउज़र या सर्वर नीति के कारण इन-विंडो प्रिव्यू नहीं खुल पा रहा है।</p>
+          <a id="pdfDirectOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="pdf-action-btn print-btn">
+            ↗ नए टैब में PDF खोलें
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-cyan-500/40">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="brand-font text-base font-bold text-cyan-400">🔐 CLOUD ADMIN LOGIN</h3>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">डेटा अपडेट करने के लिए Admin क्रेडेंशियल्स दर्ज करें।</p>
+      <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Username</label>
+          <input type="text" id="adminUser" required placeholder="Username"
+            class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Password</label>
+          <input type="password" id="adminPass" required placeholder="••••••••"
+            class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <p id="loginError" class="hidden text-xs text-rose-400 font-medium"></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-xs text-slate-300 hover:bg-slate-700">Cancel</button>
+          <button type="submit" id="loginSubmitBtn" class="px-5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white">Verify & Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDpzTkWp7zHodzgI8XeiaS7yI8hhcdQ-ueLvrs3HYI7--Dlrvmn3qfs8uItzYwEMxShw/exec";
+    const AUTO_REFRESH_INTERVAL_MS = 120000;
+
+    let masterData = [];
+    let filteredData = [];
+    let currentPage = 1;
+    const rowsPerPage = 15;
+    let adminCreds = null;
+    let isUnitAscending = true;
+
+    let lastKnownUpdatedRaw = "";
+    let isFetchingCloud = false;
+    let autoRefreshTimer = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      fetchLiveCloudData(false);
+      startAutoRefresh();
+    });
+
+    function startAutoRefresh() {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      autoRefreshTimer = setInterval(() => {
+        if (!document.hidden && !adminCreds) {
+          fetchLiveCloudData(true);
+        }
+      }, AUTO_REFRESH_INTERVAL_MS);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && masterData.length > 0 && !adminCreds) {
+        fetchLiveCloudData(true);
+      }
+    });
+
+    function formatISTDisplayTime(rawTime) {
+      if (!rawTime) return "Now";
+      const dateObj = new Date(rawTime);
+      if (!isNaN(dateObj.getTime())) {
+        return dateObj.toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+      }
+      return rawTime;
+    }
+
+    async function fetchLiveCloudData(isAuto = false) {
+      if (isFetchingCloud) return;
+      isFetchingCloud = true;
+
+      const badge = document.getElementById("syncStatusBadge");
+
+      if (!isAuto || masterData.length === 0) {
+        badge.className = "text-xs px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        badge.textContent = "⏳ Syncing from Cloud...";
+      }
+
+      try {
+        const fetchUrl = isAuto ? `${SCRIPT_URL}?_t=${Date.now()}` : SCRIPT_URL;
+        const res = await fetch(fetchUrl, { redirect: "follow" });
+        const data = await res.json();
+
+        if (data.status === "success") {
+          const incomingUpdated = String(data.lastUpdated || "");
+          const formattedTime = formatISTDisplayTime(data.lastUpdated);
+
+          if (isAuto && masterData.length > 0 && incomingUpdated === lastKnownUpdatedRaw) {
+            badge.className = "text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+            badge.textContent = `● Last Updated: ${formattedTime}`;
+            return;
+          }
+
+          masterData = data.records || [];
+          lastKnownUpdatedRaw = incomingUpdated;
+
+          badge.className = "text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+          badge.textContent = `● Last Updated: ${formattedTime}`;
+
+          filteredData = [...masterData];
+          currentPage = 1;
+          renderTable();
+        } else {
+          throw new Error(data.message || "Failed to load data");
+        }
+      } catch (err) {
+        if (!isAuto || masterData.length === 0) {
+          badge.className = "text-xs px-3 py-1.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30";
+          badge.textContent = `⚠️ ${err.message}`;
+        } else {
+          console.warn("Background auto-refresh skipped due to network issue:", err);
+        }
+      } finally {
+        isFetchingCloud = false;
+      }
+    }
+
+    function toggleSortPostingUnit() {
+      filteredData.sort((a, b) => {
+        let unitA = String(a["Posting Unit"] || "").trim().toLowerCase();
+        let unitB = String(b["Posting Unit"] || "").trim().toLowerCase();
+
+        if (unitA < unitB) return isUnitAscending ? -1 : 1;
+        if (unitA > unitB) return isUnitAscending ? 1 : -1;
+        return 0;
+      });
+
+      const indicator = document.getElementById("sortIndicator");
+      if (indicator) {
+        indicator.textContent = isUnitAscending ? "▲ (A-Z)" : "▼ (Z-A)";
+      }
+
+      isUnitAscending = !isUnitAscending;
+      currentPage = 1;
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("dataTableBody");
+      const totalPages = Math.max(1, Math.ceil(filteredData.length / rowsPerPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * rowsPerPage;
+      const pageRows = filteredData.slice(start, start + rowsPerPage);
+
+      document.getElementById("tableCountInfo").textContent = `Showing ${filteredData.length ? start + 1 : 0}–${Math.min(start + rowsPerPage, filteredData.length)} of ${filteredData.length.toLocaleString()} records`;
+      document.getElementById("pageIndicator").textContent = `${currentPage} / ${totalPages}`;
+      document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+      document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+
+      if (pageRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">कोई डेटा उपलब्ध नहीं है।</td></tr>`;
+        return;
+      }
+
+      const isEditingAllowed = adminCreds !== null;
+
+      tbody.innerHTML = pageRows.map((r, index) => {
+        const srNo = start + index + 1;
+
+        const cctnsCertVal = String(r["CCTNS Certified"] || "No").trim();
+        const cctnsCertBadge = cctnsCertVal === "Yes"
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Yes</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">No</span>`;
+
+        const nlCertVal = String(r["New Laws Certified"] || "No").trim();
+        const nlCertBadge = nlCertVal === "Yes" || nlCertVal.toLowerCase() === "yes"
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Yes</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">${nlCertVal}</span>`;
+
+        function getGradeBadge(gradeVal) {
+          let g = String(gradeVal || "-").trim().toUpperCase();
+          if (g === "" || g === "N/A" || g === "NULL" || g === "-") g = "PENDING";
+
+          let styleClass = "text-red-300 bg-red-500/15 border-red-500/30";
+          if (g === "AA") {
+            styleClass = "text-emerald-300 bg-emerald-500/15 border-emerald-500/30";
+          } else if (g === "A") {
+            styleClass = "text-blue-300 bg-blue-500/15 border-blue-500/30";
+          } else if (g === "B") {
+            styleClass = "text-yellow-300 bg-yellow-500/15 border-yellow-500/30";
+          } else if (g === "C") {
+            styleClass = "text-orange-300 bg-orange-500/15 border-orange-500/30";
+          }
+          return `<span class="px-2 py-0.5 rounded border font-bold ${styleClass}">${g}</span>`;
+        }
+
+        const cctnsGradeBadge = getGradeBadge(r["CCTNS Best Grade"]);
+        const nlGradeBadge = getGradeBadge(r["New Laws Best Grade"]);
+
+        let postingUnitCell = `<span class="text-slate-300">${r["Posting Unit"] || "N/A"}</span>`;
+        if (isEditingAllowed) {
+          postingUnitCell = `
+            <div class="flex items-center gap-1.5">
+              <input type="text" id="unit-input-${r["PNO"]}" value="${r["Posting Unit"] || ""}"
+                class="w-32 px-2 py-1 bg-slate-900 border border-cyan-500/50 rounded text-white text-xs focus:outline-none focus:border-cyan-400" />
+              <button onclick="saveSingleUnit('${r["PNO"]}')" title="Google Sheet में सेव करें"
+                class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs transition shadow font-bold">
+                ✔️
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <tr class="hover:bg-slate-800/50 transition">
+            <td class="py-2.5 px-4 font-mono text-cyan-400 font-bold">${srNo}</td>
+            <td class="py-2.5 px-4 font-mono text-cyan-300">${r["PNO"]}</td>
+            <td class="py-2.5 px-4 font-medium text-white">${r["Name"]}</td>
+            <td class="py-2.5 px-4 text-slate-300">${r["Rank"]}</td>
+            <td class="py-2.5 px-4 text-slate-400">${r["Posting District"]}</td>
+            <td class="py-2.5 px-4">${postingUnitCell}</td>
+            <td class="py-2.5 px-4 text-center">${cctnsCertBadge}</td>
+            <td class="py-2.5 px-4 text-center">${cctnsGradeBadge}</td>
+            <td class="py-2.5 px-4 text-center">${nlCertBadge}</td>
+            <td class="py-2.5 px-4 text-center">${nlGradeBadge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function saveSingleUnit(pno) {
+      const inputEl = document.getElementById(`unit-input-${pno}`);
+      if (!inputEl || !adminCreds) return;
+
+      const newUnitValue = inputEl.value.trim();
+      inputEl.disabled = true;
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          body: JSON.stringify({
+            action: "updateSingleUnit",
+            username: adminCreds.username,
+            password: adminCreds.password,
+            pno: String(pno),
+            newUnit: newUnitValue
+          })
+        });
+
+        const result = await res.json();
+        if (result.status === "success") {
+          alert(`✅ PNO ${pno} की Posting Unit सफलतापूर्वक क्लाउड पर अपडेट हो गई!`);
+          const found = masterData.find(item => String(item["PNO"]) === String(pno));
+          if (found) {
+            found["Posting Unit"] = newUnitValue;
+          }
+          renderTable();
+        } else {
+          alert(`❌ त्रुटि: ${result.message}`);
+          inputEl.disabled = false;
+        }
+      } catch (err) {
+        console.error(err);
+        alert("❌ सर्वर से संपर्क नहीं हो सका।");
+        inputEl.disabled = false;
+      }
+    }
+
+    function downloadFilteredPDF() {
+      if (!filteredData.length) {
+        alert("PDF में डाउनलोड करने के लिए कोई डेटा उपलब्ध नहीं है।");
+        return;
+      }
+
+      const tbody = document.getElementById("dataTableBody");
+      tbody.innerHTML = filteredData.map((r, index) => `
+        <tr style="border-bottom: 1px solid #cbd5e1; color: #000000 !important; background-color: #ffffff !important;">
+          <td style="padding: 6px 8px; font-weight: bold;">${index + 1}</td>
+          <td style="padding: 6px 8px; font-family: monospace;">${r["PNO"]}</td>
+          <td style="padding: 6px 8px; font-weight: 500;">${r["Name"]}</td>
+          <td style="padding: 6px 8px;">${r["Rank"]}</td>
+          <td style="padding: 6px 8px;">${r["Posting District"]}</td>
+          <td style="padding: 6px 8px;">${r["Posting Unit"] || "N/A"}</td>
+          <td style="padding: 6px 8px; text-align: center;">${r["CCTNS Certified"]}</td>
+          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${r["CCTNS Best Grade"] || "-"}</td>
+          <td style="padding: 6px 8px; text-align: center;">${r["New Laws Certified"]}</td>
+          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${r["New Laws Best Grade"] || "-"}</td>
+        </tr>
+      `).join("");
+
+      window.print();
+
+      setTimeout(() => {
+        renderTable();
+      }, 1000);
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderTable();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    async function verifyAdminLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("adminUser").value.trim();
+      const password = document.getElementById("adminPass").value.trim();
+      const btn = document.getElementById("loginSubmitBtn");
+      const errEl = document.getElementById("loginError");
+
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      errEl.classList.add("hidden");
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          body: JSON.stringify({ action: "login", username, password })
+        });
+        const data = await res.json();
+
+        if (data.status === "success") {
+          adminCreds = { username, password };
+          closeAdminModal();
+          document.getElementById("adminPanelBar").classList.remove("hidden");
+          renderTable();
+        } else {
+          errEl.textContent = `❌ ${data.message || "गलत Username या Password!"}`;
+          errEl.classList.remove("hidden");
+        }
+      } catch (err) {
+        errEl.textContent = "❌ सर्वर से संपर्क नहीं हो सका। SCRIPT_URL जाँचें।";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify & Login";
+      }
+    }
+
+    function logoutAdmin() {
+      adminCreds = null;
+      document.getElementById("adminPanelBar").classList.add("hidden");
+      renderTable();
+    }
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => console.log('Service Worker Registered'))
+          .catch((err) => console.log('SW Error:', err));
+      });
+    }
+  </script>
+
+  <script>
+    let deferredPrompt;
+    const installBtn = document.getElementById('pwaInstallBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) {
+        installBtn.style.display = 'inline-flex';
+      }
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`User install choice: ${outcome}`);
+        deferredPrompt = null;
+        installBtn.style.display = 'none';
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      console.log('iGOT Dashboard PWA successfully installed!');
+      deferredPrompt = null;
+      if (installBtn) {
+        installBtn.style.display = 'none';
+      }
+    });
+
+    function triggerToolDownloadFeedback(btn) {
+      const label = btn ? btn.querySelector(".tool-btn-label") : null;
+      if (!label || btn.classList.contains("downloading")) return;
+
+      const originalText = label.textContent;
+      btn.classList.add("downloading");
+      label.textContent = "Opening...";
+
+      setTimeout(() => {
+        btn.classList.remove("downloading");
+        label.textContent = originalText;
+      }, 2000);
+    }
+
+    let currentPdfUrl = "";
+    let pdfLoadTimer = null;
+
+    function resolvePdfUrl(rawUrl) {
+      if (rawUrl.includes("github.com") && rawUrl.includes("/blob/")) {
+        return rawUrl
+          .replace("https://github.com/", "https://raw.githubusercontent.com/")
+          .replace("/blob/", "/");
+      }
+      return rawUrl.trim();
+    }
+
+    function openPdfPreviewModal(btnElement) {
+      const rawUrl = btnElement.getAttribute("data-pdf-url");
+      const docTitle = btnElement.getAttribute("data-doc-title") || "Document Preview";
+
+      if (!rawUrl) {
+        alert("PDF फाइल का लिंक सेट नहीं है!");
+        return;
+      }
+
+      const pdfUrl = resolvePdfUrl(rawUrl);
+      currentPdfUrl = pdfUrl;
+
+      const modal = document.getElementById("pdfPreviewModal");
+      const embedEl = document.getElementById("pdfPreviewEmbed");
+      const loader = document.getElementById("pdfLoader");
+      const fallbackBox = document.getElementById("pdfFallbackBox");
+      const directOpenLink = document.getElementById("pdfDirectOpenLink");
+      const titleEl = document.getElementById("pdfModalTitle");
+      const downloadLink = document.getElementById("pdfModalDownloadLink");
+
+      titleEl.textContent = docTitle;
+      downloadLink.href = pdfUrl;
+      directOpenLink.href = pdfUrl;
+
+      loader.style.display = "flex";
+      fallbackBox.style.display = "none";
+
+      clearTimeout(pdfLoadTimer);
+
+      embedEl.src = pdfUrl.includes("#") ? pdfUrl : pdfUrl + "#toolbar=1&navpanes=0";
+
+      embedEl.onload = function () {
+        clearTimeout(pdfLoadTimer);
+        loader.style.display = "none";
+      };
+
+      pdfLoadTimer = setTimeout(function () {
+        loader.style.display = "none";
+        fallbackBox.style.display = "flex";
+      }, 4000);
+
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePdfPreviewModal() {
+      const modal = document.getElementById("pdfPreviewModal");
+      const embedEl = document.getElementById("pdfPreviewEmbed");
+
+      clearTimeout(pdfLoadTimer);
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+      embedEl.src = "";
+      document.body.style.overflow = "";
+    }
+
+    function printPreviewPdf() {
+      const embedEl = document.getElementById("pdfPreviewEmbed");
+      try {
+        embedEl.focus();
+        if (embedEl.contentWindow) {
+          embedEl.contentWindow.print();
+          return;
+        }
+      } catch (e) {
+        // Cross-origin restriction
+      }
+
+      const printWin = window.open(currentPdfUrl, "_blank", "noopener,noreferrer");
+      if (printWin) {
+        printWin.focus();
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closePdfPreviewModal();
+      }
+    });
+
+    document.getElementById("pdfPreviewModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        closePdfPreviewModal();
+      }
+    });
+  </script>
+</body>
+</html>
