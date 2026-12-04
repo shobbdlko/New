@@ -881,25 +881,25 @@
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Forms</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
           <div>
-            <a href="javascript:void(0)"
-               data-pdf-url="https://ts.uppolice.gov.in/CCTNS-Training/pdf/gd.pdf"
-               data-doc-title="GD FORM - Preview"
-               onclick="openPdfPreviewModal(this)"
-               class="rahul-tool-btn"
-               title="Preview & Print GD Form">
-              <span class="tool-btn-label">GD FORM</span>
-            </a>
+                   <a href="javascript:void(0)"
+   data-pdf-url="./gd.pdf"
+   data-doc-title="EL FORM - Preview"
+   onclick="openPdfPreviewModal(this)"
+   class="rahul-tool-btn"
+   title="Preview & Print EL Form">
+  <span class="tool-btn-label">EL FORM</span>
+</a>
           </div>
 
           <div>
             <a href="javascript:void(0)"
-               data-pdf-url="./EL_FORM.pdf"
-               data-doc-title="EL FORM - Preview"
-               onclick="openPdfPreviewModal(this)"
-               class="rahul-tool-btn"
-               title="Preview & Print EL Form">
-              <span class="tool-btn-label">EL FORM</span>
-            </a>
+   data-pdf-url="./gd.pdf"
+   data-doc-title="EL FORM - Preview"
+   onclick="openPdfPreviewModal(this)"
+   class="rahul-tool-btn"
+   title="Preview & Print EL Form">
+  <span class="tool-btn-label">EL FORM</span>
+</a>
           </div>
 
           <div>
@@ -1429,27 +1429,9 @@
       }, 2000);
     }
 
-   let currentPdfUrl = "";
-let currentBlobUrl = "";
-let pdfLoadTimer = null;
+let currentPdfUrl = "";
 
-function resolvePdfUrl(rawUrl) {
-  if (rawUrl.includes("github.com") && rawUrl.includes("/blob/")) {
-    return rawUrl
-      .replace("https://github.com/", "https://raw.githubusercontent.com/")
-      .replace("/blob/", "/");
-  }
-  return rawUrl.trim();
-}
-
-function revokeCurrentBlobUrl() {
-  if (currentBlobUrl) {
-    URL.revokeObjectURL(currentBlobUrl);
-    currentBlobUrl = "";
-  }
-}
-
-async function openPdfPreviewModal(btnElement) {
+function openPdfPreviewModal(btnElement) {
   const rawUrl = btnElement.getAttribute("data-pdf-url");
   const docTitle = btnElement.getAttribute("data-doc-title") || "Document Preview";
 
@@ -1458,89 +1440,53 @@ async function openPdfPreviewModal(btnElement) {
     return;
   }
 
-  const pdfUrl = resolvePdfUrl(rawUrl);
+  const pdfUrl = rawUrl.trim();
   currentPdfUrl = pdfUrl;
-  revokeCurrentBlobUrl();
 
   const modal = document.getElementById("pdfPreviewModal");
   const embedEl = document.getElementById("pdfPreviewEmbed");
   const loader = document.getElementById("pdfLoader");
-  const fallbackBox = document.getElementById("pdfFallbackBox");
-  const directOpenLink = document.getElementById("pdfDirectOpenLink");
   const titleEl = document.getElementById("pdfModalTitle");
   const downloadLink = document.getElementById("pdfModalDownloadLink");
 
   titleEl.textContent = docTitle;
   downloadLink.href = pdfUrl;
-  directOpenLink.href = pdfUrl;
-
   loader.style.display = "flex";
-  fallbackBox.style.display = "none";
-  embedEl.src = "";
-  clearTimeout(pdfLoadTimer);
+
+  embedEl.onload = function () {
+    loader.style.display = "none";
+  };
+
+  embedEl.src = pdfUrl.includes("#") ? pdfUrl : pdfUrl + "#toolbar=1&navpanes=0";
+
+  setTimeout(function () {
+    loader.style.display = "none";
+  }, 1500);
 
   modal.classList.add("active");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
-
-  try {
-    const response = await fetch(pdfUrl, { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-    const buffer = await response.arrayBuffer();
-    const pdfBlob = new Blob([buffer], { type: "application/pdf" });
-    currentBlobUrl = URL.createObjectURL(pdfBlob);
-
-    embedEl.src = currentBlobUrl + "#toolbar=1&navpanes=0";
-    loader.style.display = "none";
-
-    pdfLoadTimer = setTimeout(function () {
-      if (!embedEl.src) {
-        fallbackBox.style.display = "flex";
-      }
-    }, 3000);
-  } catch (err) {
-    // यदि CORS या सर्वर नीति fetch रोकती है, तो सीधे URL से कोशिश करें
-    embedEl.src = pdfUrl.includes("#") ? pdfUrl : pdfUrl + "#toolbar=1&navpanes=0";
-    pdfLoadTimer = setTimeout(function () {
-      loader.style.display = "none";
-      fallbackBox.style.display = "flex";
-    }, 3000);
-  }
 }
 
 function closePdfPreviewModal() {
   const modal = document.getElementById("pdfPreviewModal");
   const embedEl = document.getElementById("pdfPreviewEmbed");
 
-  clearTimeout(pdfLoadTimer);
   modal.classList.remove("active");
   modal.setAttribute("aria-hidden", "true");
   embedEl.src = "";
-  revokeCurrentBlobUrl();
   document.body.style.overflow = "";
 }
 
 function printPreviewPdf() {
   const embedEl = document.getElementById("pdfPreviewEmbed");
-  const targetUrl = currentBlobUrl || currentPdfUrl;
-
   try {
     embedEl.focus();
     if (embedEl.contentWindow) {
       embedEl.contentWindow.print();
-      return;
     }
   } catch (e) {
-    // Fallback below
-  }
-
-  if (targetUrl) {
-    const printWin = window.open(targetUrl, "_blank", "noopener,noreferrer");
-    if (printWin) {
-      printWin.focus();
-    }
+    console.warn("Embedded PDF print error:", e);
   }
 }
   </script>
