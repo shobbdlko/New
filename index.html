@@ -11,455 +11,1565 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CCTNS Training" />
-  <title>CCTNS Training Analytics Dashboard | Commissionerate Lucknow</title>
-
+  <meta name="apple-mobile-web-app-title" content="IT Solution" />
+  <title>IT Solution- One Solution For Any Computer Related Problems</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+ /* 1. Independent Video Player Box */
+.yt-detached-player,
+.yt-detached-player * {
+  box-sizing: border-box;
+}
+  
+.yt-detached-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
 
-  <style>
-    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
-    .brand-font { font-family: 'Orbitron', sans-serif; }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(10px);
+.yt-detached-player #ytMainPlayer,
+.yt-detached-player #ytMainPlayer iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  display: block;
+}
+
+.yt-mini-sound-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.yt-mini-sound-btn:hover {
+  background: #4f46e5;
+  transform: scale(1.1);
+}
+
+.yt-mini-sound-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 2. Independent Playlist Box */
+.yt-detached-playlist,
+.yt-detached-playlist * {
+  box-sizing: border-box;
+}
+
+.yt-detached-playlist {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.yt-pl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.yt-pl-scroll {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yt-pl-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yt-pl-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.yt-pl-card.active {
+  background: rgba(79, 70, 229, 0.24);
+  border-color: rgba(99, 102, 241, 0.55);
+}
+
+.yt-pl-thumb {
+  width: 72px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #1e293b;
+}
+
+.yt-pl-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.yt-pl-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yt-pl-card.active .yt-pl-title {
+  color: #a5b4fc;
+}
+
+.yt-pl-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.yt-pl-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #818cf8;
+  flex-shrink: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+.brand-font {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* ================= PWA SPLASH SCREEN ================= */
+#appSplash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #111c33 0%, #0b1120 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#appSplash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-logo-wrap {
+  width: 104px;
+  height: 104px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  animation: iconPulse 1.4s ease-in-out infinite;
+}
+
+.splash-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.splash-title {
+  font-family: 'Orbitron', sans-serif;
+  color: #f8fafc;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 20px 0 6px;
+  letter-spacing: 0.6px;
+  text-align: center;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.splash-subtitle {
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0 0 22px;
+  letter-spacing: 0.4px;
+  text-align: center;
+  animation: fadeUp 0.5s ease 0.15s forwards;
+}
+
+.splash-loader {
+  width: 170px;
+  height: 4px;
+  background: rgba(56, 189, 248, 0.15);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.splash-loader-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 99px;
+  animation: loadProgress 1.35s ease-in-out forwards;
+}
+
+/* ================= PWA INSTALL BUTTON & OVERLAY ================= */
+.btn-install-animated {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  animation: pulseGlow 2s infinite;
+  transition: background 0.2s ease;
+}
+
+.btn-install-animated:hover {
+  background: #0369a1;
+}
+
+#installOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 17, 32, 0.88);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#installOverlay.show {
+  display: flex;
+  opacity: 1;
+}
+
+.install-card {
+  background: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 28px 36px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  transform: scale(0.8);
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.checkmark {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 12px;
+}
+
+.checkmark-circle {
+  stroke: #22c55e;
+  stroke-width: 3;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+  stroke: #22c55e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
+}
+
+@keyframes iconPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(56, 189, 248, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+  70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+@keyframes fadeUp {
+  0% { transform: translateY(6px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes loadProgress {
+  0% { width: 0%; }
+  60% { width: 75%; }
+  100% { width: 100%; }
+}
+
+@keyframes popIn {
+  to { transform: scale(1); }
+}
+
+@keyframes stroke {
+  100% { stroke-dashoffset: 0; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #printableArea, #printableArea * { visibility: visible; }
+  #printableArea {
+    position: absolute; left: 0; top: 0; width: 100%;
+    background-color: #ffffff !important; color: #000000 !important; padding: 10px;
+  }
+  #printableArea th {
+    background-color: #f1f5f9 !important;
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .no-print { display: none !important; }
+}
+
+.install-app-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  transition: all 0.2s ease;
+}
+
+.install-app-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-1px);
+}
+
+@media print {
+  .install-app-btn {
+    display: none !important;
+  }
+}
+
+/* ================= INTERACTIVE THEME LINK / BUTTON ================= */
+.rahul-tool-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(15, 23, 42, 0.92));
+  color: #e0f2fe;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rahul-tool-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(56, 189, 248, 0.35),
+    transparent
+  );
+  transition: left 0.55s ease;
+}
+
+.rahul-tool-btn:hover::before {
+  left: 140%;
+}
+
+.rahul-tool-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.75), rgba(15, 23, 42, 0.95));
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+}
+
+.rahul-tool-btn:active {
+  transform: scale(0.97);
+}
+
+.rahul-tool-btn .dl-icon {
+  color: #38bdf8;
+  transition: transform 0.25s ease;
+}
+
+.rahul-tool-btn:hover .dl-icon {
+  transform: translateY(2px);
+  color: #ffffff;
+}
+
+.rahul-tool-btn .version-pill {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.rahul-tool-btn.downloading {
+  border-color: #22c55e;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
+}
+
+/* ================= PDF PREVIEW MODAL ================= */
+.pdf-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 10, 20, 0.85);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pdf-modal-overlay.active {
+  display: flex;
+}
+
+.pdf-modal-window {
+  width: 100%;
+  max-width: 960px;
+  height: 90vh;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pdf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  color: #f8fafc;
+  gap: 10px;
+}
+
+.pdf-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.pdf-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pdf-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-action-btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-btn {
+  background: #ef4444;
+  padding: 7px 11px;
+}
+
+.close-btn:hover {
+  background: #dc2626;
+}
+
+.pdf-modal-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #334155;
+  display: flex;
+  flex-direction: column;
+}
+
+#pdfPreviewFrame {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: block;
+  background: #ffffff;
+  border: none;
+}
+
+.pdf-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e2e8f0;
+  font-size: 15px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Typing Indicator Animation */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+  height: 18px;
+}
+
+.typing-indicator span {
+  width: 7px;
+  height: 7px;
+  background-color: #38bdf8;
+  border-radius: 50%;
+  display: inline-block;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Border-Free Floating Avatar Launcher */
+.chat-launcher {
+  position: fixed;
+  bottom: 0px;
+  right: 90px;
+  width: 125px;
+  height: 135px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  z-index: 999;
+}
+
+.chat-launcher:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+
+.chat-launcher.hidden {
+  display: none;
+}
+
+.chat-launcher .om-avatar-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  animation: omFloat 3.2s ease-in-out infinite;
+}
+
+.chat-launcher .om-avatar-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+  display: block;
+}
+
+.chat-launcher .om-pose-idle {
+  --base-transform: scale(0.98) translateY(2px);
+  opacity: 1;
+  z-index: 1;
+  transform-origin: bottom center;
+  transform: var(--base-transform);
+  animation: omIdleLoop 6s ease-in-out infinite;
+}
+
+.chat-launcher .om-pose-namaste {
+  --base-transform: scale(1) translateY(1.03px);
+  opacity: 0;
+  z-index: 2;
+  transform-origin: bottom center;
+  transform: var(--base-transform);
+  transition: transform 0.35s ease;
+  animation: omNamasteLoop 6s ease-in-out infinite;
+}
+
+.chat-launcher:hover .om-pose-namaste {
+  animation: none;
+  opacity: 1;
+  transform: var(--base-transform) scale(1.03);
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease;
+}
+
+.chat-launcher:hover .om-pose-idle {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+@keyframes omIdleLoop {
+  0%, 38%   { opacity: 1; }
+  48%, 82%  { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+
+@keyframes omNamasteLoop {
+  0%, 38%   { opacity: 0; }
+  48%, 82%  { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+@keyframes omFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-5px); }
+}
+
+.chat-window {
+  position: fixed;
+  bottom: 10px;
+  right: 24px;
+  width: 350px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+  transition: width 0.2s ease, height 0.2s ease, bottom 0.2s ease;
+}
+
+.chat-window.open {
+  display: flex;
+}
+
+.chat-window.maximized {
+  width: min(680px, calc(100vw - 32px));
+  height: calc(100vh - 172px);
+  bottom: 10px;
+  right: 16px;
+}
+
+.chat-window.maximized .chat-body {
+  flex: 1;
+  height: auto;
+}
+
+.chat-window.minimized {
+  width: 170px;
+  bottom: 10px;
+  right: 24px;
+  border-radius: 12px;
+}
+
+.chat-window.minimized .chat-body,
+.chat-window.minimized .chat-footer,
+.chat-window.minimized #maxBtn {
+  display: none;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #0f172a;
+  border-bottom: 1px solid #334155;
+}
+
+.chat-window.minimized .chat-header {
+  border-bottom: none;
+  padding: 8px 10px;
+}
+
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-header img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  display: block;
+}
+
+.chat-header span {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.win-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.win-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.win-btn:hover {
+  background: #334155;
+}
+
+.win-btn.close-btn:hover {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.chat-body {
+  padding: 14px;
+  height: 265px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.msg-row.user {
+  justify-content: flex-end;
+}
+
+.msg-row img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  flex-shrink: 0;
+  display: block;
+}
+
+.msg-bubble {
+  background: #334155;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border-top-left-radius: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 76%;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.msg-row.user .msg-bubble {
+  background: #0284c7;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 2px;
+}
+
+.chat-footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: #0f172a;
+  border-top: 1px solid #334155;
+}
+
+.chat-footer input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  outline: none;
+  font-size: 14px;
+}
+
+.send-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Isolated Fixed Background Container */
+#ai-robotics-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 20%, #0f172a 0%, #0b1120 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(45px); }
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: pulseOrb 8s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 350px;
+  height: 350px;
+  background: #0284c7;
+  top: -80px;
+  left: -80px;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: #6366f1;
+  bottom: -100px;
+  right: -80px;
+  animation-delay: 4s;
+}
+
+@keyframes pulseOrb {
+  0% { transform: scale(1); opacity: 0.25; }
+  100% { transform: scale(1.25); opacity: 0.45; }
+}
+
+#neural-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ================= SOP ACCORDION STYLES ================= */
+.sop-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sop-acc-item {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sop-acc-item.active {
+  border-color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+}
+
+.sop-acc-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.28), rgba(15, 23, 42, 0.9));
+  color: #e0f2fe;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sop-acc-header:hover {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.45), rgba(15, 23, 42, 0.95));
+  color: #ffffff;
+}
+
+.sop-acc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sop-acc-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.sop-acc-chevron {
+  width: 16px;
+  height: 16px;
+  color: #38bdf8;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sop-acc-item.active .sop-acc-chevron {
+  transform: rotate(180deg);
+}
+
+.sop-acc-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sop-acc-item.active .sop-acc-collapse {
+  grid-template-rows: 1fr;
+}
+
+.sop-acc-inner {
+  overflow: hidden;
+}
+
+.sop-sub-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid rgba(56, 189, 248, 0.15);
+  background: rgba(11, 17, 32, 0.65);
+}
+
+.sop-sub-list li a {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 12.5px;
+}
+/* ================= DUAL SIDE DOCK & DRAWER (LEFT & RIGHT) ================= */
+.dock-tabs {
+  position: fixed;
+  top: 40%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 998;
+}
+
+.dock-tabs.dock-left {
+  left: 0;
+}
+
+.dock-tabs.dock-right {
+  right: 0;
+}
+
+.dock-tab {
+  writing-mode: vertical-rl;
+  background: rgba(15, 23, 42, 0.9);
+  color: #e0f2fe;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 14px 9px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dock-tabs.dock-left .dock-tab {
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 4px 4px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dock-tabs.dock-left .dock-tab:hover {
+  background: linear-gradient(180deg, rgba(2, 132, 199, 0.85), rgba(15, 23, 42, 0.96));
+  border-color: #38bdf8;
+  color: #ffffff;
+  padding-right: 13px;
+  box-shadow: 6px 6px 22px rgba(56, 189, 248, 0.28);
+}
+
+.dock-tabs.dock-right .dock-tab {
+  transform: rotate(180deg);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 4px -4px 18px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dock-tabs.dock-right .dock-tab:hover {
+  background: linear-gradient(180deg, rgba(2, 132, 199, 0.85), rgba(15, 23, 42, 0.96));
+  border-color: #38bdf8;
+  color: #ffffff;
+  padding-right: 13px;
+  box-shadow: 6px -6px 22px rgba(56, 189, 248, 0.28);
+}
+
+.side-drawer {
+  position: fixed;
+  top: 0;
+  width: 360px;
+  max-width: 90vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(14px);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  z-index: 1001;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.side-drawer.drawer-left {
+  left: -390px;
+  border-right: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(56, 189, 248, 0.12);
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-drawer.drawer-left.open {
+  left: 0;
+}
+
+.side-drawer.drawer-right,
+.side-drawer.drawer-phonebook.drawer-right {
+  width: 360px;
+  max-width: 90vw;
+  right: -390px;
+  border-left: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(56, 189, 248, 0.12);
+  transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-drawer.drawer-right.open,
+.side-drawer.drawer-phonebook.drawer-right.open {
+  right: 0;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: #38bdf8;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+.close-drawer {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.close-drawer:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.data-card {
+  background: rgba(11, 17, 32, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.quick-copy-btn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-copy-btn:hover {
+  background: rgba(2, 132, 199, 0.45);
+  color: #ffffff;
+}
+
+#drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 20, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+}
+
+#drawer-backdrop.show {
+  display: block;
+}
+
+/* Optional: Hide page sidebar (.sidebar / #sidebar) when drawer is open */
+.sidebar,
+#sidebar {
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  visibility: visible;
+}
+
+body.drawer-open .sidebar,
+body.drawer-open #sidebar {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateX(-16px);
+}
+
+@media print {
+  .dock-tabs,
+  .side-drawer,
+  #drawer-backdrop {
+    display: none !important;
+  }
+}
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marqueeRTL 18s linear infinite;
+}
+
+/* माउस ले जाने पर स्क्रॉल रुक जाएगा */
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeRTL {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+</style>
+<!-- Robot Hand Pointer Element -->
+<img id="robotCursor" src="robot-hand.png" alt="" />
+
+<style>
+  /* Desktop par asli cursor hide karein */
+  @media (pointer: fine) {
+    body, a, button {
+      cursor: none !important;
     }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+  }
 
-    /* ================= PWA SPLASH SCREEN ================= */
-    #appSplash {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #111c33 0%, #0b1120 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 10000;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
+  #robotCursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 70px;
+    height: auto;
+    pointer-events: none; /* Taaki buttons aur links par click block na ho */
+    z-index: 99999;
+    opacity: 0; /* Shuru mein hidden, move ya touch karte hi dikhega */
+    /* Ungli ki tip ko exact touch/click point par rakhne ke liye offset */
+    transform: translate(-20px, -4px);
+    transition: opacity 0.2s ease, transform 0.08s ease-out;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  }
 
-    #appSplash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+  /* Tap ya Click karne par halka sa press/tilt animation */
+  #robotCursor.active-tap {
+    transform: translate(-20px, -4px) scale(0.9) rotate(-8deg);
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.9));
+  }
+</style>
 
-    .splash-logo-wrap {
-      width: 104px;
-      height: 104px;
-      border-radius: 24px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-      animation: iconPulse 1.4s ease-in-out infinite;
-    }
+<script>
+  const cursor = document.getElementById('robotCursor');
+  let hideTimeout;
 
-    .splash-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 14px;
-    }
+  function moveCursor(x, y) {
+    cursor.style.opacity = '1';
+    cursor.style.left = x + 'px';
+    cursor.style.top = y + 'px';
+  }
 
-    .splash-title {
-      font-family: 'Orbitron', sans-serif;
-      color: #f8fafc;
-      font-size: 18px;
-      font-weight: 700;
-      margin: 20px 0 6px;
-      letter-spacing: 0.6px;
-      text-align: center;
-      animation: fadeUp 0.5s ease forwards;
-    }
+  // --- 1. DESKTOP (Mouse Events) ---
+  document.addEventListener('mousemove', (e) => {
+    moveCursor(e.clientX, e.clientY);
+  });
 
-    .splash-subtitle {
-      color: #38bdf8;
-      font-size: 12px;
-      font-weight: 500;
-      margin: 0 0 22px;
-      letter-spacing: 0.4px;
-      text-align: center;
-      animation: fadeUp 0.5s ease 0.15s forwards;
-    }
+  document.addEventListener('mousedown', () => cursor.classList.add('active-tap'));
+  document.addEventListener('mouseup', () => cursor.classList.remove('active-tap'));
 
-    .splash-loader {
-      width: 170px;
-      height: 4px;
-      background: rgba(56, 189, 248, 0.15);
-      border-radius: 99px;
-      overflow: hidden;
-    }
+  // --- 2. MOBILE (Touch Events) ---
+  document.addEventListener('touchstart', (e) => {
+    clearTimeout(hideTimeout);
+    const touch = e.touches[0];
+    moveCursor(touch.clientX, touch.clientY);
+    cursor.classList.add('active-tap');
+  }, { passive: true });
 
-    .splash-loader-bar {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
-      border-radius: 99px;
-      animation: loadProgress 1.35s ease-in-out forwards;
-    }
+  document.addEventListener('touchmove', (e) => {
+    clearTimeout(hideTimeout);
+    const touch = e.touches[0];
+    moveCursor(touch.clientX, touch.clientY);
+  }, { passive: true });
 
-    /* ================= PWA INSTALL BUTTON & OVERLAY ================= */
-    .btn-install-animated {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: #0284c7;
-      color: #ffffff;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      animation: pulseGlow 2s infinite;
-      transition: background 0.2s ease;
-    }
+  document.addEventListener('touchend', () => {
+    cursor.classList.remove('active-tap');
+    // Ungli hatane ke 0.8 second baad hand fade-out ho jayega taaki screen saaf rahe
+    hideTimeout = setTimeout(() => {
+      cursor.style.opacity = '0';
+    }, 800);
+  }, { passive: true });
+</script>
 
-    .btn-install-animated:hover {
-      background: #0369a1;
-    }
-
-    #installOverlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    #installOverlay.show {
-      display: flex;
-      opacity: 1;
-    }
-
-    .install-card {
-      background: #0f172a;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 28px 36px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-      transform: scale(0.8);
-      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-
-    .checkmark {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 12px;
-    }
-
-    .checkmark-circle {
-      stroke: #22c55e;
-      stroke-width: 3;
-      stroke-dasharray: 166;
-      stroke-dashoffset: 166;
-      animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
-    }
-
-    .checkmark-check {
-      stroke: #22c55e;
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-dasharray: 48;
-      stroke-dashoffset: 48;
-      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
-    }
-
-    @keyframes iconPulse {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
-      50% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(56, 189, 248, 0); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
-    }
-
-    @keyframes pulseGlow {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
-      70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
-    }
-
-    @keyframes fadeUp {
-      0% { transform: translateY(6px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-
-    @keyframes loadProgress {
-      0% { width: 0%; }
-      60% { width: 75%; }
-      100% { width: 100%; }
-    }
-
-    @keyframes popIn {
-      to { transform: scale(1); }
-    }
-
-    @keyframes stroke {
-      100% { stroke-dashoffset: 0; }
-    }
-
-    @media print {
-      body * { visibility: hidden; }
-      #printableArea, #printableArea * { visibility: visible; }
-      #printableArea {
-        position: absolute; left: 0; top: 0; width: 100%;
-        background-color: #ffffff !important; color: #000000 !important; padding: 10px;
-      }
-      #printableArea th {
-        background-color: #f1f5f9 !important;
-        color: #000000 !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-      .no-print { display: none !important; }
-    }
-
-    .install-app-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
-      transition: all 0.2s ease;
-    }
-
-    .install-app-btn:hover {
-      background: linear-gradient(135deg, #1d4ed8, #1e40af);
-      transform: translateY(-1px);
-    }
-
-    @media print {
-      .install-app-btn {
-        display: none !important;
-      }
-    }
-
-    /* ================= INTERACTIVE THEME LINK / BUTTON ================= */
-    .rahul-tool-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(15, 23, 42, 0.92));
-      color: #e0f2fe;
-      text-decoration: none;
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      border-radius: 8px;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .rahul-tool-btn::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(
-        120deg,
-        transparent,
-        rgba(56, 189, 248, 0.35),
-        transparent
-      );
-      transition: left 0.55s ease;
-    }
-
-    .rahul-tool-btn:hover::before {
-      left: 140%;
-    }
-
-    .rahul-tool-btn:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.75), rgba(15, 23, 42, 0.95));
-      border-color: #38bdf8;
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
-    }
-
-    .rahul-tool-btn:active {
-      transform: scale(0.97);
-    }
-
-    .rahul-tool-btn .dl-icon {
-      color: #38bdf8;
-      transition: transform 0.25s ease;
-    }
-
-    .rahul-tool-btn:hover .dl-icon {
-      transform: translateY(2px);
-      color: #ffffff;
-    }
-
-    .rahul-tool-btn .version-pill {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(56, 189, 248, 0.18);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .rahul-tool-btn.downloading {
-      border-color: #22c55e;
-      box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
-    }
-
-    /* ================= PDF PREVIEW MODAL ================= */
-    .pdf-modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(5, 10, 20, 0.85);
-      backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .pdf-modal-overlay.active {
-      display: flex;
-    }
-
-    .pdf-modal-window {
-      width: 100%;
-      max-width: 960px;
-      height: 90vh;
-      background: #0f172a;
-      border: 1px solid #38bdf8;
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.25);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .pdf-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      background: #1e293b;
-      border-bottom: 1px solid #334155;
-      color: #f8fafc;
-      gap: 10px;
-    }
-
-    .pdf-modal-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pdf-status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    .pdf-modal-header h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .pdf-modal-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pdf-action-btn {
-      padding: 7px 14px;
-      border: none;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .close-btn { background: #ef4444; padding: 7px 11px; }
-    .close-btn:hover { background: #dc2626; }
-
-    .pdf-modal-body {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      background: #334155;
-      display: flex;
-      flex-direction: column;
-    }
-
-    #pdfPreviewFrame {
-      width: 100%;
-      height: 100%;
-      flex: 1;
-      display: block;
-      background: #ffffff;
-      border: none;
-    }
-
-    .pdf-loader {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e2e8f0;
-      font-size: 15px;
-      pointer-events: none;
-      z-index: 1;
-    }
-  </style>
+<link rel="icon" type="image/png" href="./icon-192.png">
 </head>
 <body class="min-h-screen flex flex-col">
+  <!-- AI & Robotics Animated Background -->
+<div id="ai-robotics-bg">
+  <div class="cyber-grid"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <canvas id="neural-canvas"></canvas>
+</div>
+
+<!-- Left Side Dock & Drawer -->
+<div class="dock-tabs dock-left">
+  <button class="dock-tab" onclick="openSidePanel('left', 'panel-left-1')">CCTNS TRAINING</button>
+  </div>
+
+<div id="side-drawer-left" class="side-drawer drawer-left">
+  <div class="drawer-header">
+    <span id="drawer-title-left">CCTNS TRAINING</span>
+    <button class="close-drawer" onclick="closeSidePanel()">✕</button>
+  </div>
+  <div id="panel-left-1" class="drawer-content">
+ <input
+    type="text"
+    id="trainingQuickSearch"
+    oninput="renderTrainingDockList()"
+    placeholder="PNO, नाम या यूनिट लिखें..."
+    class="w-full px-3 py-2 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 mb-2.5"
+  />
+
+  <div class="grid grid-cols-2 gap-2 mb-2">
+    <select
+      id="trainingQuickRank"
+      onchange="renderTrainingDockList()"
+      class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+    >
+      <option value="ALL">ALL RANKS</option>
+    </select>
+
+    <select
+      id="trainingQuickUnit"
+      onchange="renderTrainingDockList()"
+      class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+    >
+      <option value="ALL">ALL UNITS</option>
+    </select>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2 mb-3">
+    <select
+      id="trainingQuickCctnsGrade"
+      onchange="renderTrainingDockList()"
+      class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+    >
+      <option value="ALL">CCTNS: ALL</option>
+      <option value="AA">CCTNS: AA</option>
+      <option value="A">CCTNS: A</option>
+      <option value="B">CCTNS: B</option>
+      <option value="C">CCTNS: C</option>
+      <option value="PENDING">CCTNS: PENDING</option>
+      <option value="LOCKED">CCTNS: LOCKED</option>
+    </select>
+
+    <select
+      id="trainingQuickNlGrade"
+      onchange="renderTrainingDockList()"
+      class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+    >
+      <option value="ALL">NCL: ALL</option>
+      <option value="AA">NCL: AA</option>
+      <option value="A">NCL: A</option>
+      <option value="B">NCL: B</option>
+      <option value="C">NCL: C</option>
+      <option value="PENDING">NCL: PENDING</option>
+      <option value="LOCKED">NCL: LOCKED</option>
+    </select>
+  </div>
+
+  <div id="trainingQuickMeta" class="text-[11px] text-slate-400 mb-2">डेटा लोड हो रहा है...</div>
+  <div id="trainingQuickResults" class="space-y-2"></div>
+</div>
+
+  </div>
+</div>
+
+<!-- Side Dock Tab (Right Edge) -->
+<div class="dock-tabs dock-right">
+  <button type="button" class="dock-tab" onclick="openSidePanel('right', 'panel-cctns-quick')">CCTNS Phonebook</button>
+</div>
+
+<!-- Side Drawer (Quick Lookup) -->
+<div id="side-drawer-right" class="side-drawer drawer-right drawer-phonebook">
+  <div class="drawer-header">
+    <span id="drawer-title-right">CCTNS PHONEBOOK</span>
+    <button type="button" class="close-drawer" onclick="closeSidePanel()">✕</button>
+  </div>
+  <div id="panel-cctns-quick" class="drawer-content">
+  
+    <input
+      type="text"
+      id="quickLookupSearch"
+      oninput="renderQuickLookupList()"
+      placeholder="PNO, नाम या यूनिट लिखें..."
+      class="w-full px-3 py-2 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 mb-2.5"
+    />
+
+    <div class="grid grid-cols-2 gap-2 mb-3">
+      <select
+        id="quickLookupRank"
+        onchange="renderQuickLookupList()"
+        class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+      >
+        <option value="ALL">ALL RANKS</option>
+      </select>
+
+      <select
+        id="quickLookupUnit"
+        onchange="renderQuickLookupList()"
+        class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+      >
+        <option value="ALL">ALL UNITS</option>
+      </select>
+    </div>
+
+    <div id="quickLookupMeta" class="text-[11px] text-slate-400 mb-2">डेटा लोड हो रहा है...</div>
+    <div id="quickLookupResults" class="space-y-2"></div>
+  </div>
+</div>
+
+<div id="drawer-backdrop" onclick="closeSidePanel()"></div>
+<!-- Shared Backdrop -->
+<div id="drawer-backdrop" onclick="closeSidePanel()"></div>
 
   <!-- 1. PWA SPLASH SCREEN -->
   <div id="appSplash">
     <div class="splash-logo-wrap">
-      <img src="icon-1.png" alt="iGOT Dashboard Logo">
+      <img src="icon-512.png" alt="ITS Logo">
     </div>
-    <h2 class="splash-title">CCTNS Training Analytics</h2>
-    <p class="splash-subtitle">Commissionerate Lucknow</p>
+    <h2 class="splash-title">IT SOLUTION</h2>
+    <p class="splash-subtitle">One Solution For Any Computer Related Problems</p>
     <div class="splash-loader">
       <div class="splash-loader-bar"></div>
     </div>
@@ -474,7 +1584,7 @@
       </svg>
       <h3 style="margin: 0 0 6px; color: #f8fafc; font-family: 'Orbitron', sans-serif; font-size: 16px;">App Installed!</h3>
       <p style="margin: 0; color: #94a3b8; font-size: 13px;">
-        CCTNS Analytics Dashboard ab aapki Home Screen par taiyar hai.
+        IT Solution aapki Home Screen par taiyar hai.
       </p>
     </div>
   </div>
@@ -502,9 +1612,7 @@
   <header class="glass-card sticky top-0 z-40 border-b border-cyan-500/30 px-6 py-4 no-print">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-cyan-500/20 border border-cyan-400 flex items-center justify-center text-cyan-400 font-bold text-xl">
-          📊
-        </div>
+<img src="./icon-512.png" alt="Logo" class="w-10 h-10 rounded-lg object-contain">
         <div>
           <h1 class="brand-font text-lg md:text-xl font-bold text-cyan-400 tracking-wide">
             IT SOLUTION
@@ -551,10 +1659,59 @@
       </button>
     </div>
   </section>
-
-  <!-- Main Content -->
+  
+<!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 space-y-6">
+<!-- Video Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch no-print">
+  
+  <!-- Left Card: Video Player + Latest Course Ticker -->
+  <div class="glass-card rounded-xl p-5 min-w-0 h-full flex flex-col justify-between">
+    
+    <!-- Video Player -->
+    <div class="yt-detached-player w-full">
+      <div id="mediaStage" class="w-full h-full">
+        <div id="ytMainPlayer"></div>
+        <iframe
+          id="portalFrame"
+          class="hidden"
+          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        <video
+          id="mp4Player"
+          class="hidden"
+          controls
+          playsinline
+        ></video>
+      </div>
+    </div>
 
+    <!-- Right-to-Left Moving Latest Weekly Course Ticker -->
+    <div id="latestCourseTickerBar" class="glass-card rounded-xl px-4 py-2.5 mt-4 border border-cyan-400/30 flex items-center gap-3 overflow-hidden no-print">
+      <span class="shrink-0 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+        HIGHLIGHTS:
+      </span>
+      <div class="marquee-wrapper flex-1 overflow-hidden relative">
+        <div id="latestCourseMarqueeText" class="marquee-track text-xs md:text-sm font-semibold text-emerald-300">
+          Loading...
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right Card: Playlist Section -->
+  <div class="glass-card rounded-xl p-6 min-w-0 h-full flex flex-col">
+    <div class="yt-detached-playlist flex-1">
+      <div class="yt-pl-header">
+        <span>Playlist</span>
+        <span id="ytPlCount">0 Tracks</span>
+      </div>
+      <div id="ytDetachedList" class="yt-pl-scroll"></div>
+    </div>
+  </div>
+</div>
     <!-- Important Links -->
     <div class="glass-card rounded-xl p-5 no-print">
       <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Links</h3>
@@ -579,8 +1736,8 @@
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">LUCKNOW POLICE</p>
           </a>
 
-                  <a href="https://www.uppolice.gov.in" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="UP TRAFFIC">
-            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">UP TRAFFIC</p>
+          <a href="https://lucknowpolice.up.gov.in/ccvm/user_login.php" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="LUCKNOW POLICE CCVM">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">LUCKNOW POLICE CCVM</p>
           </a>
 
                   <a href="https://i4c.mha.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="I4C">
@@ -601,6 +1758,10 @@
 
 <a href="https://sahyog.mha.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="SAHYOG PORTAL">
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">SAHYOG PORTAL</p>
+          </a>
+
+<a href="https://cybersafe.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CYBER SAFE PORTAL">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">CYBER SAFE PORTAL</p>
           </a>
 
 <a href="https://cytrain.ncrb.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="CYTRAIN PORTAL">
@@ -691,10 +1852,6 @@
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">M PASSPORT</p>
           </a>
 
-          <a href="https://www.eci.gov.in/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="ECI">
-            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">ECI</p>
-          </a>
-
           <a href="https://jansunwai.up.nic.in/login" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="JANSUNWAI PORTAL">
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">JANSUNWAI PORTAL</p>
           </a>
@@ -727,11 +1884,363 @@
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">SHE BOX</p>
           </a>
 
+ <a href="https://msk.missionshaktiup.in/Home/UserLogin" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="MISSION SHAKTI KENDRA">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">MISSION SHAKTI KENDRA</p>
+          </a>
+
+ <a href="https://ts.uppolice.gov.in/eSakshyaMonitoringDashboard/Login.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="ESAKSHYA MONITORING DASHBORAD">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">ESAKSHYA MONITORING DASHBORAD</p>
+          </a>
+
+ <a href="https://ts.uppolice.gov.in/footpatrolling/Index.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="FOOT PETROLLING">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">FOOT PETROLLING</p>
+          </a>
+
+        </div>
+      </div>
+  </div>
+
+
+<!-- Circuler & SOP Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+
+      <!-- Circuler Section (Expandable Accordion) -->
+      <div class="glass-card rounded-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-semibold text-slate-200">Important Circulers</h3>
+          <span class="text-[11px] text-cyan-400">Section पर टैप करें</span>
+        </div>
+
+        <div class="sop-accordion-list" id="circularAccordion">
+
+          <!-- Section 1 -->
+          <div class="sop-acc-item">
+            <button type="button" class="sop-acc-header" onclick="toggleSopSection(this)">
+              <span class="sop-acc-title-wrap">
+                <span>📂 Section 1 : CCTNS Circulers</span>
+                <span class="sop-acc-badge">2 Items</span>
+              </span>
+              <svg class="sop-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sop-acc-collapse">
+              <div class="sop-acc-inner">
+                <ul class="sop-sub-list">
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://uppolice.gov.in/site/writereaddata/siteContent/cctns/cctns%202025/202511231307432765CEIR.pdf"
+                       data-doc-title="Yaksh SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>1. CEIR पोर्टल पर प्रतिदिन Login किये जाने एवं अधिकतम Mobiles की Recovery करने के सम्बन्ध में।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://uppolice.gov.in/site/writereaddata/siteContent/cctns/cctns%202025/202511231312174622eSakshya.pdf"
+                       data-doc-title="CCTNS SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>2. ई-साक्ष्य मोबाइल ऐप के पर्यवेक्षण हेतु उपलब्ध डैशबोर्ड का प्रतिदिन अवलोकन करते हुये SID Creation एवं SID की FIR से Linking किये जाने की समीक्षा करने विषयक ।</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="sop-acc-item">
+            <button type="button" class="sop-acc-header" onclick="toggleSopSection(this)">
+              <span class="sop-acc-title-wrap">
+                <span>📂 Section 2 : YAKSH Circulers</span>
+                <span class="sop-acc-badge">13 Items</span>
+              </span>
+              <svg class="sop-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sop-acc-collapse">
+              <div class="sop-acc-inner">
+                <ul class="sop-sub-list">
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/de1d28870ef24451.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>1. Yaksh ऐप के प्रभावी क्रियान्वयन हेतु SOP व आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/a215c96bd46c4bd3.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>2. Yaksh ऐप के प्रारम्भिक कार्यों के सम्पादन हेतु आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/63fe48e9d92749df.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>3. Yaksh ऐप के अन्तर्गत थाना का वर्गीकरण, कर्मी सत्यापन, गाँव / मोहल्ला का सत्यापन, हल्का / चौकी सत्यापन, बीट सत्यापन सम्बन्धी आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/cd1b595ef8a148c4.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>4. Yaksh ऐप के अन्तर्गत अपराधियों के सत्यापन की कार्यवाही सम्बन्धी आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/efbcd54b3fcd4775.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>5. Yaksh ऐप के अन्तर्गत हिस्ट्रीशीटर अपराधियों के सत्यापन की कार्यवाही सम्बन्धी आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/38344194200d45bc.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>6. Yaksh ऐप के अन्तर्गत जीआरपी थाना स्तर से की जाने वाली कार्यवाही सम्बन्धी आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/f486e55361064ee8.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>7. Yaksh ऐप के अन्तर्गत बीट कर्मी द्वारा की जाने वाली अपराधी सत्यापन की प्रक्रिया सम्बन्धी आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/adcab36428f4442c.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>8. Yaksh ऐप के अन्तर्गत 21 अपराध श्रेणियों से सम्बन्धित अपराधियों की डाटा फीडिंग के सम्बन्ध में आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/52a236b38f44402b.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>9. Yaksh ऐप के अन्तर्गत पर्यवेक्षण अधिकारियों को यक्ष ऐप में दिये जाने वाले features सम्बन्धी आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/f910f1a8126f4b3a.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>10. यक्ष / Yaksh ऐप के अन्तर्गत चौकी / हल्का इंचार्ज एवं थाना प्रभारी द्वारा बीट सूचना पर की गयी कार्यवाही अपडेट करने की प्रक्रिया सम्बन्धी आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/c61c699ccfd045f6.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>11. यक्ष ऐप के डाटाबेस में उपलब्ध कतिपय अपराधियों की नामजदगी विवेचना के दौरान गलत पाये जाने या कुछ अभियुक्तों को मा0 न्यायालय द्वारा विचारण के उपरान्त दोषमुक्त कर दिया गया हो, ऐसे अपराधियों की निगरानी/सत्यापन के सम्बन्ध में आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/dc4a967a8c984b50.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>12. यक्ष ऐप के अन्तर्गत Broadcast एवं SOS सुविधा सम्बन्धी आवश्यक दिशा निर्देश।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://yaksh.ai/media/docs/dfe056757ba54171.pdf"
+                       data-doc-title="NCRP SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>13. यक्ष ऐप के अन्तर्गत थाना स्तर पर Missing Person Record को गाँव / मोहल्ला allot करने की प्रक्रिया।</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="sop-acc-item">
+            <button type="button" class="sop-acc-header" onclick="toggleSopSection(this)">
+              <span class="sop-acc-title-wrap">
+                <span>📂 Section 3 : CYBER Circulers</span>
+                <span class="sop-acc-badge">2 Items</span>
+              </span>
+              <svg class="sop-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sop-acc-collapse">
+              <div class="sop-acc-inner">
+                <ul class="sop-sub-list">
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="./Yaksh SOP - Circular No. 1.pdf"
+                       data-doc-title="e-Sakshya SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>1. घटनास्थल की वीडियोग्राफी एवं e-Sakshya अपलोड करने की प्रक्रिया।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="./Yaksh SOP - Circular No. 1.pdf"
+                       data-doc-title="ICJS SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>2. ICJS एवं e-Prosecution डेटा सिंक करने हेतु दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SOP Section (Expandable Accordion) -->
+      <div class="glass-card rounded-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-semibold text-slate-200">Important SOPs</h3>
+          <span class="text-[11px] text-cyan-400">Section पर टैप करें</span>
+        </div>
+
+        <div class="sop-accordion-list" id="sopAccordion">
+
+          <!-- Section 1 -->
+          <div class="sop-acc-item">
+            <button type="button" class="sop-acc-header" onclick="toggleSopSection(this)">
+              <span class="sop-acc-title-wrap">
+                <span>📂 Section 1 : CCTNS Portal SOP</span>
+                <span class="sop-acc-badge">2 Items</span>
+              </span>
+              <svg class="sop-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sop-acc-collapse">
+              <div class="sop-acc-inner">
+                <ul class="sop-sub-list">
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://ts.uppolice.gov.in/CCTNS-Training/pdf/gd.pdf"
+                       data-doc-title="Yaksh SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>1. सीसीटीएनएस मे जनरल डायरी जोडना।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="https://ts.uppolice.gov.in/CCTNS-Training/pdf/gd.pdf"
+                       data-doc-title="CCTNS SOP - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>2. सीसीटीएनएस मे प्रथम सूचना रिपोर्ट का पंजीकरण करना।</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="sop-acc-item">
+            <button type="button" class="sop-acc-header" onclick="toggleSopSection(this)">
+              <span class="sop-acc-title-wrap">
+                <span>📂 Section 2 : YAKSH Portal SOP</span>
+                <span class="sop-acc-badge">13 Items</span>
+              </span>
+              <svg class="sop-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sop-acc-collapse">
+              <div class="sop-acc-inner">
+                <ul class="sop-sub-list">
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="./Yaksh SOP - Circular No. 1.pdf"
+                       data-doc-title="Yaksh SOP Circular 1 - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>1. Yaksh ऐप के प्रभावी क्रियान्वयन हेतु SOP व आवश्यक दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                  </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="sop-acc-item">
+            <button type="button" class="sop-acc-header" onclick="toggleSopSection(this)">
+              <span class="sop-acc-title-wrap">
+                <span>📂 Section 3 : CYBER Portal SOP</span>
+                <span class="sop-acc-badge">2 Items</span>
+              </span>
+              <svg class="sop-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sop-acc-collapse">
+              <div class="sop-acc-inner">
+                <ul class="sop-sub-list">
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="./Yaksh SOP - Circular No. 1.pdf"
+                       data-doc-title="Cyber SOP 1 - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>1. साइबर अपराध शिकायतों के त्वरित पंजीकरण एवं होल्ड/रिफंड प्रक्रिया हेतु SOP।</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                       data-pdf-url="./Yaksh SOP - Circular No. 1.pdf"
+                       data-doc-title="Cyber SOP 2 - Preview"
+                       onclick="openPdfPreviewModal(this)"
+                       class="rahul-tool-btn">
+                      <span>2. NCRP एवं समन्वय पोर्टल पर समन्वय व कार्रवाई हेतु दिशा-निर्देश।</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Software & Forms Section -->
+ <!-- Software & Forms Section -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
       <div class="glass-card rounded-xl p-5">
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Softwares</h3>
@@ -809,7 +2318,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
           <div>
             <a href="javascript:void(0)"
-               data-pdf-url="./gd.pdf"
+               data-pdf-url="./EL_Form.pdf"
                data-doc-title="EL FORM - Preview"
                onclick="openPdfPreviewModal(this)"
                class="rahul-tool-btn"
@@ -820,7 +2329,7 @@
 
           <div>
             <a href="javascript:void(0)"
-               data-pdf-url="./gd.pdf"
+               data-pdf-url="./EL_Form.pdf"
                data-doc-title="EL FORM - Preview"
                onclick="openPdfPreviewModal(this)"
                class="rahul-tool-btn"
@@ -831,7 +2340,7 @@
 
           <div>
             <a href="javascript:void(0)"
-               data-pdf-url="./gd.pdf"
+               data-pdf-url="./EL_Form.pdf"
                data-doc-title="EL FORM - Preview"
                onclick="openPdfPreviewModal(this)"
                class="rahul-tool-btn"
@@ -842,7 +2351,7 @@
 
           <div>
             <a href="javascript:void(0)"
-               data-pdf-url="./gd.pdf"
+               data-pdf-url="./EL_Form.pdf"
                data-doc-title="EL FORM - Preview"
                onclick="openPdfPreviewModal(this)"
                class="rahul-tool-btn"
@@ -852,7 +2361,7 @@
           </div>
           <div>
             <a href="javascript:void(0)"
-               data-pdf-url="./gd.pdf"
+               data-pdf-url="./EL_Form.pdf"
                data-doc-title="EL FORM - Preview"
                onclick="openPdfPreviewModal(this)"
                class="rahul-tool-btn"
@@ -863,7 +2372,8 @@
         </div>
       </div>
     </div>
-
+<!-- Admin-only Phonebook Section (Hidden by default until Admin login) -->
+    <div id="adminPhonebookSection" class="hidden space-y-6">
     <!-- Filters (Matched to Sheet Columns: PNO, Name, Rank, Posting District, Posting Unit, Mobile Number) -->
     <div class="glass-card rounded-xl p-5 no-print">
       <div class="flex items-center justify-between mb-3">
@@ -944,6 +2454,7 @@
         </table>
       </div>
     </div>
+</div>
   </main>
 
   <!-- Interactive PDF Preview Modal -->
@@ -995,9 +2506,33 @@
       </form>
     </div>
   </div>
+<button class="chat-launcher" id="chatToggle" title="OM से बात करें">
+  <div class="om-avatar-wrap">
+    <img src="https://itsirg.github.io/ITSOLUTION/bot1.png" alt="OM Avatar" class="om-pose-idle" />
+    <img src="https://itsirg.github.io/ITSOLUTION/bot_namaste.png" alt="OM Namaste" class="om-pose-namaste" />
+  </div>
+</button>
 
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <img src="https://itsirg.github.io/ITSOLUTION/bot1.png" alt="OM Avatar" />
+      <span id="botNameTitle">OM - AI Assistant</span>
+    </div>
+    <div class="win-controls">
+      <button type="button" class="win-btn" id="minBtn" title="Minimize">−</button>
+      <button type="button" class="win-btn" id="maxBtn" title="Maximize">□</button>
+      <button type="button" class="win-btn close-btn" id="closeBtn" title="Close">×</button>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <form class="chat-footer" id="chatForm">
+    <input type="text" id="userInput" placeholder="यहाँ लिखें..." autocomplete="off" required />
+    <button type="submit" class="send-btn" id="sendBtn">भेजें</button>
+  </form>
+</div>
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3yrY4ETTYDhiSW5iKuoEDD5B1K-o08O-0rBIWHBtdJpk2PYC5Y0zbLC27ocp-l0Ls/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh2ra5yAT3e7JYmn33SXnhwrW6SPEUeNWdVXZmHIChPS-EtNCN2tJiA14qF6kF6hZ2/exec";
     const AUTO_REFRESH_INTERVAL_MS = 120000;
 
     let masterData = [];
@@ -1414,6 +2949,12 @@
       document.getElementById("adminModal").classList.add("hidden");
     }
 
+window.addEventListener("DOMContentLoaded", () => {
+      syncPhonebookSectionVisibility();
+      fetchLiveCloudData(false);
+      startAutoRefresh();
+    });
+
     async function verifyAdminLogin(e) {
       e.preventDefault();
       const username = document.getElementById("adminUser").value.trim();
@@ -1442,12 +2983,17 @@
             toggleBtn.textContent = "⚙️ Admin Controls";
             toggleBtn.classList.replace("bg-cyan-600", "bg-amber-600");
           }
+          syncPhonebookSectionVisibility();
           renderTable();
         } else {
+          adminCreds = null;
+          syncPhonebookSectionVisibility();
           errEl.textContent = `❌ ${data.message || "गलत Username या Password!"}`;
           errEl.classList.remove("hidden");
         }
       } catch (err) {
+        adminCreds = null;
+        syncPhonebookSectionVisibility();
         errEl.textContent = "❌ सर्वर से संपर्क नहीं हो सका। SCRIPT_URL जाँचें।";
         errEl.classList.remove("hidden");
       } finally {
@@ -1464,6 +3010,7 @@
         toggleBtn.textContent = "🔐 Admin Panel";
         toggleBtn.classList.replace("bg-amber-600", "bg-cyan-600");
       }
+      syncPhonebookSectionVisibility();
       renderTable();
     }
   </script>
@@ -1585,5 +3132,1111 @@
       document.body.style.overflow = "";
     }
   </script>
+<!-- YouTube IFrame API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<!-- Multi-Source Video & Playlist Controller -->
+<script>
+  const detachedSongs = [
+    {
+      type: "mp4",
+      src: "./intro.mp4",
+      thumb: "https://img.youtube.com/vi/2e4QcK9ap2s/default.jpg",
+      title: "ITS Intro",
+      artist: "IT SOLUTION OFFICAL"
+    },
+    {
+      type: "youtube",
+      id: "zsOYnYMi3B8",
+      thumb: "https://img.youtube.com/vi/zsOYnYMi3B8/default.jpg",
+      title: "UP POLICE ANTHUM",
+      artist: "UP POLICE"
+    },
+    {
+      type: "youtube",
+      id: "2e4QcK9ap2s",
+      thumb: "https://img.youtube.com/vi/2e4QcK9ap2s/default.jpg",
+      title: "iGOT Karmyogi",
+      artist: "iGOT Portal"
+    },
+    {
+      type: "mp4",
+      src: "https://ts.uppolice.gov.in/CCTNS-Training/video/gdregistrion.mp4",
+      thumb: "https://img.youtube.com/vi/2e4QcK9ap2s/default.jpg",
+      title: "GD Registration Training",
+      artist: "UP Police CCTNS Training"
+    }
+  ];
+
+  let ytApiReady = false;
+  let ytPlayerReady = false;
+  let detachedPlayer = null;
+  let activeTrackIndex = 0;
+  let userUnmuted = false;
+  let pendingYouTubeLoad = null;
+  let initialPlaybackStarted = false;
+
+  const portalFrame = document.getElementById("portalFrame");
+  const mp4Player = document.getElementById("mp4Player");
+  const listContainer = document.getElementById("ytDetachedList");
+  const countLabel = document.getElementById("ytPlCount");
+  const soundToggleBtn = document.getElementById("ytDetachedSoundBtn");
+
+  const iconMuted = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+  const iconUnmuted = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+
+  function syncSoundIcon(isMuted) {
+    if (soundToggleBtn) {
+      soundToggleBtn.innerHTML = isMuted ? iconMuted : iconUnmuted;
+    }
+  }
+
+  function getYouTubeIframe() {
+    return document.querySelector("#mediaStage iframe:not(#portalFrame)");
+  }
+
+  function renderDetachedPlaylist() {
+    if (countLabel) {
+      countLabel.textContent = `${detachedSongs.length} Tracks`;
+    }
+    if (!listContainer) return;
+
+    listContainer.innerHTML = detachedSongs
+      .map((item, i) => {
+        const isPlaying = i === activeTrackIndex;
+        const thumbSrc =
+          item.thumb ||
+          (item.type === "youtube"
+            ? `https://img.youtube.com/vi/${item.id}/default.jpg`
+            : "");
+        return `
+          <div class="yt-pl-card ${isPlaying ? "active" : ""}" onclick="selectDetachedSong(${i})">
+            <img class="yt-pl-thumb" src="${thumbSrc}" alt="${item.title}" loading="lazy" />
+            <div class="yt-pl-meta">
+              <div class="yt-pl-title">${i + 1}. ${item.title}</div>
+              <div class="yt-pl-sub">${item.artist}</div>
+            </div>
+            <span class="yt-pl-badge">${isPlaying ? "▶️ Playing" : "Play"}</span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function hideNonYouTubeMedia() {
+    if (portalFrame) {
+      portalFrame.classList.add("hidden");
+      portalFrame.style.display = "none";
+      portalFrame.removeAttribute("src");
+    }
+    if (mp4Player) {
+      mp4Player.classList.add("hidden");
+      mp4Player.style.display = "none";
+      mp4Player.onended = null;
+      mp4Player.onerror = null;
+      mp4Player.pause();
+      mp4Player.removeAttribute("src");
+      mp4Player.load();
+    }
+  }
+
+  function pauseYouTubeIfPlaying() {
+    if (detachedPlayer && ytPlayerReady && typeof detachedPlayer.pauseVideo === "function") {
+      try {
+        detachedPlayer.pauseVideo();
+      } catch (_) {}
+    }
+    const ytIframe = getYouTubeIframe();
+    if (ytIframe) {
+      ytIframe.style.display = "none";
+    }
+  }
+
+  function applyYouTubePlayback(videoId, shouldUnmute) {
+    if (!detachedPlayer || !ytPlayerReady) {
+      pendingYouTubeLoad = { videoId, shouldUnmute };
+      return;
+    }
+
+    if (typeof detachedPlayer.loadVideoById === "function") {
+      detachedPlayer.loadVideoById(videoId);
+    }
+
+    if (shouldUnmute) {
+      detachedPlayer.unMute();
+      detachedPlayer.setVolume(100);
+      syncSoundIcon(false);
+    } else {
+      detachedPlayer.mute();
+      syncSoundIcon(true);
+    }
+  }
+
+  function loadMediaItem(item, shouldUnmute = userUnmuted) {
+    if (!item) return;
+
+    if (item.type === "youtube") {
+      hideNonYouTubeMedia();
+      const ytIframe = getYouTubeIframe();
+      if (ytIframe) {
+        ytIframe.style.display = "block";
+      }
+      applyYouTubePlayback(item.id, shouldUnmute);
+      return;
+    }
+
+    pauseYouTubeIfPlaying();
+
+    if (item.type === "mp4" && mp4Player) {
+      if (portalFrame) {
+        portalFrame.classList.add("hidden");
+        portalFrame.style.display = "none";
+        portalFrame.removeAttribute("src");
+      }
+
+      mp4Player.classList.remove("hidden");
+      mp4Player.style.display = "block";
+      mp4Player.preload = "metadata";
+      mp4Player.src = item.src;
+      mp4Player.muted = !shouldUnmute;
+      mp4Player.onended = () => {
+        const next = (activeTrackIndex + 1) % detachedSongs.length;
+        selectDetachedSong(next, true);
+      };
+      mp4Player.onerror = () => {
+        console.error("MP4 Load Error:", item.src, mp4Player.error);
+      };
+      syncSoundIcon(mp4Player.muted);
+      mp4Player.play().catch((err) => console.warn("MP4 play warning:", err));
+      return;
+    }
+
+    if (mp4Player) {
+      mp4Player.classList.add("hidden");
+      mp4Player.style.display = "none";
+      mp4Player.onended = null;
+      mp4Player.onerror = null;
+      mp4Player.pause();
+      mp4Player.removeAttribute("src");
+      mp4Player.load();
+    }
+
+    if (portalFrame) {
+      portalFrame.classList.remove("hidden");
+      portalFrame.style.display = "block";
+      portalFrame.src = item.src;
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function () {
+    ytApiReady = true;
+    const firstYtItem = detachedSongs.find((s) => s.type === "youtube") || detachedSongs[0];
+    if (!firstYtItem) return;
+
+    detachedPlayer = new YT.Player("ytMainPlayer", {
+      videoId: firstYtItem.id,
+      playerVars: {
+        autoplay: detachedSongs[activeTrackIndex]?.type === "youtube" ? 1 : 0,
+        mute: 1,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: (e) => {
+          ytPlayerReady = true;
+          e.target.mute();
+          if (detachedSongs[activeTrackIndex]?.type === "youtube") {
+            syncSoundIcon(true);
+            if (pendingYouTubeLoad) {
+              const { videoId, shouldUnmute } = pendingYouTubeLoad;
+              pendingYouTubeLoad = null;
+              applyYouTubePlayback(videoId, shouldUnmute);
+            } else {
+              applyYouTubePlayback(detachedSongs[activeTrackIndex].id, userUnmuted);
+            }
+          } else {
+            const ytIframe = getYouTubeIframe();
+            if (ytIframe) ytIframe.style.display = "none";
+            try {
+              e.target.pauseVideo();
+            } catch (_) {}
+          }
+        },
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.ENDED && detachedSongs[activeTrackIndex]?.type === "youtube") {
+            const next = (activeTrackIndex + 1) % detachedSongs.length;
+            selectDetachedSong(next, true);
+          }
+        }
+      }
+    });
+  };
+
+  window.selectDetachedSong = function (index, isAutoAdvance = false) {
+    if (index < 0 || index >= detachedSongs.length) return;
+    if (!isAutoAdvance) {
+      userUnmuted = true;
+    }
+    activeTrackIndex = index;
+    renderDetachedPlaylist();
+    loadMediaItem(detachedSongs[index], userUnmuted);
+  };
+
+  window.toggleDetachedSound = function () {
+    const activeItem = detachedSongs[activeTrackIndex];
+    if (activeItem?.type === "mp4" && mp4Player) {
+      mp4Player.muted = !mp4Player.muted;
+      userUnmuted = !mp4Player.muted;
+      syncSoundIcon(mp4Player.muted);
+      if (!mp4Player.muted && mp4Player.paused) {
+        mp4Player.play().catch((err) => console.warn("MP4 unmute play warning:", err));
+      }
+      return;
+    }
+
+    if (detachedPlayer && ytPlayerReady && typeof detachedPlayer.isMuted === "function") {
+      if (detachedPlayer.isMuted()) {
+        detachedPlayer.unMute();
+        detachedPlayer.setVolume(100);
+        userUnmuted = true;
+        syncSoundIcon(false);
+      } else {
+        detachedPlayer.mute();
+        userUnmuted = false;
+        syncSoundIcon(true);
+      }
+    }
+  };
+
+  function startInitialPlaylistPlayback() {
+    if (initialPlaybackStarted || !detachedSongs.length) return;
+    initialPlaybackStarted = true;
+    activeTrackIndex = 0;
+    renderDetachedPlaylist();
+    loadMediaItem(detachedSongs[0], false);
+  }
+
+  renderDetachedPlaylist();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startInitialPlaylistPlayback, { once: true });
+  } else {
+    startInitialPlaylistPlayback();
+  }
+</script>
+<script>
+    const BOT_NAME = "OM";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwr_giDfujCHro_hYd0mWeF1s2glFAzj6kXa7jX6hscpm3pV4zbTlLCSdoReZG1wlvJTA/exec";
+
+    const chatToggle = document.getElementById("chatToggle");
+    const chatWindow = document.getElementById("chatWindow");
+    const chatBody = document.getElementById("chatBody");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const botNameTitle = document.getElementById("botNameTitle");
+
+    const minBtn = document.getElementById("minBtn");
+    const maxBtn = document.getElementById("maxBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    botNameTitle.textContent = BOT_NAME;
+
+    function openChatWindow() {
+      chatWindow.classList.add("open");
+      chatWindow.classList.remove("minimized");
+      minBtn.textContent = "−";
+      chatToggle.classList.add("hidden");
+      userInput.focus();
+    }
+
+    function closeChatWindow() {
+      chatWindow.classList.remove("open", "minimized", "maximized");
+      minBtn.textContent = "−";
+      maxBtn.textContent = "□";
+      chatToggle.classList.remove("hidden");
+    }
+
+    chatToggle.addEventListener("click", () => {
+      openChatWindow();
+    });
+
+    minBtn.addEventListener("click", () => {
+      chatWindow.classList.remove("maximized");
+      maxBtn.textContent = "□";
+      const isMin = chatWindow.classList.toggle("minimized");
+      minBtn.textContent = isMin ? "▢" : "−";
+    });
+
+    maxBtn.addEventListener("click", () => {
+      chatWindow.classList.remove("minimized");
+      minBtn.textContent = "−";
+      const isMax = chatWindow.classList.toggle("maximized");
+      maxBtn.textContent = isMax ? "❐" : "□";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      closeChatWindow();
+    });
+
+    function addMessage(text, sender) {
+      const row = document.createElement("div");
+      row.className = `msg-row ${sender}`;
+
+      if (sender === "bot") {
+        row.innerHTML = `
+          <img src="https://itsirg.github.io/ITSOLUTION/bot_namaste.png" alt="${BOT_NAME}" />
+          <div class="msg-bubble"></div>
+        `;
+        row.querySelector(".msg-bubble").textContent = text;
+      } else {
+        row.innerHTML = `<div class="msg-bubble"></div>`;
+        row.querySelector(".msg-bubble").textContent = text;
+      }
+
+      chatBody.appendChild(row);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return row.querySelector(".msg-bubble");
+    }
+
+    addMessage(`नमस्ते! मेरा नाम ${BOT_NAME} है ।  मैं आपकी क्या सहायता कर सकता हूँ?`, "bot");
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      addMessage(text, "user");
+      userInput.value = "";
+      userInput.disabled = true;
+      sendBtn.disabled = true;
+      const botBubble = addMessage("", "bot");
+botBubble.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        botBubble.textContent = data.reply || "कोई उत्तर नहीं मिला।";
+      } catch (err) {
+        botBubble.textContent = "कनेक्शन में समस्या आई। URL या इंटरनेट जाँचें।";
+      } finally {
+        userInput.disabled = false;
+        sendBtn.disabled = false;
+        userInput.focus();
+      }
+    });
+  (function () {
+  const canvas = document.getElementById('neural-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height, nodes = [];
+
+  // Mobile par kam nodes taaki battery aur performance smooth rahe
+  const getNodeCount = () => (window.innerWidth < 768 ? 35 : 70);
+  const connectionDistance = 130;
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  class Node {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.6;
+      this.vy = (Math.random() - 0.5) * 0.6;
+      this.radius = Math.random() * 2 + 1.2;
+      this.isAccent = Math.random() > 0.8; // Kuch nodes cyan highlight honge
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = this.isAccent ? '#38bdf8' : 'rgba(148, 163, 184, 0.7)';
+      ctx.fill();
+    }
+  }
+
+  function init() {
+    resize();
+    nodes = [];
+    const count = getNodeCount();
+    for (let i = 0; i < count; i++) {
+      nodes.push(new Node());
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].update();
+      nodes[i].draw();
+
+      // Neural network connections draw karein
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < connectionDistance) {
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          const alpha = (1 - dist / connectionDistance) * 0.35;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', init);
+  init();
+  animate();
+})();
+function toggleSopSection(headerBtn) {
+  const currentItem = headerBtn.closest(".sop-acc-item");
+  const container = headerBtn.closest(".sop-accordion-list");
+  if (!currentItem || !container) return;
+
+  const isAlreadyOpen = currentItem.classList.contains("active");
+
+  container.querySelectorAll(".sop-acc-item.active").forEach((item) => {
+    item.classList.remove("active");
+  });
+
+  if (!isAlreadyOpen) {
+    currentItem.classList.add("active");
+  }
+}
+
+function openSidePanel(side, panelId) {
+  closeSidePanel();
+
+  const drawer = document.getElementById(`side-drawer-${side}`);
+  const backdrop = document.getElementById("drawer-backdrop");
+  const titleEl = document.getElementById(`drawer-title-${side}`);
+  if (!drawer) return;
+
+  drawer.querySelectorAll(".drawer-content").forEach((el) => {
+    el.style.display = "none";
+  });
+
+  const activeSection = document.getElementById(panelId);
+  if (activeSection) {
+    activeSection.style.display = "block";
+    const heading = activeSection.querySelector("h4");
+    if (titleEl) {
+      titleEl.textContent = heading ? heading.textContent : "Details";
+    }
+  }
+
+  if (panelId === "panel-left-1") {
+    if (typeof window.fetchTrainingDockData === "function") {
+      window.fetchTrainingDockData();
+    } else if (typeof window.renderTrainingDockList === "function") {
+      window.renderTrainingDockList();
+    }
+  }
+
+  if (panelId === "panel-cctns-quick") {
+    if (typeof window.populateQuickLookupFilters === "function") {
+      window.populateQuickLookupFilters();
+    }
+    if (typeof window.renderQuickLookupList === "function") {
+      window.renderQuickLookupList();
+    }
+  }
+
+  drawer.classList.add("open");
+  if (backdrop) backdrop.classList.add("show");
+  document.body.classList.add("drawer-open");
+}
+
+function closeSidePanel() {
+  document.querySelectorAll(".side-drawer.open").forEach((el) => {
+    el.classList.remove("open");
+  });
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (backdrop) backdrop.classList.remove("show");
+  document.body.classList.remove("drawer-open");
+}
+
+window.openSidePanel = openSidePanel;
+window.closeSidePanel = closeSidePanel;
+
+
+
+
+function populateQuickLookupFilters() {
+  const rankSelect = document.getElementById("quickLookupRank");
+  const unitSelect = document.getElementById("quickLookupUnit");
+  if (!rankSelect || !unitSelect || !Array.isArray(masterData)) return;
+
+  const prevRank = rankSelect.value || "ALL";
+  const prevUnit = unitSelect.value || "ALL";
+
+  const ranks = [...new Set(masterData.map((r) => String(r["Rank"] || "").trim()).filter(Boolean))].sort();
+  const units = [...new Set(masterData.map((r) => String(r["Posting Unit"] || "").trim()).filter(Boolean))].sort();
+
+  rankSelect.innerHTML =
+    `<option value="ALL">ALL RANKS</option>` +
+    ranks.map((rk) => `<option value="${escapeHtmlAttr(rk)}">${escapeHtmlText(rk)}</option>`).join("");
+  rankSelect.value = ranks.includes(prevRank) ? prevRank : "ALL";
+
+  unitSelect.innerHTML =
+    `<option value="ALL">ALL UNITS</option>` +
+    units.map((u) => `<option value="${escapeHtmlAttr(u)}">${escapeHtmlText(u)}</option>`).join("");
+  unitSelect.value = units.includes(prevUnit) ? prevUnit : "ALL";
+}
+
+function renderQuickLookupList() {
+  const container = document.getElementById("quickLookupResults");
+  const metaEl = document.getElementById("quickLookupMeta");
+  if (!container) return;
+
+  const list = Array.isArray(masterData) ? masterData : [];
+  if (!list.length) {
+    if (metaEl) metaEl.textContent = "अभी क्लाउड डेटा उपलब्ध नहीं है।";
+    container.innerHTML = `<div class="data-card text-xs text-slate-400">डेटा सिंक होने की प्रतीक्षा करें।</div>`;
+    return;
+  }
+
+  const query = (document.getElementById("quickLookupSearch")?.value || "").trim().toLowerCase();
+  const rankVal = document.getElementById("quickLookupRank")?.value || "ALL";
+  const unitVal = document.getElementById("quickLookupUnit")?.value || "ALL";
+
+  const matches = list.filter((row) => {
+    const pno = String(row["PNO"] || "").trim();
+    const name = getRowName(row);
+    const rank = String(row["Rank"] || "").trim();
+    const dist = String(row["Posting District"] || "").trim();
+    const unit = String(row["Posting Unit"] || "").trim();
+    const mobile = getRowMobile(row);
+
+    if (rankVal !== "ALL" && rank !== rankVal) return false;
+    if (unitVal !== "ALL" && unit !== unitVal) return false;
+
+    if (!query) return true;
+    return [pno, name, rank, dist, unit, mobile].some((v) => String(v).toLowerCase().includes(query));
+  });
+
+  const maxPreview = 40;
+  const shown = matches.slice(0, maxPreview);
+
+  if (metaEl) {
+    metaEl.textContent = matches.length
+      ? `${matches.length.toLocaleString()} में से ${shown.length} संपर्क दिख रहे हैं`
+      : "0 संपर्क मिले";
+  }
+
+  if (!shown.length) {
+    container.innerHTML = `<div class="data-card text-xs text-slate-400">कोई मेल खाता रिकॉर्ड नहीं मिला।</div>`;
+    return;
+  }
+
+  container.innerHTML = shown
+    .map((r) => {
+      const pno = String(r["PNO"] || "").trim();
+      const name = getRowName(r) || "N/A";
+      const rank = String(r["Rank"] || "").trim();
+      const unit = String(r["Posting Unit"] || "").trim();
+      const dist = String(r["Posting District"] || "").trim();
+      const mobile = getRowMobile(r);
+
+      const mobileAction = mobile
+        ? `<div class="flex items-center gap-1.5 mt-2">
+             <a href="tel:${escapeHtmlAttr(mobile)}" class="px-2.5 py-1 rounded bg-emerald-600/25 border border-emerald-400/40 text-emerald-300 text-xs font-mono hover:bg-emerald-600/40">
+               📞 ${escapeHtmlText(mobile)}
+             </a>
+             <button type="button" onclick="copyQuickMobile('${escapeHtmlAttr(mobile)}', this)" class="quick-copy-btn">
+               Copy
+             </button>
+           </div>`
+        : `<div class="text-[11px] text-slate-500 italic mt-1.5">मोबाइल नंबर उपलब्ध नहीं</div>`;
+
+      return `
+        <div class="data-card">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold text-white">${escapeHtmlText(name)}</div>
+              <div class="text-[11px] text-cyan-300 font-mono">PNO: ${escapeHtmlText(pno || "-")}</div>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">${escapeHtmlText(rank || "-")}</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1">
+            ${escapeHtmlText(unit || "N/A")}${dist ? " • " + escapeHtmlText(dist) : ""}
+          </div>
+          ${mobileAction}
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function copyQuickMobile(num, btnEl) {
+  if (!num || !navigator.clipboard) return;
+  navigator.clipboard.writeText(num).then(() => {
+    if (!btnEl) return;
+    const prev = btnEl.textContent;
+    btnEl.textContent = "Copied!";
+    setTimeout(() => {
+      btnEl.textContent = prev;
+    }, 1200);
+  }).catch(() => {});
+}
+
+window.openSidePanel = function openSidePanel(side, panelId) {
+  // यदि दूसरी तरफ का कोई ड्रॉअर पहले से खुला है, तो उसे बंद करें
+  document.querySelectorAll(".side-drawer.open").forEach((el) => {
+    if (el.id !== `side-drawer-${side}`) {
+      el.classList.remove("open");
+    }
+if (panelId === "panel-left-1" && typeof fetchTrainingDockData === "function") {
+  fetchTrainingDockData();
+}  });
+
+  const drawer = document.getElementById(`side-drawer-${side}`);
+  const backdrop = document.getElementById("drawer-backdrop");
+  const titleEl = document.getElementById(`drawer-title-${side}`);
+  if (!drawer) return;
+
+  drawer.querySelectorAll(".drawer-content").forEach((el) => {
+    el.style.display = "none";
+  });
+
+  const activeSection = document.getElementById(panelId);
+  if (activeSection) {
+    activeSection.style.display = "block";
+    const heading = activeSection.querySelector("h4");
+    if (titleEl && heading) {
+      titleEl.textContent = heading.textContent;
+    }
+  }
+
+  if (panelId === "panel-cctns-quick") {
+    if (typeof window.populateQuickLookupFilters === "function") {
+      window.populateQuickLookupFilters();
+    }
+    if (typeof window.renderQuickLookupList === "function") {
+      window.renderQuickLookupList();
+    }
+  }
+
+  drawer.classList.add("open");
+  if (backdrop) backdrop.classList.add("show");
+  document.body.classList.add("drawer-open");
+};
+
+window.closeSidePanel = function closeSidePanel() {
+  document.querySelectorAll(".side-drawer.open").forEach((el) => {
+    el.classList.remove("open");
+  });
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (backdrop) backdrop.classList.remove("show");
+  document.body.classList.remove("drawer-open");
+};
+function syncPhonebookSectionVisibility() {
+      const section = document.getElementById("adminPhonebookSection");
+      if (!section) return;
+
+      const isAdmin = adminCreds !== null;
+      section.classList.toggle("hidden", !isAdmin);
+
+      if (isAdmin) {
+        renderTable();
+      }
+    }
+const TRAINING_DOCK_SCRIPT_URL =
+  typeof SCRIPT_URL !== "undefined"
+    ? SCRIPT_URL
+    : "https://script.google.com/macros/s/AKfycbxjnXQ2nh-QfdTNA5V20L2oDulgvn1XSIHlFd_kumJOozVnDHXCeTCYUfUNZ2k19fgyAg/exec";
+
+let trainingDockRecords = [];
+let isTrainingDockFetching = false;
+
+function getSharedTrainingSource() {
+  if (typeof masterData !== "undefined" && Array.isArray(masterData) && masterData.length > 0) {
+    return masterData;
+  }
+  if (Array.isArray(window.masterData) && window.masterData.length > 0) {
+    return window.masterData;
+  }
+  return [];
+}
+
+function getTrainingDockStatus(gradeVal, certVal) {
+  const certUpper = String(certVal || "").trim().toUpperCase();
+  const gradeUpper = String(gradeVal || "-").trim().toUpperCase();
+
+  if (certUpper === "LOCKED" || gradeUpper === "LOCKED") return "LOCKED";
+  if (
+    gradeUpper === "" ||
+    gradeUpper === "N/A" ||
+    gradeUpper === "NULL" ||
+    gradeUpper === "NONE" ||
+    gradeUpper === "-"
+  ) {
+    return "PENDING";
+  }
+  return gradeUpper;
+}
+
+function getTrainingDockGradeBadge(status) {
+  if (status === "AA") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+  if (status === "A") return "bg-blue-500/15 text-blue-300 border-blue-500/30";
+  if (status === "B") return "bg-yellow-500/15 text-yellow-300 border-yellow-500/30";
+  if (status === "C") return "bg-orange-500/15 text-orange-300 border-orange-500/30";
+  if (status === "LOCKED") return "bg-purple-500/15 text-purple-300 border-purple-500/40";
+  return "bg-rose-500/15 text-rose-300 border-rose-500/30";
+}
+
+function escapeTrainingDockHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function populateTrainingDockFilters() {
+  const rankSelect = document.getElementById("trainingQuickRank");
+  const unitSelect = document.getElementById("trainingQuickUnit");
+  if (!rankSelect || !unitSelect) return;
+
+  const prevRank = rankSelect.value || "ALL";
+  const prevUnit = unitSelect.value || "ALL";
+
+  const ranks = [
+    ...new Set(trainingDockRecords.map((r) => String(r["Rank"] || "").trim()).filter(Boolean))
+  ].sort();
+  const units = [
+    ...new Set(trainingDockRecords.map((r) => String(r["Posting Unit"] || "").trim()).filter(Boolean))
+  ].sort();
+
+  rankSelect.innerHTML =
+    `<option value="ALL">ALL RANKS</option>` +
+    ranks.map((r) => `<option value="${escapeTrainingDockHtml(r)}">${escapeTrainingDockHtml(r)}</option>`).join("");
+
+  unitSelect.innerHTML =
+    `<option value="ALL">ALL UNITS</option>` +
+    units.map((u) => `<option value="${escapeTrainingDockHtml(u)}">${escapeTrainingDockHtml(u)}</option>`).join("");
+
+  rankSelect.value = ranks.includes(prevRank) ? prevRank : "ALL";
+  unitSelect.value = units.includes(prevUnit) ? prevUnit : "ALL";
+}
+
+async function fetchTrainingDockData(forceRefresh = true) {
+  const metaEl = document.getElementById("trainingQuickMeta");
+  const resultsEl = document.getElementById("trainingQuickResults");
+  if (!resultsEl) return;
+
+  if (!forceRefresh && trainingDockRecords.length > 0) {
+    populateTrainingDockFilters();
+    renderTrainingDockList();
+    return;
+  }
+
+  if (isTrainingDockFetching) return;
+  isTrainingDockFetching = true;
+
+  if (metaEl) metaEl.textContent = "अभी क्लाउड डेटा उपलब्ध नहीं है।";
+  resultsEl.innerHTML = `<div class="data-card text-xs text-slate-400">डेटा सिंक होने की प्रतीक्षा करें।</div>`;
+
+  try {
+    const url = `${TRAINING_SHEET_SCRIPT_URL}?_t=${Date.now()}`;
+    const res = await fetch(url, { redirect: "follow" });
+    const data = await res.json();
+
+    if (data.status === "success") {
+      trainingDockRecords = Array.isArray(data.records) ? data.records : [];
+      populateTrainingDockFilters();
+      renderTrainingDockList();
+    } else {
+      throw new Error(data.message || "Failed to load training data");
+    }
+  } catch (err) {
+    if (metaEl) metaEl.textContent = "लोड करने में त्रुटि";
+    resultsEl.innerHTML = `<div class="p-3 text-xs text-rose-400">⚠️ ${escapeTrainingDockHtml(err.message)}</div>`;
+  } finally {
+    isTrainingDockFetching = false;
+  }
+}
+function renderTrainingDockList() {
+  const metaEl = document.getElementById("trainingQuickMeta");
+  const resultsEl = document.getElementById("trainingQuickResults");
+  if (!resultsEl) return;
+
+  const query = (document.getElementById("trainingQuickSearch")?.value || "").trim().toLowerCase();
+  const rank = document.getElementById("trainingQuickRank")?.value || "ALL";
+  const unit = document.getElementById("trainingQuickUnit")?.value || "ALL";
+  const cctnsGrade = document.getElementById("trainingQuickCctnsGrade")?.value || "ALL";
+  const nlGrade = document.getElementById("trainingQuickNlGrade")?.value || "ALL";
+
+  const matches = trainingDockRecords.filter((r) => {
+    const pno = String(r["PNO"] || "").trim().toLowerCase();
+    const name = String(r["Name"] || r["Nam"] || "").trim().toLowerCase();
+    const rowRank = String(r["Rank"] || "").trim();
+    const rowUnit = String(r["Posting Unit"] || "").trim();
+    const rowDist = String(r["Posting District"] || "").trim();
+
+    const matchText =
+      !query ||
+      pno.includes(query) ||
+      name.includes(query) ||
+      rowUnit.toLowerCase().includes(query) ||
+      rowDist.toLowerCase().includes(query);
+
+    const matchRank = rank === "ALL" || rowRank === rank;
+    const matchUnit = unit === "ALL" || rowUnit === unit;
+
+    const cctnsStatus = getTrainingDockStatus(r["CCTNS Best Grade"], r["CCTNS Certified"]);
+    const nlStatus = getTrainingDockStatus(r["New Laws Best Grade"], r["New Laws Certified"]);
+
+    const matchCctns = cctnsGrade === "ALL" || cctnsStatus === cctnsGrade;
+    const matchNl = nlGrade === "ALL" || nlStatus === nlGrade;
+
+    return matchText && matchRank && matchUnit && matchCctns && matchNl;
+  });
+
+  const shown = matches.slice(0, 50);
+
+  if (metaEl) {
+    metaEl.textContent = `${matches.length.toLocaleString()} records found (showing ${shown.length})`;
+  }
+
+  if (!shown.length) {
+    resultsEl.innerHTML = `<div class="p-3 text-xs text-slate-400">कोई रिकॉर्ड नहीं मिला।</div>`;
+    return;
+  }
+
+  resultsEl.innerHTML = shown
+    .map((r, i) => {
+      const displayName = r["Name"] || r["Nam"] || "N/A";
+      const cctnsStatus = getTrainingDockStatus(r["CCTNS Best Grade"], r["CCTNS Certified"]);
+      const nlStatus = getTrainingDockStatus(r["New Laws Best Grade"], r["New Laws Certified"]);
+      const cctnsCert = escapeTrainingDockHtml(r["CCTNS Certified"] || "No");
+      const nlCert = escapeTrainingDockHtml(r["New Laws Certified"] || "No");
+
+      return `
+        <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 transition text-xs space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="font-mono text-[11px] text-slate-500 mr-1">${i + 1}.</span>
+              <span class="font-semibold text-white">${escapeTrainingDockHtml(displayName)}</span>
+              <span class="block text-[11px] text-slate-400">${escapeTrainingDockHtml(r["Rank"] || "")}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] text-cyan-300 shrink-0">
+              ${escapeTrainingDockHtml(r["PNO"] || "")}
+            </span>
+          </div>
+
+          <div class="text-[11px] text-slate-300">
+            ${escapeTrainingDockHtml(r["Posting Unit"] || "N/A")}
+            <span class="text-slate-500">•</span>
+            <span class="text-slate-400">${escapeTrainingDockHtml(r["Posting District"] || "")}</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80 text-[11px]">
+            <div>
+              <span class="text-slate-400">CCTNS:</span>
+              <span class="px-1.5 py-0.5 rounded border font-bold ${getTrainingDockGradeBadge(cctnsStatus)}">${escapeTrainingDockHtml(cctnsStatus)}</span>
+              <span class="text-slate-500 ml-0.5">(${cctnsCert})</span>
+            </div>
+            <div>
+              <span class="text-slate-400">NCL:</span>
+              <span class="px-1.5 py-0.5 rounded border font-bold ${getTrainingDockGradeBadge(nlStatus)}">${escapeTrainingDockHtml(nlStatus)}</span>
+              <span class="text-slate-500 ml-0.5">(${nlCert})</span>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+// यदि CCTNS Training का Google Apps Script अलग है, तो यहाँ उसका URL डालें:
+const TRAINING_SHEET_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbxjnXQ2nh-QfdTNA5V20L2oDulgvn1XSIHlFd_kumJOozVnDHXCeTCYUfUNZ2k19fgyAg/exec";
+
+window.openSidePanel = function openSidePanel(side, panelId) {
+  document.querySelectorAll(".side-drawer.open").forEach((el) => {
+    if (el.id !== `side-drawer-${side}`) {
+      el.classList.remove("open");
+    }
+  });
+
+  const drawer = document.getElementById(`side-drawer-${side}`);
+  const backdrop = document.getElementById("drawer-backdrop");
+  const titleEl = document.getElementById(`drawer-title-${side}`);
+  if (!drawer) return;
+
+  drawer.querySelectorAll(".drawer-content").forEach((el) => {
+    el.style.display = "none";
+  });
+
+  const activeSection = document.getElementById(panelId);
+  if (activeSection) {
+    activeSection.style.display = "block";
+    const heading = activeSection.querySelector("h4");
+    if (titleEl) {
+      titleEl.textContent = heading ? heading.textContent : (side === "left" ? "CCTNS TRAINING" : "SEARCH CONTACTS");
+    }
+  }
+
+  if (panelId === "panel-left-1" && typeof window.fetchTrainingDockData === "function") {
+    window.fetchTrainingDockData(false);
+  }
+
+  if (panelId === "panel-cctns-quick") {
+    if (typeof window.populateQuickLookupFilters === "function") window.populateQuickLookupFilters();
+    if (typeof window.renderQuickLookupList === "function") window.renderQuickLookupList();
+  }
+
+  drawer.classList.add("open");
+  if (backdrop) backdrop.classList.add("show");
+  document.body.classList.add("drawer-open");
+};
+
+window.closeSidePanel = function closeSidePanel() {
+  document.querySelectorAll(".side-drawer.open").forEach((el) => {
+    el.classList.remove("open");
+  });
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (backdrop) backdrop.classList.remove("show");
+  document.body.classList.remove("drawer-open");
+};
+window.fetchTrainingDockData = fetchTrainingDockData;
+window.renderTrainingDockList = renderTrainingDockList;
+
+</script>      
+<script>
+  /**
+   * Ticker में नया Weekly Course सेट करने के लिए
+   * @param {Array|String} courses - कोर्स का नाम या लिस्ट
+   * @param {Number} baseSpeed - बेस स्पीड (Optional, ऑटो-कैलकुलेट भी होगी)
+   */
+  function updateWeeklyCourseTicker(courses, baseSpeed = null) {
+    const marqueeEl = document.getElementById("latestCourseMarqueeText");
+    if (!marqueeEl) return;
+
+    let finalText = "";
+
+    if (Array.isArray(courses) && courses.length > 0) {
+      finalText = courses.join(" &nbsp;&nbsp;•&nbsp;&nbsp; ");
+      marqueeEl.innerHTML = finalText;
+    } else if (typeof courses === "string" && courses.trim() !== "") {
+      finalText = courses;
+      marqueeEl.textContent = finalText;
+    } else {
+      finalText = "अभी कोई Weekly Course असाइन नहीं किया गया है।";
+      marqueeEl.textContent = finalText;
+    }
+
+    // टेक्स्ट की लंबाई के हिसाब से ऑटोमैटिक स्पीड तय करना (ताकि बहुत तेज या धीमा न चले)
+    const textLength = marqueeEl.textContent.length;
+    const calculatedDuration = baseSpeed || Math.max(12, Math.round(textLength * 0.22));
+
+    // एनिमेशन रीसेट और अप्लाई करें
+    marqueeEl.style.animation = "none";
+    marqueeEl.offsetHeight; // Reflow
+    marqueeEl.style.animation = `marqueeRTL ${calculatedDuration}s linear infinite`;
+  }
+
+  // पेज लोड होने पर उदाहरण के लिए रन करें
+  document.addEventListener("DOMContentLoaded", () => {
+    const weeklyCourses = [
+      "🔥 इस सप्ताह का कोर्स: Advanced JavaScript & DOM Manipulation",
+      "🎯 अगला लाइव सेशन: शनिवार शाम 7:00 बजे"
+    ];
+
+    updateWeeklyCourseTicker(weeklyCourses);
+  });
+</script>
+ <img id="robotCursor" src="./robot-hand.png" alt="" />
+    <style>
+      /* Desktop par asli cursor hide karein */
+  @media (pointer: fine) {
+    body, a, button {
+      cursor: none !important;
+    }
+  }
+
+  #robotCursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 70px;
+    height: auto;
+    pointer-events: none; /* Taaki buttons aur links par click block na ho */
+    z-index: 99999;
+    opacity: 0; /* Shuru mein hidden, move ya touch karte hi dikhega */
+    /* Ungli ki tip ko exact touch/click point par rakhne ke liye offset */
+    transform: translate(-20px, -4px);
+    transition: opacity 0.2s ease, transform 0.08s ease-out;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  }
+
+  /* Tap ya Click karne par halka sa press/tilt animation */
+  #robotCursor.active-tap {
+    transform: translate(-20px, -4px) scale(0.9) rotate(-8deg);
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.9));
+  }
+    </style>
+    <script>
+      const cursor = document.getElementById('robotCursor');
+  let hideTimeout;
+
+  function moveCursor(x, y) {
+    cursor.style.opacity = '1';
+    cursor.style.left = x + 'px';
+    cursor.style.top = y + 'px';
+  }
+
+  // --- 1. DESKTOP (Mouse Events) ---
+  document.addEventListener('mousemove', (e) => {
+    moveCursor(e.clientX, e.clientY);
+  });
+
+  document.addEventListener('mousedown', () => cursor.classList.add('active-tap'));
+  document.addEventListener('mouseup', () => cursor.classList.remove('active-tap'));
+
+  // --- 2. MOBILE (Touch Events) ---
+  document.addEventListener('touchstart', (e) => {
+    clearTimeout(hideTimeout);
+    const touch = e.touches[0];
+    moveCursor(touch.clientX, touch.clientY);
+    cursor.classList.add('active-tap');
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    clearTimeout(hideTimeout);
+    const touch = e.touches[0];
+    moveCursor(touch.clientX, touch.clientY);
+  }, { passive: true });
+
+  document.addEventListener('touchend', () => {
+    cursor.classList.remove('active-tap');
+    // Ungli hatane ke 0.8 second baad hand fade-out ho jayega taaki screen saaf rahe
+    hideTimeout = setTimeout(() => {
+      cursor.style.opacity = '0';
+    }, 800);
+  }, { passive: true });
+    </script>
+    
+
 </body>
 </html>
