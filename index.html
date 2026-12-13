@@ -713,8 +713,14 @@ body {
   display: block;
 }
 
+.chat-launcher:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: none;
+}
+
 .chat-launcher .om-pose-idle {
   --base-transform: scale(0.98) translateY(2px);
+  background: transparent;
   opacity: 1;
   z-index: 1;
   transform-origin: bottom center;
@@ -724,6 +730,7 @@ body {
 
 .chat-launcher .om-pose-namaste {
   --base-transform: scale(1) translateY(1.03px);
+  background: transparent;
   opacity: 0;
   z-index: 2;
   transform-origin: bottom center;
@@ -734,6 +741,7 @@ body {
 
 .chat-launcher:hover .om-pose-namaste {
   animation: none;
+  background: transparent;
   opacity: 1;
   transform: var(--base-transform) scale(1.03);
   transition: opacity 0.3s ease-in-out, transform 0.3s ease;
@@ -744,7 +752,6 @@ body {
   opacity: 0;
   transition: opacity 0.3s ease-in-out;
 }
-
 @keyframes omIdleLoop {
   0%, 38%   { opacity: 1; }
   48%, 82%  { opacity: 0; }
@@ -1343,7 +1350,7 @@ body.drawer-open #sidebar {
 
 /* माउस ले जाने पर स्क्रॉल रुक जाएगा */
 .marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 @keyframes marqueeRTL {
@@ -1355,81 +1362,547 @@ body.drawer-open #sidebar {
   }
 }
 
+/* INDIAN IPTV - Interactive Glass Theme */
+/* Smart TV Screen Styling */
+.controls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.controls input,
+.controls button,
+.controls select {
+  background: rgba(15, 23, 42, 0.85);
+  color: #f1f5f9;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, transform 0.18s ease;
+}
+
+.controls input:hover,
+.controls button:hover,
+.controls select:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.controls input:focus,
+.controls select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), 0 0 14px rgba(56, 189, 248, 0.2);
+  background: rgba(15, 23, 42, 0.98);
+}
+
+.controls input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.controls button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.controls input::placeholder {
+  color: #64748b;
+}
+
+.controls button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .controls {
+    gap: 6px;
+  }
+
+  .controls input,
+  .controls button,
+  .controls select {
+    padding: 9px 11px;
+    font-size: 0.85rem;
+  }
+}
+.meta {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffa657;
+  background: rgba(92, 59, 30, 0.22);
+  border: 1px solid #5c3b1e;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+#status:hover {
+  background: #2d1e11;
+  border-color: #ffa657;
+  color: #ffbe7b;
+}
+
+#status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffa657;
+  box-shadow: 0 0 6px rgba(255, 166, 87, 0.7);
+  flex-shrink: 0;
+}
+
+.playlist {
+  background: rgba(11, 17, 32, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 12px;
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.channel {
+  position: relative;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(15, 23, 42, 0.65);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.channel:hover {
+  background: rgba(2, 132, 199, 0.16);
+  border-color: rgba(56, 189, 248, 0.35);
+  transform: translateX(3px);
+}
+
+.channel.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.32), rgba(99, 102, 241, 0.22));
+  border-color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+}
+
+.channel.active .channel-name {
+  color: #7dd3fc;
+}
+
+.channel-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  transition: color 0.2s ease;
+}
+
+.channel-group {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.iptv-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(30, 41, 59, 0.9);
+  color: #cbd5e1;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.iptv-reset-btn:hover {
+  background: rgba(2, 132, 199, 0.25);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+}
+
+.iptv-reset-btn:active {
+  transform: scale(0.96);
+}
+
+.iptv-reset-btn.has-query {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.45), rgba(99, 102, 241, 0.35));
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+.tv-screen-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  padding: 5px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.95), rgba(99, 102, 241, 0.35));
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.65),
+    0 0 22px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tv-screen-wrap:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(56, 189, 248, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.tv-screen-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tv-screen-wrap video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #020617;
+  border: 1px solid rgba(15, 23, 42, 0.9);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
+}
+
+.tv-live-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.tv-live-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: tvDotBlink 1.5s infinite ease-in-out;
+}
+
+@keyframes tvDotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+/* ================= SITE ACCESS LOGIN GATE ================= */
+body.gate-locked > header,
+body.gate-locked > main,
+body.gate-locked > .dock-tabs,
+body.gate-locked > .side-drawer,
+body.gate-locked > #drawer-backdrop,
+body.gate-locked > #chatToggle,
+body.gate-locked > #chatWindow {
+  filter: blur(8px) brightness(0.32) saturate(0.65);
+  opacity: 0.22;
+  pointer-events: none !important;
+  user-select: none !important;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+#siteAccessGate {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  /* Transparency कम रखने के लिए गहरा बैकग्राउंड */
+  background: radial-gradient(circle at 50% 25%, rgba(15, 23, 42, 0.86), rgba(2, 6, 23, 0.96) 75%);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease;
+}
+
+#siteAccessGate.unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+
+.cyber-login-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(15, 23, 42, 0.99);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 18px;
+  padding: 26px 24px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(56, 189, 248, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.cyber-login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
+  animation: gateScanLine 3.6s linear infinite;
+}
+
+@keyframes gateScanLine {
+  0% { left: -65%; }
+  100% { left: 120%; }
+}
+
+.cyber-login-card.shake {
+  animation: gateShake 0.36s ease;
+  border-color: rgba(244, 63, 94, 0.75);
+}
+
+@keyframes gateShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.gate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gate-bot-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(2, 132, 199, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gate-bot-badge img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.gate-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  text-transform: uppercase;
+}
+
+.gate-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.gate-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.gate-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  white-space: nowrap;
+}
+
+.gate-pill.verified {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.gate-desc {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.gate-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gate-input {
+  width: 100%;
+  padding: 10px 58px 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #f8fafc;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gate-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.gate-pass-toggle {
+  position: absolute;
+  right: 8px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gate-pass-toggle:hover {
+  background: rgba(2, 132, 199, 0.4);
+  color: #ffffff;
+}
+
+.gate-submit-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
+  transition: transform 0.18s ease, filter 0.2s ease;
+}
+
+.gate-submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.gate-feedback {
+  min-height: 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #fb7185;
+}
+
+.gate-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #94a3b8;
+}
 </style>
-<!-- Robot Hand Pointer Element -->
-<img id="robotCursor" src="robot-hand.png" alt="" />
-
-<style>
-  /* Desktop par asli cursor hide karein */
-  @media (pointer: fine) {
-    body, a, button {
-      cursor: none !important;
-    }
-  }
-
-  #robotCursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 70px;
-    height: auto;
-    pointer-events: none; /* Taaki buttons aur links par click block na ho */
-    z-index: 99999;
-    opacity: 0; /* Shuru mein hidden, move ya touch karte hi dikhega */
-    /* Ungli ki tip ko exact touch/click point par rakhne ke liye offset */
-    transform: translate(-20px, -4px);
-    transition: opacity 0.2s ease, transform 0.08s ease-out;
-    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
-  }
-
-  /* Tap ya Click karne par halka sa press/tilt animation */
-  #robotCursor.active-tap {
-    transform: translate(-20px, -4px) scale(0.9) rotate(-8deg);
-    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.9));
-  }
-</style>
-
-<script>
-  const cursor = document.getElementById('robotCursor');
-  let hideTimeout;
-
-  function moveCursor(x, y) {
-    cursor.style.opacity = '1';
-    cursor.style.left = x + 'px';
-    cursor.style.top = y + 'px';
-  }
-
-  // --- 1. DESKTOP (Mouse Events) ---
-  document.addEventListener('mousemove', (e) => {
-    moveCursor(e.clientX, e.clientY);
-  });
-
-  document.addEventListener('mousedown', () => cursor.classList.add('active-tap'));
-  document.addEventListener('mouseup', () => cursor.classList.remove('active-tap'));
-
-  // --- 2. MOBILE (Touch Events) ---
-  document.addEventListener('touchstart', (e) => {
-    clearTimeout(hideTimeout);
-    const touch = e.touches[0];
-    moveCursor(touch.clientX, touch.clientY);
-    cursor.classList.add('active-tap');
-  }, { passive: true });
-
-  document.addEventListener('touchmove', (e) => {
-    clearTimeout(hideTimeout);
-    const touch = e.touches[0];
-    moveCursor(touch.clientX, touch.clientY);
-  }, { passive: true });
-
-  document.addEventListener('touchend', () => {
-    cursor.classList.remove('active-tap');
-    // Ungli hatane ke 0.8 second baad hand fade-out ho jayega taaki screen saaf rahe
-    hideTimeout = setTimeout(() => {
-      cursor.style.opacity = '0';
-    }, 800);
-  }, { passive: true });
-</script>
-
 <link rel="icon" type="image/png" href="./icon-192.png">
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1444,7 +1917,7 @@ body.drawer-open #sidebar {
 <!-- Left Side Dock & Drawer -->
 <div class="dock-tabs dock-left">
   <button class="dock-tab" onclick="openSidePanel('left', 'panel-left-1')">CCTNS TRAINING</button>
-  </div>
+</div>
 
 <div id="side-drawer-left" class="side-drawer drawer-left">
   <div class="drawer-header">
@@ -1452,72 +1925,70 @@ body.drawer-open #sidebar {
     <button class="close-drawer" onclick="closeSidePanel()">✕</button>
   </div>
   <div id="panel-left-1" class="drawer-content">
- <input
-    type="text"
-    id="trainingQuickSearch"
-    oninput="renderTrainingDockList()"
-    placeholder="PNO, नाम या यूनिट लिखें..."
-    class="w-full px-3 py-2 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 mb-2.5"
-  />
+    <input
+      type="text"
+      id="trainingQuickSearch"
+      oninput="renderTrainingDockList()"
+      placeholder="PNO, नाम या यूनिट लिखें..."
+      class="w-full px-3 py-2 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 mb-2.5"
+    />
 
-  <div class="grid grid-cols-2 gap-2 mb-2">
-    <select
-      id="trainingQuickRank"
-      onchange="renderTrainingDockList()"
-      class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
-    >
-      <option value="ALL">ALL RANKS</option>
-    </select>
+    <div class="grid grid-cols-2 gap-2 mb-2">
+      <select
+        id="trainingQuickRank"
+        onchange="renderTrainingDockList()"
+        class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+      >
+        <option value="ALL">ALL RANKS</option>
+      </select>
 
-    <select
-      id="trainingQuickUnit"
-      onchange="renderTrainingDockList()"
-      class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
-    >
-      <option value="ALL">ALL UNITS</option>
-    </select>
-  </div>
+      <select
+        id="trainingQuickUnit"
+        onchange="renderTrainingDockList()"
+        class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+      >
+        <option value="ALL">ALL UNITS</option>
+      </select>
+    </div>
 
-  <div class="grid grid-cols-2 gap-2 mb-3">
-    <select
-      id="trainingQuickCctnsGrade"
-      onchange="renderTrainingDockList()"
-      class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
-    >
-      <option value="ALL">CCTNS: ALL</option>
-      <option value="AA">CCTNS: AA</option>
-      <option value="A">CCTNS: A</option>
-      <option value="B">CCTNS: B</option>
-      <option value="C">CCTNS: C</option>
-      <option value="PENDING">CCTNS: PENDING</option>
-      <option value="LOCKED">CCTNS: LOCKED</option>
-    </select>
+    <div class="grid grid-cols-2 gap-2 mb-3">
+      <select
+        id="trainingQuickCctnsGrade"
+        onchange="renderTrainingDockList()"
+        class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+      >
+        <option value="ALL">CCTNS: ALL</option>
+        <option value="AA">CCTNS: AA</option>
+        <option value="A">CCTNS: A</option>
+        <option value="B">CCTNS: B</option>
+        <option value="C">CCTNS: C</option>
+        <option value="PENDING">CCTNS: PENDING</option>
+        <option value="LOCKED">CCTNS: LOCKED</option>
+      </select>
 
-    <select
-      id="trainingQuickNlGrade"
-      onchange="renderTrainingDockList()"
-      class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
-    >
-      <option value="ALL">NCL: ALL</option>
-      <option value="AA">NCL: AA</option>
-      <option value="A">NCL: A</option>
-      <option value="B">NCL: B</option>
-      <option value="C">NCL: C</option>
-      <option value="PENDING">NCL: PENDING</option>
-      <option value="LOCKED">NCL: LOCKED</option>
-    </select>
-  </div>
+      <select
+        id="trainingQuickNlGrade"
+        onchange="renderTrainingDockList()"
+        class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"
+      >
+        <option value="ALL">NCL: ALL</option>
+        <option value="AA">NCL: AA</option>
+        <option value="A">NCL: A</option>
+        <option value="B">NCL: B</option>
+        <option value="C">NCL: C</option>
+        <option value="PENDING">NCL: PENDING</option>
+        <option value="LOCKED">NCL: LOCKED</option>
+      </select>
+    </div>
 
-  <div id="trainingQuickMeta" class="text-[11px] text-slate-400 mb-2">डेटा लोड हो रहा है...</div>
-  <div id="trainingQuickResults" class="space-y-2"></div>
-</div>
-
+    <div id="trainingQuickMeta" class="text-[11px] text-slate-400 mb-2">डेटा लोड हो रहा है...</div>
+    <div id="trainingQuickResults" class="space-y-2"></div>
   </div>
 </div>
 
 <!-- Side Dock Tab (Right Edge) -->
 <div class="dock-tabs dock-right">
-  <button type="button" class="dock-tab" onclick="openSidePanel('right', 'panel-cctns-quick')">CCTNS Phonebook</button>
+  <button type="button" class="dock-tab" onclick="openSidePanel('right', 'panel-cctns-quick')">CCTNS PHONEBOOK</button>
 </div>
 
 <!-- Side Drawer (Quick Lookup) -->
@@ -1527,7 +1998,6 @@ body.drawer-open #sidebar {
     <button type="button" class="close-drawer" onclick="closeSidePanel()">✕</button>
   </div>
   <div id="panel-cctns-quick" class="drawer-content">
-  
     <input
       type="text"
       id="quickLookupSearch"
@@ -1559,7 +2029,6 @@ body.drawer-open #sidebar {
   </div>
 </div>
 
-<div id="drawer-backdrop" onclick="closeSidePanel()"></div>
 <!-- Shared Backdrop -->
 <div id="drawer-backdrop" onclick="closeSidePanel()"></div>
 
@@ -1574,6 +2043,79 @@ body.drawer-open #sidebar {
       <div class="splash-loader-bar"></div>
     </div>
   </div>
+
+
+<div id="siteAccessGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="cyber-login-card" id="cyberLoginCard">
+    <div class="gate-header">
+      <div class="gate-brand">
+        <div class="gate-bot-badge">
+          <img src="https://itsirg.github.io/ITSOLUTION/bot1.png" alt="OM Bot" />
+        </div>
+        <div>
+          <div class="gate-tag-row">
+            <span class="gate-dot"></span>
+            <span>NEURAL ACCESS GATE</span>
+          </div>
+          <h2 id="gateTitle" class="gate-title">लॉगिन करें</h2>
+        </div>
+      </div>
+      <span id="gateStatusPill" class="gate-pill">LOCKED</span>
+    </div>
+
+    <p class="gate-desc">
+      Index पेज देखने के लिए अपनी <strong>ID</strong> और <strong>Password</strong> दर्ज करें।
+    </p>
+
+    <form id="siteGateForm" novalidate>
+      <div class="form-group">
+        <div class="form-label-row">
+          <label for="gateUserId">ID</label>
+        </div>
+        <div class="gate-input-wrap">
+          <input
+            type="text"
+            id="gateUserId"
+            class="gate-input"
+            placeholder="अपनी ID दर्ज करें..."
+            autocomplete="username"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label-row">
+          <label for="gatePassword">Password</label>
+        </div>
+        <div class="gate-input-wrap">
+          <input
+            type="password"
+            id="gatePassword"
+            class="gate-input"
+            placeholder="Password दर्ज करें..."
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" id="toggleGatePassBtn" class="gate-pass-toggle">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <div id="gateFeedback" class="gate-feedback"></div>
+
+      <button type="submit" id="gateSubmitBtn" class="gate-submit-btn">
+        🔓 Login & Unlock Index
+      </button>
+    </form>
+
+    <div class="gate-footer">
+      <span>OM AI Security Gate</span>
+      <span>Google Sheet Auth</span>
+    </div>
+  </div>
+</div>
 
   <!-- 2. PWA INSTALL SUCCESS OVERLAY (Dark Theme) -->
   <div id="installOverlay">
@@ -1612,7 +2154,7 @@ body.drawer-open #sidebar {
   <header class="glass-card sticky top-0 z-40 border-b border-cyan-500/30 px-6 py-4 no-print">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-<img src="./icon-512.png" alt="Logo" class="w-10 h-10 rounded-lg object-contain">
+        <img src="./icon-512.png" alt="Logo" class="w-10 h-10 rounded-lg object-contain">
         <div>
           <h1 class="brand-font text-lg md:text-xl font-bold text-cyan-400 tracking-wide">
             IT SOLUTION
@@ -1664,30 +2206,17 @@ body.drawer-open #sidebar {
   <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 space-y-6">
 <!-- Video Section -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch no-print">
-  
-  <!-- Left Card: Video Player + Latest Course Ticker -->
-  <div class="glass-card rounded-xl p-5 min-w-0 h-full flex flex-col justify-between">
-    
+  <!-- Left Card: Video Player -->
+  <div class="glass-card rounded-xl p-5 min-w-0 h-full flex flex-col justify-between"> 
     <!-- Video Player -->
-    <div class="yt-detached-player w-full">
-      <div id="mediaStage" class="w-full h-full">
-        <div id="ytMainPlayer"></div>
-        <iframe
-          id="portalFrame"
-          class="hidden"
-          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-        <video
-          id="mp4Player"
-          class="hidden"
-          controls
-          playsinline
-        ></video>
-      </div>
-    </div>
-
-    <!-- Right-to-Left Moving Latest Weekly Course Ticker -->
+        <div class="tv-screen-wrap">
+  <span class="tv-live-badge">LIVE TV</span>
+  <video id="video" controls playsinline></video>
+</div>
+     <div class="meta">
+          <span id="status">Loading Please Wait...</span>
+          <!-- openVlcCurrent लिंक हटा दिया गया है -->
+          <!-- Right-to-Left Moving Latest Weekly Course Ticker -->
     <div id="latestCourseTickerBar" class="glass-card rounded-xl px-4 py-2.5 mt-4 border border-cyan-400/30 flex items-center gap-3 overflow-hidden no-print">
       <span class="shrink-0 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
         HIGHLIGHTS:
@@ -1698,20 +2227,19 @@ body.drawer-open #sidebar {
         </div>
       </div>
     </div>
-
   </div>
-
-  <!-- Right Card: Playlist Section -->
+ </div>
+<!-- Right Card: Playlist Section -->
   <div class="glass-card rounded-xl p-6 min-w-0 h-full flex flex-col">
-    <div class="yt-detached-playlist flex-1">
-      <div class="yt-pl-header">
-        <span>Playlist</span>
-        <span id="ytPlCount">0 Tracks</span>
-      </div>
-      <div id="ytDetachedList" class="yt-pl-scroll"></div>
-    </div>
-  </div>
+<div class="controls">
+  <input id="iptvSearchInput" type="text" placeholder="Search Channel..." autocomplete="off" />
+  <button type="button" id="resetChannelBtn" class="iptv-reset-btn" title="Search Reset करें">
+    ↺ Reset
+  </button>
+</div> <div class="playlist" id="playlist"></div>
+ </div>
 </div>
+
     <!-- Important Links -->
     <div class="glass-card rounded-xl p-5 no-print">
       <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Links</h3>
@@ -1746,6 +2274,10 @@ body.drawer-open #sidebar {
 
                   <a href="https://cybercrime.gov.in/home" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="NCRP PORTAL">
             <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">NCRP PORTAL</p>
+          </a>
+ 
+ <a href="https://uppolice.gov.in/AddDigitalWarrior.aspx" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="DIGITAL WARRIOR">
+            <p class="text-xs text-slate-400 uppercase font-semibold line-clamp-2">DIGITAL WARRIOR</p>
           </a>
 
                   <a href="https://lesp.ncmec.org/share/" target="_blank" rel="noopener noreferrer" onclick="triggerToolDownloadFeedback(this)" class="rahul-tool-btn w-full h-full min-h-[60px] min-w-0 p-3 rounded-lg flex items-center justify-center text-center" title="NCMEC PORTAL">
@@ -2195,7 +2727,7 @@ body.drawer-open #sidebar {
                       <span>1. Yaksh ऐप के प्रभावी क्रियान्वयन हेतु SOP व आवश्यक दिशा-निर्देश।</span>
                     </a>
                   </li>
-                  </ul>
+                </ul>
               </div>
             </div>
           </div>
@@ -2373,87 +2905,93 @@ body.drawer-open #sidebar {
       </div>
     </div>
 <!-- Admin-only Phonebook Section (Hidden by default until Admin login) -->
-    <div id="adminPhonebookSection" class="hidden space-y-6">
-    <!-- Filters (Matched to Sheet Columns: PNO, Name, Rank, Posting District, Posting Unit, Mobile Number) -->
-    <div class="glass-card rounded-xl p-5 no-print">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-semibold text-cyan-300 uppercase tracking-wider">🔍 CCTNS PHONEBOOK</h3>
-        <button onclick="resetFilters()" class="text-xs text-cyan-400 hover:underline">Reset All Filters</button>
+<div id="adminPhonebookSection" class="hidden space-y-6">
+  <!-- Filters (Matched to Sheet Columns: PNO, Name, Rank, Posting Unit, Mobile, CCTNS Assigned, CCTNS Certified, CCTNS Best Grade, New Laws Certified, New Laws Best Grade) -->
+  <div class="glass-card rounded-xl p-5 no-print">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-sm font-semibold text-cyan-300 uppercase tracking-wider">🔍 CCTNS & TRAINING RECORDS</h3>
+      <button onclick="resetFilters()" class="text-xs text-cyan-400 hover:underline">Reset All Filters</button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">SEARCH PNO / NAME / MOBILE</label>
+        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="ENTER PNO, NAME OR MOBILE..."
+          class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">SEARCH PNO / NAME / MOBILE</label>
-          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="ENTER PNO, NAME OR MOBILE..."
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">RANK</label>
-          <select id="rankFilter" onchange="applyFilters()"
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-            <option value="ALL">ALL RANKS</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">POSTING DISTRICT</label>
-         <select id="zoneFilter" onchange="applyFilters()"
-  class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-  <option value="ALL">ALL DISTRICTS</option>
-</select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">POSTING UNIT</label>
-          <select id="unitFilter" onchange="applyFilters()"
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-            <option value="ALL">ALL UNITS</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">MOBILE STATUS</label>
-          <select id="mobileFilter" onchange="applyFilters()"
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-            <option value="ALL">ALL RECORDS</option>
-            <option value="AVAILABLE">MOBILE AVAILABLE</option>
-            <option value="MISSING">MOBILE MISSING</option>
-          </select>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">RANK</label>
+        <select id="rankFilter" onchange="applyFilters()"
+          class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+          <option value="ALL">ALL RANKS</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">POSTING UNIT</label>
+        <select id="unitFilter" onchange="applyFilters()"
+          class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+          <option value="ALL">ALL UNITS</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">CCTNS ASSIGNED</label>
+        <select id="assignedFilter" onchange="applyFilters()"
+          class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+          <option value="ALL">ALL</option>
+          <option value="YES">YES</option>
+          <option value="NO">NO</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">MOBILE STATUS</label>
+        <select id="mobileFilter" onchange="applyFilters()"
+          class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+          <option value="ALL">ALL RECORDS</option>
+          <option value="AVAILABLE">MOBILE AVAILABLE</option>
+          <option value="MISSING">MOBILE MISSING</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Table (Matched to Sheet Columns: PNO, Name, Rank, Posting Unit, Mobile, CCTNS Assigned, CCTNS Certified, CCTNS Best Grade, New Laws Certified, New Laws Best Grade) -->
+  <div id="printableArea" class="glass-card rounded-xl overflow-hidden">
+    <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <h3 class="text-sm font-semibold text-cyan-300">📋 Personnel Detailed Records</h3>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-slate-400">
+        <span id="tableCountInfo">Showing 0 records</span>
+        <div class="flex items-center gap-1 no-print">
+          <button onclick="changePage(-1)" id="prevPageBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40">Prev</button>
+          <span id="pageIndicator" class="px-2 text-slate-200 font-medium">1 / 1</span>
+          <button onclick="changePage(1)" id="nextPageBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40">Next</button>
         </div>
       </div>
     </div>
 
-    <!-- Data Table (Matched to Sheet Columns: PNO, Name, Rank, Posting District, Posting Unit, Mobile Number) -->
-    <div id="printableArea" class="glass-card rounded-xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <h3 class="text-sm font-semibold text-cyan-300">📋 Personnel Detailed Records</h3>
-        </div>
-        <div class="flex items-center gap-3 text-xs text-slate-400">
-          <span id="tableCountInfo">Showing 0 records</span>
-          <div class="flex items-center gap-1 no-print">
-            <button onclick="changePage(-1)" id="prevPageBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40">Prev</button>
-            <span id="pageIndicator" class="px-2 text-slate-200 font-medium">1 / 1</span>
-            <button onclick="changePage(1)" id="nextPageBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40">Next</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-slate-900/90 text-slate-300 border-b border-slate-700 uppercase">
-              <th class="py-3 px-4">SR.NO.</th>
-              <th class="py-3 px-4">PNO</th>
-              <th class="py-3 px-4">Name</th>
-              <th class="py-3 px-4">Rank</th>
-              <th class="py-3 px-4">Posting District</th>
-              <th class="py-3 px-4 cursor-pointer hover:text-cyan-400 transition select-none" onclick="toggleSortPostingUnit()">
-                Posting Unit <span id="sortIndicator" class="text-cyan-400">↕️</span>
-              </th>
-              <th class="py-3 px-4">Mobile Number</th>
-            </tr>
-          </thead>
-          <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
-        </table>
-      </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-slate-900/90 text-slate-300 border-b border-slate-700 uppercase">
+            <th class="py-3 px-3">SR.NO.</th>
+            <th class="py-3 px-3">PNO</th>
+            <th class="py-3 px-3">Name</th>
+            <th class="py-3 px-3">Rank</th>
+            <th class="py-3 px-3 cursor-pointer hover:text-cyan-400 transition select-none" onclick="toggleSortPostingUnit()">
+              Posting Unit <span id="sortIndicator" class="text-cyan-400">↕️</span>
+            </th>
+            <th class="py-3 px-3">Mobile</th>
+            <th class="py-3 px-3">CCTNS Assigned</th>
+            <th class="py-3 px-3">CCTNS Certified</th>
+            <th class="py-3 px-3">CCTNS Best Grade</th>
+            <th class="py-3 px-3">New Laws Certified</th>
+            <th class="py-3 px-3">New Laws Best Grade</th>
+          </tr>
+        </thead>
+        <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
+      </table>
     </div>
+  </div>
 </div>
   </main>
 
@@ -2466,7 +3004,7 @@ body.drawer-open #sidebar {
           <h3 id="pdfModalTitle">EL FORM - Preview</h3>
         </div>
         <div class="pdf-modal-actions">
-                    <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
+          <button type="button" onclick="closePdfPreviewModal()" class="pdf-action-btn close-btn" title="Close Window">
             ✕
           </button>
         </div>
@@ -2532,7 +3070,7 @@ body.drawer-open #sidebar {
   </form>
 </div>
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh2ra5yAT3e7JYmn33SXnhwrW6SPEUeNWdVXZmHIChPS-EtNCN2tJiA14qF6kF6hZ2/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8CUsYWG3ng3r3cwvsp4Xy4qcb2Q6rLHpi9X3bcVzTH6PbaDswrC_Fo7WHVcDtjgzIOQ/exec";
     const AUTO_REFRESH_INTERVAL_MS = 120000;
 
     let masterData = [];
@@ -2547,6 +3085,7 @@ body.drawer-open #sidebar {
     let autoRefreshTimer = null;
 
     window.addEventListener("DOMContentLoaded", () => {
+      syncPhonebookSectionVisibility();
       fetchLiveCloudData(false);
       startAutoRefresh();
     });
@@ -2594,15 +3133,29 @@ body.drawer-open #sidebar {
       return escapeHtmlText(str);
     }
 
+    function getSheetVal(row, key, ...fallbacks) {
+      const keys = [key, ...fallbacks];
+      for (const k of keys) {
+        if (row && row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
+          return String(row[k]).trim();
+        }
+      }
+      return "";
+    }
+
     function getRowName(row) {
-      return String(row["Name"] || row["Nam"] || "").trim();
+      return getSheetVal(row, "Name", "Nam");
     }
 
     function getRowMobile(row) {
-      return String(row["Mobile Number"] || "").trim();
+      return getSheetVal(row, "Mobile", "Mobile Number");
     }
 
-// किसी रिकॉर्ड के मोबाइल स्टेटस को जाँचने का हेल्पर फ़ंक्शन
+    function isCctnsAssignedYes(row) {
+      return getSheetVal(row, "CCTNS Assigned").toLowerCase() === "yes";
+    }
+
+    // किसी रिकॉर्ड के मोबाइल स्टेटस को जाँचने का हेल्पर फ़ंक्शन
     function matchesMobileStatus(row, mobileVal) {
       if (mobileVal === "ALL") return true;
       const mobile = getRowMobile(row);
@@ -2610,75 +3163,79 @@ body.drawer-open #sidebar {
       return mobileVal === "AVAILABLE" ? hasMobile : !hasMobile;
     }
 
-    // सर्च बॉक्स (PNO, Name, Mobile) की जाँच
+    // सर्च बॉक्स (PNO, Name, Mobile आदि) की जाँच
     function matchesSearchQuery(row, query) {
       if (!query) return true;
-      const pno = String(row["PNO"] || "").toLowerCase();
-      const name = getRowName(row).toLowerCase();
-      const mobile = getRowMobile(row).toLowerCase();
-      return pno.includes(query) || name.includes(query) || mobile.includes(query);
+      const haystack = [
+        getSheetVal(row, "PNO"),
+        getRowName(row),
+        getSheetVal(row, "Rank"),
+        getSheetVal(row, "Posting Unit"),
+        getRowMobile(row),
+        getSheetVal(row, "CCTNS Assigned"),
+        getSheetVal(row, "CCTNS Certified"),
+        getSheetVal(row, "CCTNS Best Grade"),
+        getSheetVal(row, "New Laws Certified"),
+        getSheetVal(row, "New Laws Best Grade")
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query);
     }
 
     // एक-दूसरे के डेटा के अनुसार सभी ड्रॉपडाउन अपडेट करने वाला मुख्य फ़ंक्शन
     function updateDependentDropdowns() {
       const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
       const rankSelect = document.getElementById("rankFilter");
-      const zoneSelect = document.getElementById("zoneFilter");
       const unitSelect = document.getElementById("unitFilter");
+      const assignedSelect = document.getElementById("assignedFilter");
       const mobileSelect = document.getElementById("mobileFilter");
 
       let rankVal = rankSelect ? rankSelect.value : "ALL";
-      let zoneVal = zoneSelect ? zoneSelect.value : "ALL";
       let unitVal = unitSelect ? unitSelect.value : "ALL";
+      const assignedVal = assignedSelect ? assignedSelect.value : "ALL";
       const mobileVal = mobileSelect ? mobileSelect.value : "ALL";
 
-      // 1. RANK विकल्प निकालें (अन्य सभी फ़िल्टर लागू रखते हुए)
+      // 1. RANK विकल्प निकालें
       const rowsForRank = masterData.filter(row => {
-        const z = String(row["Posting District"] || "").trim();
-        const u = String(row["Posting Unit"] || "").trim();
-        return matchesSearchQuery(row, query) &&
-               matchesMobileStatus(row, mobileVal) &&
-               (zoneVal === "ALL" || z === zoneVal) &&
-               (unitVal === "ALL" || u === unitVal);
+        const u = getSheetVal(row, "Posting Unit");
+        const assignedYes = isCctnsAssignedYes(row);
+        const assignedOk =
+          assignedVal === "ALL" ||
+          (assignedVal === "YES" && assignedYes) ||
+          (assignedVal === "NO" && !assignedYes);
+        return (
+          matchesSearchQuery(row, query) &&
+          matchesMobileStatus(row, mobileVal) &&
+          assignedOk &&
+          (unitVal === "ALL" || u === unitVal)
+        );
       });
-      const availableRanks = [...new Set(rowsForRank.map(r => String(r["Rank"] || "").trim()).filter(Boolean))].sort();
+      const availableRanks = [...new Set(rowsForRank.map(r => getSheetVal(r, "Rank")).filter(Boolean))].sort();
       if (rankVal !== "ALL" && !availableRanks.includes(rankVal)) rankVal = "ALL";
 
-      // 2. DISTRICT विकल्प निकालें (अन्य सभी फ़िल्टर लागू रखते हुए)
-      const rowsForZone = masterData.filter(row => {
-        const rk = String(row["Rank"] || "").trim();
-        const u = String(row["Posting Unit"] || "").trim();
-        return matchesSearchQuery(row, query) &&
-               matchesMobileStatus(row, mobileVal) &&
-               (rankVal === "ALL" || rk === rankVal) &&
-               (unitVal === "ALL" || u === unitVal);
-      });
-      const availableZones = [...new Set(rowsForZone.map(r => String(r["Posting District"] || "").trim()).filter(Boolean))].sort();
-      if (zoneVal !== "ALL" && !availableZones.includes(zoneVal)) zoneVal = "ALL";
-
-      // 3. UNIT विकल्प निकालें (अन्य सभी फ़िल्टर लागू रखते हुए)
+      // 2. UNIT विकल्प निकालें
       const rowsForUnit = masterData.filter(row => {
-        const rk = String(row["Rank"] || "").trim();
-        const z = String(row["Posting District"] || "").trim();
-        return matchesSearchQuery(row, query) &&
-               matchesMobileStatus(row, mobileVal) &&
-               (rankVal === "ALL" || rk === rankVal) &&
-               (zoneVal === "ALL" || z === zoneVal);
+        const rk = getSheetVal(row, "Rank");
+        const assignedYes = isCctnsAssignedYes(row);
+        const assignedOk =
+          assignedVal === "ALL" ||
+          (assignedVal === "YES" && assignedYes) ||
+          (assignedVal === "NO" && !assignedYes);
+        return (
+          matchesSearchQuery(row, query) &&
+          matchesMobileStatus(row, mobileVal) &&
+          assignedOk &&
+          (rankVal === "ALL" || rk === rankVal)
+        );
       });
-      const availableUnits = [...new Set(rowsForUnit.map(r => String(r["Posting Unit"] || "").trim()).filter(Boolean))].sort();
+      const availableUnits = [...new Set(rowsForUnit.map(r => getSheetVal(r, "Posting Unit")).filter(Boolean))].sort();
       if (unitVal !== "ALL" && !availableUnits.includes(unitVal)) unitVal = "ALL";
 
-      // ड्रॉपडाउन HTML अपडेट करें और चयनित मान सुरक्षित रखें
       if (rankSelect) {
         rankSelect.innerHTML = `<option value="ALL">ALL RANKS</option>` +
           availableRanks.map(rk => `<option value="${escapeHtmlAttr(rk)}">${escapeHtmlText(rk)}</option>`).join("");
         rankSelect.value = rankVal;
-      }
-
-      if (zoneSelect) {
-        zoneSelect.innerHTML = `<option value="ALL">ALL DISTRICTS</option>` +
-          availableZones.map(zn => `<option value="${escapeHtmlAttr(zn)}">${escapeHtmlText(zn)}</option>`).join("");
-        zoneSelect.value = zoneVal;
       }
 
       if (unitSelect) {
@@ -2688,30 +3245,29 @@ body.drawer-open #sidebar {
       }
     }
 
-
-  function populateFilterOptions() {
+    function populateFilterOptions() {
       updateDependentDropdowns();
     }
 
     function applyFilters() {
-      // पहले अन्य फ़िल्टर के अनुसार सभी ड्रॉपडाउन की सूची अपडेट करें
       updateDependentDropdowns();
 
       const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
       const rankVal = document.getElementById("rankFilter")?.value || "ALL";
-      const zoneVal = document.getElementById("zoneFilter")?.value || "ALL";
       const unitVal = document.getElementById("unitFilter")?.value || "ALL";
+      const assignedVal = document.getElementById("assignedFilter")?.value || "ALL";
       const mobileVal = document.getElementById("mobileFilter")?.value || "ALL";
 
       filteredData = masterData.filter(row => {
-        const rank = String(row["Rank"] || "").trim();
-        const zone = String(row["Posting District"] || "").trim();
-        const unit = String(row["Posting Unit"] || "").trim();
+        const rank = getSheetVal(row, "Rank");
+        const unit = getSheetVal(row, "Posting Unit");
+        const assignedYes = isCctnsAssignedYes(row);
 
         if (!matchesSearchQuery(row, query)) return false;
         if (rankVal !== "ALL" && rank !== rankVal) return false;
-        if (zoneVal !== "ALL" && zone !== zoneVal) return false;
         if (unitVal !== "ALL" && unit !== unitVal) return false;
+        if (assignedVal === "YES" && !assignedYes) return false;
+        if (assignedVal === "NO" && assignedYes) return false;
         if (!matchesMobileStatus(row, mobileVal)) return false;
 
         return true;
@@ -2724,14 +3280,14 @@ body.drawer-open #sidebar {
     function resetFilters() {
       const searchEl = document.getElementById("searchInput");
       const rankEl = document.getElementById("rankFilter");
-      const zoneEl = document.getElementById("zoneFilter");
       const unitEl = document.getElementById("unitFilter");
+      const assignedEl = document.getElementById("assignedFilter");
       const mobileEl = document.getElementById("mobileFilter");
 
       if (searchEl) searchEl.value = "";
       if (rankEl) rankEl.value = "ALL";
-      if (zoneEl) zoneEl.value = "ALL";
       if (unitEl) unitEl.value = "ALL";
+      if (assignedEl) assignedEl.value = "ALL";
       if (mobileEl) mobileEl.value = "ALL";
 
       updateDependentDropdowns();
@@ -2739,6 +3295,7 @@ body.drawer-open #sidebar {
       currentPage = 1;
       renderTable();
     }
+
     async function fetchLiveCloudData(isAuto = false) {
       if (isFetchingCloud) return;
       isFetchingCloud = true;
@@ -2773,6 +3330,10 @@ body.drawer-open #sidebar {
 
           populateFilterOptions();
           applyFilters();
+          if (typeof window.populateQuickLookupFilters === "function") window.populateQuickLookupFilters();
+          if (typeof window.renderQuickLookupList === "function") window.renderQuickLookupList();
+          if (typeof window.populateTrainingDockFilters === "function") window.populateTrainingDockFilters();
+          if (typeof window.renderTrainingDockList === "function") window.renderTrainingDockList();
         } else {
           throw new Error(data.message || "Failed to load data");
         }
@@ -2790,8 +3351,8 @@ body.drawer-open #sidebar {
 
     function toggleSortPostingUnit() {
       filteredData.sort((a, b) => {
-        const unitA = String(a["Posting Unit"] || "").trim().toLowerCase();
-        const unitB = String(b["Posting Unit"] || "").trim().toLowerCase();
+        const unitA = getSheetVal(a, "Posting Unit").toLowerCase();
+        const unitB = getSheetVal(b, "Posting Unit").toLowerCase();
 
         if (unitA < unitB) return isUnitAscending ? -1 : 1;
         if (unitA > unitB) return isUnitAscending ? 1 : -1;
@@ -2822,7 +3383,7 @@ body.drawer-open #sidebar {
       document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
 
       if (pageRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">कोई डेटा उपलब्ध नहीं है।</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-400">कोई डेटा उपलब्ध नहीं है।</td></tr>`;
         return;
       }
 
@@ -2830,16 +3391,24 @@ body.drawer-open #sidebar {
 
       tbody.innerHTML = pageRows.map((r, index) => {
         const srNo = start + index + 1;
+        const pnoVal = getSheetVal(r, "PNO");
         const nameVal = getRowName(r);
+        const rankVal = getSheetVal(r, "Rank");
+        const unitVal = getSheetVal(r, "Posting Unit");
         const mobileVal = getRowMobile(r);
+        const assignedVal = getSheetVal(r, "CCTNS Assigned") || "No";
+        const cctnsCertVal = getSheetVal(r, "CCTNS Certified") || "-";
+        const cctnsGradeVal = getSheetVal(r, "CCTNS Best Grade") || "-";
+        const nlCertVal = getSheetVal(r, "New Laws Certified") || "-";
+        const nlGradeVal = getSheetVal(r, "New Laws Best Grade") || "-";
 
-        let postingUnitCell = `<span class="text-slate-300">${escapeHtmlText(r["Posting Unit"] || "N/A")}</span>`;
+        let postingUnitCell = `<span class="text-slate-300">${escapeHtmlText(unitVal || "N/A")}</span>`;
         if (isEditingAllowed) {
           postingUnitCell = `
             <div class="flex items-center gap-1.5">
-              <input type="text" id="unit-input-${escapeHtmlAttr(r["PNO"])}" value="${escapeHtmlAttr(r["Posting Unit"] || "")}"
+              <input type="text" id="unit-input-${escapeHtmlAttr(pnoVal)}" value="${escapeHtmlAttr(unitVal)}"
                 class="w-32 px-2 py-1 bg-slate-900 border border-cyan-500/50 rounded text-white text-xs focus:outline-none focus:border-cyan-400" />
-              <button onclick="saveSingleUnit('${escapeHtmlAttr(r["PNO"])}')" title="Google Sheet में सेव करें"
+              <button onclick="saveSingleUnit('${escapeHtmlAttr(pnoVal)}')" title="Google Sheet में सेव करें"
                 class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs transition shadow font-bold">
                 ✔️
               </button>
@@ -2851,15 +3420,23 @@ body.drawer-open #sidebar {
           ? `<a href="tel:${escapeHtmlAttr(mobileVal)}" class="font-mono text-emerald-300 hover:underline">${escapeHtmlText(mobileVal)}</a>`
           : `<span class="text-slate-500 italic">-</span>`;
 
+        const assignedBadge = isCctnsAssignedYes(r)
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">${escapeHtmlText(assignedVal)}</span>`
+          : `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">${escapeHtmlText(assignedVal)}</span>`;
+
         return `
           <tr class="hover:bg-slate-800/50 transition">
-            <td class="py-2.5 px-4 font-mono text-cyan-400 font-bold">${srNo}</td>
-            <td class="py-2.5 px-4 font-mono text-cyan-300">${escapeHtmlText(r["PNO"] || "")}</td>
-            <td class="py-2.5 px-4 font-medium text-white">${escapeHtmlText(nameVal)}</td>
-            <td class="py-2.5 px-4 text-slate-300">${escapeHtmlText(r["Rank"] || "")}</td>
-            <td class="py-2.5 px-4 text-slate-400">${escapeHtmlText(r["Posting District"] || "")}</td>
-            <td class="py-2.5 px-4">${postingUnitCell}</td>
-            <td class="py-2.5 px-4 font-mono">${mobileCell}</td>
+            <td class="py-2.5 px-3 font-mono text-cyan-400 font-bold">${srNo}</td>
+            <td class="py-2.5 px-3 font-mono text-cyan-300">${escapeHtmlText(pnoVal)}</td>
+            <td class="py-2.5 px-3 font-medium text-white">${escapeHtmlText(nameVal)}</td>
+            <td class="py-2.5 px-3 text-slate-300">${escapeHtmlText(rankVal)}</td>
+            <td class="py-2.5 px-3">${postingUnitCell}</td>
+            <td class="py-2.5 px-3 font-mono">${mobileCell}</td>
+            <td class="py-2.5 px-3">${assignedBadge}</td>
+            <td class="py-2.5 px-3 text-slate-300">${escapeHtmlText(cctnsCertVal)}</td>
+            <td class="py-2.5 px-3 font-semibold text-cyan-300">${escapeHtmlText(cctnsGradeVal)}</td>
+            <td class="py-2.5 px-3 text-slate-300">${escapeHtmlText(nlCertVal)}</td>
+            <td class="py-2.5 px-3 font-semibold text-indigo-300">${escapeHtmlText(nlGradeVal)}</td>
           </tr>
         `;
       }).join("");
@@ -2888,12 +3465,16 @@ body.drawer-open #sidebar {
         const result = await res.json();
         if (result.status === "success") {
           alert(`✅ PNO ${pno} की Posting Unit सफलतापूर्वक क्लाउड पर अपडेट हो गई!`);
-          const found = masterData.find(item => String(item["PNO"]) === String(pno));
+          const found = masterData.find(item => getSheetVal(item, "PNO") === String(pno));
           if (found) {
             found["Posting Unit"] = newUnitValue;
           }
           populateFilterOptions();
           applyFilters();
+          if (typeof window.populateQuickLookupFilters === "function") window.populateQuickLookupFilters();
+          if (typeof window.renderQuickLookupList === "function") window.renderQuickLookupList();
+          if (typeof window.populateTrainingDockFilters === "function") window.populateTrainingDockFilters();
+          if (typeof window.renderTrainingDockList === "function") window.renderTrainingDockList();
         } else {
           alert(`❌ त्रुटि: ${result.message}`);
           inputEl.disabled = false;
@@ -2915,12 +3496,16 @@ body.drawer-open #sidebar {
       tbody.innerHTML = filteredData.map((r, index) => `
         <tr style="border-bottom: 1px solid #cbd5e1; color: #000000 !important; background-color: #ffffff !important;">
           <td style="padding: 6px 8px; font-weight: bold;">${index + 1}</td>
-          <td style="padding: 6px 8px; font-family: monospace;">${escapeHtmlText(r["PNO"] || "")}</td>
+          <td style="padding: 6px 8px; font-family: monospace;">${escapeHtmlText(getSheetVal(r, "PNO"))}</td>
           <td style="padding: 6px 8px; font-weight: 500;">${escapeHtmlText(getRowName(r))}</td>
-          <td style="padding: 6px 8px;">${escapeHtmlText(r["Rank"] || "")}</td>
-          <td style="padding: 6px 8px;">${escapeHtmlText(r["Posting District"] || "")}</td>
-          <td style="padding: 6px 8px;">${escapeHtmlText(r["Posting Unit"] || "N/A")}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(getSheetVal(r, "Rank"))}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(getSheetVal(r, "Posting Unit") || "N/A")}</td>
           <td style="padding: 6px 8px; font-family: monospace;">${escapeHtmlText(getRowMobile(r) || "-")}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(getSheetVal(r, "CCTNS Assigned") || "No")}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(getSheetVal(r, "CCTNS Certified") || "-")}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(getSheetVal(r, "CCTNS Best Grade") || "-")}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(getSheetVal(r, "New Laws Certified") || "-")}</td>
+          <td style="padding: 6px 8px;">${escapeHtmlText(getSheetVal(r, "New Laws Best Grade") || "-")}</td>
         </tr>
       `).join("");
 
@@ -2949,11 +3534,15 @@ body.drawer-open #sidebar {
       document.getElementById("adminModal").classList.add("hidden");
     }
 
-window.addEventListener("DOMContentLoaded", () => {
-      syncPhonebookSectionVisibility();
-      fetchLiveCloudData(false);
-      startAutoRefresh();
-    });
+    function syncPhonebookSectionVisibility() {
+      const section = document.getElementById("adminPhonebookSection");
+      if (!section) return;
+      if (adminCreds) {
+        section.classList.remove("hidden");
+      } else {
+        section.classList.add("hidden");
+      }
+    }
 
     async function verifyAdminLogin(e) {
       e.preventDefault();
@@ -3013,9 +3602,7 @@ window.addEventListener("DOMContentLoaded", () => {
       syncPhonebookSectionVisibility();
       renderTable();
     }
-  </script>
 
-  <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
@@ -3023,9 +3610,6 @@ window.addEventListener("DOMContentLoaded", () => {
           .catch((err) => console.log('SW Error:', err));
       });
     }
-  </script>
-
-  <script>
     let deferredPrompt;
     const installBtn = document.getElementById('pwaInstallBtn');
 
@@ -3086,12 +3670,10 @@ window.addEventListener("DOMContentLoaded", () => {
       const frameEl = document.getElementById("pdfPreviewFrame");
       const loader = document.getElementById("pdfLoader");
       const titleEl = document.getElementById("pdfModalTitle");
-      const newTabLink = document.getElementById("pdfOpenNewTabLink");
 
       if (!modal || !frameEl) return;
 
       if (titleEl) titleEl.textContent = docTitle;
-      if (newTabLink) newTabLink.href = pdfUrl;
       if (loader) loader.style.display = "flex";
 
       clearTimeout(pdfLoaderTimer);
@@ -3211,10 +3793,10 @@ window.addEventListener("DOMContentLoaded", () => {
             : "");
         return `
           <div class="yt-pl-card ${isPlaying ? "active" : ""}" onclick="selectDetachedSong(${i})">
-            <img class="yt-pl-thumb" src="${thumbSrc}" alt="${item.title}" loading="lazy" />
+            <img class="yt-pl-thumb" src="${thumbSrc}" alt="${escapeHtmlAttr(item.title)}" loading="lazy" />
             <div class="yt-pl-meta">
-              <div class="yt-pl-title">${i + 1}. ${item.title}</div>
-              <div class="yt-pl-sub">${item.artist}</div>
+              <div class="yt-pl-title">${i + 1}. ${escapeHtmlText(item.title)}</div>
+              <div class="yt-pl-sub">${escapeHtmlText(item.artist)}</div>
             </div>
             <span class="yt-pl-badge">${isPlaying ? "▶️ Playing" : "Play"}</span>
           </div>
@@ -3483,7 +4065,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
       if (sender === "bot") {
         row.innerHTML = `
-          <img src="https://itsirg.github.io/ITSOLUTION/bot_namaste.png" alt="${BOT_NAME}" />
+          <img src="https://itsirg.github.io/ITSOLUTION/bot_namaste.png" alt="${escapeHtmlAttr(BOT_NAME)}" />
           <div class="msg-bubble"></div>
         `;
         row.querySelector(".msg-bubble").textContent = text;
@@ -3509,7 +4091,7 @@ window.addEventListener("DOMContentLoaded", () => {
       userInput.disabled = true;
       sendBtn.disabled = true;
       const botBubble = addMessage("", "bot");
-botBubble.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+      botBubble.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
@@ -3527,86 +4109,87 @@ botBubble.innerHTML = `<div class="typing-indicator"><span></span><span></span><
         userInput.focus();
       }
     });
+
   (function () {
-  const canvas = document.getElementById('neural-canvas');
-  const ctx = canvas.getContext('2d');
-  let width, height, nodes = [];
+    const canvas = document.getElementById('neural-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let width, height, nodes = [];
 
-  // Mobile par kam nodes taaki battery aur performance smooth rahe
-  const getNodeCount = () => (window.innerWidth < 768 ? 35 : 70);
-  const connectionDistance = 130;
+    const getNodeCount = () => (window.innerWidth < 768 ? 35 : 70);
+    const connectionDistance = 130;
 
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }
-
-  class Node {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.6;
-      this.vy = (Math.random() - 0.5) * 0.6;
-      this.radius = Math.random() * 2 + 1.2;
-      this.isAccent = Math.random() > 0.8; // Kuch nodes cyan highlight honge
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     }
 
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
+    class Node {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.6;
+        this.vy = (Math.random() - 0.5) * 0.6;
+        this.radius = Math.random() * 2 + 1.2;
+        this.isAccent = Math.random() > 0.8;
+      }
 
-      if (this.x < 0 || this.x > width) this.vx *= -1;
-      if (this.y < 0 || this.y > height) this.vy *= -1;
-    }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
 
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = this.isAccent ? '#38bdf8' : 'rgba(148, 163, 184, 0.7)';
-      ctx.fill();
-    }
-  }
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
 
-  function init() {
-    resize();
-    nodes = [];
-    const count = getNodeCount();
-    for (let i = 0; i < count; i++) {
-      nodes.push(new Node());
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = 0; i < nodes.length; i++) {
-      nodes[i].update();
-      nodes[i].draw();
-
-      // Neural network connections draw karein
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < connectionDistance) {
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          const alpha = (1 - dist / connectionDistance) * 0.35;
-          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.isAccent ? '#38bdf8' : 'rgba(148, 163, 184, 0.7)';
+        ctx.fill();
       }
     }
-    requestAnimationFrame(animate);
-  }
 
-  window.addEventListener('resize', init);
-  init();
-  animate();
-})();
+    function init() {
+      resize();
+      nodes = [];
+      const count = getNodeCount();
+      for (let i = 0; i < count; i++) {
+        nodes.push(new Node());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        nodes[i].update();
+        nodes[i].draw();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < connectionDistance) {
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            const alpha = (1 - dist / connectionDistance) * 0.35;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', init);
+    init();
+    animate();
+  })();
+
 function toggleSopSection(headerBtn) {
   const currentItem = headerBtn.closest(".sop-acc-item");
   const container = headerBtn.closest(".sop-accordion-list");
@@ -3623,49 +4206,6 @@ function toggleSopSection(headerBtn) {
   }
 }
 
-function openSidePanel(side, panelId) {
-  closeSidePanel();
-
-  const drawer = document.getElementById(`side-drawer-${side}`);
-  const backdrop = document.getElementById("drawer-backdrop");
-  const titleEl = document.getElementById(`drawer-title-${side}`);
-  if (!drawer) return;
-
-  drawer.querySelectorAll(".drawer-content").forEach((el) => {
-    el.style.display = "none";
-  });
-
-  const activeSection = document.getElementById(panelId);
-  if (activeSection) {
-    activeSection.style.display = "block";
-    const heading = activeSection.querySelector("h4");
-    if (titleEl) {
-      titleEl.textContent = heading ? heading.textContent : "Details";
-    }
-  }
-
-  if (panelId === "panel-left-1") {
-    if (typeof window.fetchTrainingDockData === "function") {
-      window.fetchTrainingDockData();
-    } else if (typeof window.renderTrainingDockList === "function") {
-      window.renderTrainingDockList();
-    }
-  }
-
-  if (panelId === "panel-cctns-quick") {
-    if (typeof window.populateQuickLookupFilters === "function") {
-      window.populateQuickLookupFilters();
-    }
-    if (typeof window.renderQuickLookupList === "function") {
-      window.renderQuickLookupList();
-    }
-  }
-
-  drawer.classList.add("open");
-  if (backdrop) backdrop.classList.add("show");
-  document.body.classList.add("drawer-open");
-}
-
 function closeSidePanel() {
   document.querySelectorAll(".side-drawer.open").forEach((el) => {
     el.classList.remove("open");
@@ -3675,452 +4215,457 @@ function closeSidePanel() {
   document.body.classList.remove("drawer-open");
 }
 
-window.openSidePanel = openSidePanel;
 window.closeSidePanel = closeSidePanel;
 
+(function () {
+  const TRAINING_DOCK_URL =
+    typeof SCRIPT_URL !== "undefined"
+      ? SCRIPT_URL
+      : "https://script.google.com/macros/s/AKfycbw8CUsYWG3ng3r3cwvsp4Xy4qcb2Q6rLHpi9X3bcVzTH6PbaDswrC_Fo7WHVcDtjgzIOQ/exec";
 
+  let dockTrainingRecords = [];
+  let isDockTrainingLoading = false;
 
-
-function populateQuickLookupFilters() {
-  const rankSelect = document.getElementById("quickLookupRank");
-  const unitSelect = document.getElementById("quickLookupUnit");
-  if (!rankSelect || !unitSelect || !Array.isArray(masterData)) return;
-
-  const prevRank = rankSelect.value || "ALL";
-  const prevUnit = unitSelect.value || "ALL";
-
-  const ranks = [...new Set(masterData.map((r) => String(r["Rank"] || "").trim()).filter(Boolean))].sort();
-  const units = [...new Set(masterData.map((r) => String(r["Posting Unit"] || "").trim()).filter(Boolean))].sort();
-
-  rankSelect.innerHTML =
-    `<option value="ALL">ALL RANKS</option>` +
-    ranks.map((rk) => `<option value="${escapeHtmlAttr(rk)}">${escapeHtmlText(rk)}</option>`).join("");
-  rankSelect.value = ranks.includes(prevRank) ? prevRank : "ALL";
-
-  unitSelect.innerHTML =
-    `<option value="ALL">ALL UNITS</option>` +
-    units.map((u) => `<option value="${escapeHtmlAttr(u)}">${escapeHtmlText(u)}</option>`).join("");
-  unitSelect.value = units.includes(prevUnit) ? prevUnit : "ALL";
-}
-
-function renderQuickLookupList() {
-  const container = document.getElementById("quickLookupResults");
-  const metaEl = document.getElementById("quickLookupMeta");
-  if (!container) return;
-
-  const list = Array.isArray(masterData) ? masterData : [];
-  if (!list.length) {
-    if (metaEl) metaEl.textContent = "अभी क्लाउड डेटा उपलब्ध नहीं है।";
-    container.innerHTML = `<div class="data-card text-xs text-slate-400">डेटा सिंक होने की प्रतीक्षा करें।</div>`;
-    return;
-  }
-
-  const query = (document.getElementById("quickLookupSearch")?.value || "").trim().toLowerCase();
-  const rankVal = document.getElementById("quickLookupRank")?.value || "ALL";
-  const unitVal = document.getElementById("quickLookupUnit")?.value || "ALL";
-
-  const matches = list.filter((row) => {
-    const pno = String(row["PNO"] || "").trim();
-    const name = getRowName(row);
-    const rank = String(row["Rank"] || "").trim();
-    const dist = String(row["Posting District"] || "").trim();
-    const unit = String(row["Posting Unit"] || "").trim();
-    const mobile = getRowMobile(row);
-
-    if (rankVal !== "ALL" && rank !== rankVal) return false;
-    if (unitVal !== "ALL" && unit !== unitVal) return false;
-
-    if (!query) return true;
-    return [pno, name, rank, dist, unit, mobile].some((v) => String(v).toLowerCase().includes(query));
-  });
-
-  const maxPreview = 40;
-  const shown = matches.slice(0, maxPreview);
-
-  if (metaEl) {
-    metaEl.textContent = matches.length
-      ? `${matches.length.toLocaleString()} में से ${shown.length} संपर्क दिख रहे हैं`
-      : "0 संपर्क मिले";
-  }
-
-  if (!shown.length) {
-    container.innerHTML = `<div class="data-card text-xs text-slate-400">कोई मेल खाता रिकॉर्ड नहीं मिला।</div>`;
-    return;
-  }
-
-  container.innerHTML = shown
-    .map((r) => {
-      const pno = String(r["PNO"] || "").trim();
-      const name = getRowName(r) || "N/A";
-      const rank = String(r["Rank"] || "").trim();
-      const unit = String(r["Posting Unit"] || "").trim();
-      const dist = String(r["Posting District"] || "").trim();
-      const mobile = getRowMobile(r);
-
-      const mobileAction = mobile
-        ? `<div class="flex items-center gap-1.5 mt-2">
-             <a href="tel:${escapeHtmlAttr(mobile)}" class="px-2.5 py-1 rounded bg-emerald-600/25 border border-emerald-400/40 text-emerald-300 text-xs font-mono hover:bg-emerald-600/40">
-               📞 ${escapeHtmlText(mobile)}
-             </a>
-             <button type="button" onclick="copyQuickMobile('${escapeHtmlAttr(mobile)}', this)" class="quick-copy-btn">
-               Copy
-             </button>
-           </div>`
-        : `<div class="text-[11px] text-slate-500 italic mt-1.5">मोबाइल नंबर उपलब्ध नहीं</div>`;
-
-      return `
-        <div class="data-card">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-xs font-semibold text-white">${escapeHtmlText(name)}</div>
-              <div class="text-[11px] text-cyan-300 font-mono">PNO: ${escapeHtmlText(pno || "-")}</div>
-            </div>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">${escapeHtmlText(rank || "-")}</span>
-          </div>
-          <div class="text-[11px] text-slate-400 mt-1">
-            ${escapeHtmlText(unit || "N/A")}${dist ? " • " + escapeHtmlText(dist) : ""}
-          </div>
-          ${mobileAction}
-        </div>
-      `;
-    })
-    .join("");
-}
-
-function copyQuickMobile(num, btnEl) {
-  if (!num || !navigator.clipboard) return;
-  navigator.clipboard.writeText(num).then(() => {
-    if (!btnEl) return;
-    const prev = btnEl.textContent;
-    btnEl.textContent = "Copied!";
-    setTimeout(() => {
-      btnEl.textContent = prev;
-    }, 1200);
-  }).catch(() => {});
-}
-
-window.openSidePanel = function openSidePanel(side, panelId) {
-  // यदि दूसरी तरफ का कोई ड्रॉअर पहले से खुला है, तो उसे बंद करें
-  document.querySelectorAll(".side-drawer.open").forEach((el) => {
-    if (el.id !== `side-drawer-${side}`) {
-      el.classList.remove("open");
-    }
-if (panelId === "panel-left-1" && typeof fetchTrainingDockData === "function") {
-  fetchTrainingDockData();
-}  });
-
-  const drawer = document.getElementById(`side-drawer-${side}`);
-  const backdrop = document.getElementById("drawer-backdrop");
-  const titleEl = document.getElementById(`drawer-title-${side}`);
-  if (!drawer) return;
-
-  drawer.querySelectorAll(".drawer-content").forEach((el) => {
-    el.style.display = "none";
-  });
-
-  const activeSection = document.getElementById(panelId);
-  if (activeSection) {
-    activeSection.style.display = "block";
-    const heading = activeSection.querySelector("h4");
-    if (titleEl && heading) {
-      titleEl.textContent = heading.textContent;
-    }
-  }
-
-  if (panelId === "panel-cctns-quick") {
-    if (typeof window.populateQuickLookupFilters === "function") {
-      window.populateQuickLookupFilters();
-    }
-    if (typeof window.renderQuickLookupList === "function") {
-      window.renderQuickLookupList();
-    }
-  }
-
-  drawer.classList.add("open");
-  if (backdrop) backdrop.classList.add("show");
-  document.body.classList.add("drawer-open");
-};
-
-window.closeSidePanel = function closeSidePanel() {
-  document.querySelectorAll(".side-drawer.open").forEach((el) => {
-    el.classList.remove("open");
-  });
-  const backdrop = document.getElementById("drawer-backdrop");
-  if (backdrop) backdrop.classList.remove("show");
-  document.body.classList.remove("drawer-open");
-};
-function syncPhonebookSectionVisibility() {
-      const section = document.getElementById("adminPhonebookSection");
-      if (!section) return;
-
-      const isAdmin = adminCreds !== null;
-      section.classList.toggle("hidden", !isAdmin);
-
-      if (isAdmin) {
-        renderTable();
+  function val(row, key, ...fallbacks) {
+    const keys = [key, ...fallbacks];
+    for (const k of keys) {
+      if (row && row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
+        return String(row[k]).trim();
       }
     }
-const TRAINING_DOCK_SCRIPT_URL =
-  typeof SCRIPT_URL !== "undefined"
-    ? SCRIPT_URL
-    : "https://script.google.com/macros/s/AKfycbxjnXQ2nh-QfdTNA5V20L2oDulgvn1XSIHlFd_kumJOozVnDHXCeTCYUfUNZ2k19fgyAg/exec";
-
-let trainingDockRecords = [];
-let isTrainingDockFetching = false;
-
-function getSharedTrainingSource() {
-  if (typeof masterData !== "undefined" && Array.isArray(masterData) && masterData.length > 0) {
-    return masterData;
-  }
-  if (Array.isArray(window.masterData) && window.masterData.length > 0) {
-    return window.masterData;
-  }
-  return [];
-}
-
-function getTrainingDockStatus(gradeVal, certVal) {
-  const certUpper = String(certVal || "").trim().toUpperCase();
-  const gradeUpper = String(gradeVal || "-").trim().toUpperCase();
-
-  if (certUpper === "LOCKED" || gradeUpper === "LOCKED") return "LOCKED";
-  if (
-    gradeUpper === "" ||
-    gradeUpper === "N/A" ||
-    gradeUpper === "NULL" ||
-    gradeUpper === "NONE" ||
-    gradeUpper === "-"
-  ) {
-    return "PENDING";
-  }
-  return gradeUpper;
-}
-
-function getTrainingDockGradeBadge(status) {
-  if (status === "AA") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
-  if (status === "A") return "bg-blue-500/15 text-blue-300 border-blue-500/30";
-  if (status === "B") return "bg-yellow-500/15 text-yellow-300 border-yellow-500/30";
-  if (status === "C") return "bg-orange-500/15 text-orange-300 border-orange-500/30";
-  if (status === "LOCKED") return "bg-purple-500/15 text-purple-300 border-purple-500/40";
-  return "bg-rose-500/15 text-rose-300 border-rose-500/30";
-}
-
-function escapeTrainingDockHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function populateTrainingDockFilters() {
-  const rankSelect = document.getElementById("trainingQuickRank");
-  const unitSelect = document.getElementById("trainingQuickUnit");
-  if (!rankSelect || !unitSelect) return;
-
-  const prevRank = rankSelect.value || "ALL";
-  const prevUnit = unitSelect.value || "ALL";
-
-  const ranks = [
-    ...new Set(trainingDockRecords.map((r) => String(r["Rank"] || "").trim()).filter(Boolean))
-  ].sort();
-  const units = [
-    ...new Set(trainingDockRecords.map((r) => String(r["Posting Unit"] || "").trim()).filter(Boolean))
-  ].sort();
-
-  rankSelect.innerHTML =
-    `<option value="ALL">ALL RANKS</option>` +
-    ranks.map((r) => `<option value="${escapeTrainingDockHtml(r)}">${escapeTrainingDockHtml(r)}</option>`).join("");
-
-  unitSelect.innerHTML =
-    `<option value="ALL">ALL UNITS</option>` +
-    units.map((u) => `<option value="${escapeTrainingDockHtml(u)}">${escapeTrainingDockHtml(u)}</option>`).join("");
-
-  rankSelect.value = ranks.includes(prevRank) ? prevRank : "ALL";
-  unitSelect.value = units.includes(prevUnit) ? prevUnit : "ALL";
-}
-
-async function fetchTrainingDockData(forceRefresh = true) {
-  const metaEl = document.getElementById("trainingQuickMeta");
-  const resultsEl = document.getElementById("trainingQuickResults");
-  if (!resultsEl) return;
-
-  if (!forceRefresh && trainingDockRecords.length > 0) {
-    populateTrainingDockFilters();
-    renderTrainingDockList();
-    return;
+    return "";
   }
 
-  if (isTrainingDockFetching) return;
-  isTrainingDockFetching = true;
+  function isAssignedYes(row) {
+    return val(row, "CCTNS Assigned").toLowerCase() === "yes";
+  }
 
-  if (metaEl) metaEl.textContent = "अभी क्लाउड डेटा उपलब्ध नहीं है।";
-  resultsEl.innerHTML = `<div class="data-card text-xs text-slate-400">डेटा सिंक होने की प्रतीक्षा करें।</div>`;
+  function getBaseRecords() {
+    if (typeof masterData !== "undefined" && Array.isArray(masterData) && masterData.length > 0) {
+      return masterData;
+    }
+    return dockTrainingRecords;
+  }
 
-  try {
-    const url = `${TRAINING_SHEET_SCRIPT_URL}?_t=${Date.now()}`;
-    const res = await fetch(url, { redirect: "follow" });
-    const data = await res.json();
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-    if (data.status === "success") {
-      trainingDockRecords = Array.isArray(data.records) ? data.records : [];
+  function normalizeGradeStatus(gradeVal, certVal) {
+    const certUpper = String(certVal || "").trim().toUpperCase();
+    const gradeUpper = String(gradeVal || "-").trim().toUpperCase();
+    if (certUpper === "LOCKED" || gradeUpper === "LOCKED") return "LOCKED";
+    if (!gradeUpper || gradeUpper === "N/A" || gradeUpper === "NULL" || gradeUpper === "NONE" || gradeUpper === "-") {
+      return "PENDING";
+    }
+    return gradeUpper;
+  }
+
+  function gradeBadgeClass(status) {
+    if (status === "AA") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+    if (status === "A") return "bg-blue-500/15 text-blue-300 border-blue-500/30";
+    if (status === "B") return "bg-yellow-500/15 text-yellow-300 border-yellow-500/30";
+    if (status === "C") return "bg-orange-500/15 text-orange-300 border-orange-500/30";
+    if (status === "LOCKED") return "bg-purple-500/15 text-purple-300 border-purple-500/40";
+    return "bg-rose-500/15 text-rose-300 border-rose-500/30";
+  }
+
+  function populateQuickLookupFilters() {
+    const rankSelect = document.getElementById("quickLookupRank");
+    const unitSelect = document.getElementById("quickLookupUnit");
+    const list = getBaseRecords();
+    if (!rankSelect || !unitSelect || !Array.isArray(list)) return;
+
+    const prevRank = rankSelect.value || "ALL";
+    const prevUnit = unitSelect.value || "ALL";
+
+    const ranks = [...new Set(list.map((r) => val(r, "Rank")).filter(Boolean))].sort();
+    const units = [...new Set(list.map((r) => val(r, "Posting Unit")).filter(Boolean))].sort();
+
+    rankSelect.innerHTML =
+      `<option value="ALL">ALL RANKS</option>` +
+      ranks.map((rk) => `<option value="${esc(rk)}">${esc(rk)}</option>`).join("");
+    rankSelect.value = ranks.includes(prevRank) ? prevRank : "ALL";
+
+    unitSelect.innerHTML =
+      `<option value="ALL">ALL UNITS</option>` +
+      units.map((u) => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
+    unitSelect.value = units.includes(prevUnit) ? prevUnit : "ALL";
+  }
+
+  function renderQuickLookupList() {
+    const container = document.getElementById("quickLookupResults");
+    const metaEl = document.getElementById("quickLookupMeta");
+    if (!container) return;
+
+    const list = getBaseRecords();
+    if (!list.length) {
+      if (metaEl) metaEl.textContent = "अभी क्लाउड डेटा उपलब्ध नहीं है।";
+      container.innerHTML = `<div class="data-card text-xs text-slate-400">डेटा सिंक होने की प्रतीक्षा करें।</div>`;
+      return;
+    }
+
+    const query = (document.getElementById("quickLookupSearch")?.value || "").trim().toLowerCase();
+    const rankVal = document.getElementById("quickLookupRank")?.value || "ALL";
+    const unitVal = document.getElementById("quickLookupUnit")?.value || "ALL";
+
+    const matches = list.filter((row) => {
+      const pno = val(row, "PNO");
+      const name = val(row, "Name", "Nam");
+      const rank = val(row, "Rank");
+      const unit = val(row, "Posting Unit");
+      const mobile = val(row, "Mobile", "Mobile Number");
+      const assigned = val(row, "CCTNS Assigned");
+
+      if (rankVal !== "ALL" && rank !== rankVal) return false;
+      if (unitVal !== "ALL" && unit !== unitVal) return false;
+      if (!query) return true;
+      return [pno, name, rank, unit, mobile, assigned].some((v) => v.toLowerCase().includes(query));
+    });
+
+    const shown = matches.slice(0, 50);
+
+    if (metaEl) {
+      metaEl.textContent = matches.length
+        ? `Total ${matches.length.toLocaleString()} Records (Showing ${shown.length})`
+        : "0 Records Found";
+    }
+
+    if (!shown.length) {
+      container.innerHTML = `<div class="data-card text-xs text-slate-400">No Record Found</div>`;
+      return;
+    }
+
+    container.innerHTML = shown
+      .map((r) => {
+        const pno = val(r, "PNO");
+        const name = val(r, "Name", "Nam") || "N/A";
+        const rank = val(r, "Rank");
+        const unit = val(r, "Posting Unit");
+        const mobile = val(r, "Mobile", "Mobile Number");
+        const assigned = val(r, "CCTNS Assigned") || "No";
+
+        const mobileAction = mobile
+          ? `<div class="flex items-center gap-1.5 mt-2">
+               <a href="tel:${esc(mobile)}" class="px-2.5 py-1 rounded bg-emerald-600/25 border border-emerald-400/40 text-emerald-300 text-xs font-mono hover:bg-emerald-600/40">
+                 📞 ${esc(mobile)}
+               </a>
+               <button type="button" onclick="copyQuickMobile('${esc(mobile)}', this)" class="quick-copy-btn">
+                 Copy
+               </button>
+             </div>`
+          : `<div class="text-[11px] text-slate-500 italic mt-1.5">MOBILE NUMBER NOT AVAILABLE</div>`;
+
+        return `
+          <div class="data-card">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-semibold text-white">${esc(name)}</span>
+                <span class="block text-[11px] text-slate-400">${esc(rank)}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] text-cyan-300 shrink-0">
+                ${esc(pno)}
+              </span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1">
+             POSTING UNIT: ${esc(unit || "N/A")}
+            </div>
+<div class="text-[11px] text-slate-400 mt-1">
+              COMMISSIONERATE LUCKNOW 
+            </div>
+
+            ${mobileAction}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function getAssignedTrainingRows() {
+    return getBaseRecords().filter((r) => isAssignedYes(r));
+  }
+
+  function populateTrainingDockFilters() {
+    const rankSelect = document.getElementById("trainingQuickRank");
+    const unitSelect = document.getElementById("trainingQuickUnit");
+    if (!rankSelect || !unitSelect) return;
+
+    const assignedRows = getAssignedTrainingRows();
+    const prevRank = rankSelect.value || "ALL";
+    const prevUnit = unitSelect.value || "ALL";
+
+    const ranks = [...new Set(assignedRows.map((r) => val(r, "Rank")).filter(Boolean))].sort();
+    const units = [...new Set(assignedRows.map((r) => val(r, "Posting Unit")).filter(Boolean))].sort();
+
+    rankSelect.innerHTML =
+      `<option value="ALL">ALL RANKS</option>` +
+      ranks.map((rk) => `<option value="${esc(rk)}">${esc(rk)}</option>`).join("");
+    unitSelect.innerHTML =
+      `<option value="ALL">ALL UNITS</option>` +
+      units.map((u) => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
+
+    rankSelect.value = ranks.includes(prevRank) ? prevRank : "ALL";
+    unitSelect.value = units.includes(prevUnit) ? prevUnit : "ALL";
+  }
+
+  async function fetchTrainingDockData(forceRefresh = false) {
+    const metaEl = document.getElementById("trainingQuickMeta");
+    const resultsEl = document.getElementById("trainingQuickResults");
+    if (!resultsEl) return;
+
+    if (!forceRefresh && getBaseRecords().length > 0) {
       populateTrainingDockFilters();
       renderTrainingDockList();
-    } else {
-      throw new Error(data.message || "Failed to load training data");
+      return;
     }
-  } catch (err) {
-    if (metaEl) metaEl.textContent = "लोड करने में त्रुटि";
-    resultsEl.innerHTML = `<div class="p-3 text-xs text-rose-400">⚠️ ${escapeTrainingDockHtml(err.message)}</div>`;
-  } finally {
-    isTrainingDockFetching = false;
-  }
-}
-function renderTrainingDockList() {
-  const metaEl = document.getElementById("trainingQuickMeta");
-  const resultsEl = document.getElementById("trainingQuickResults");
-  if (!resultsEl) return;
 
-  const query = (document.getElementById("trainingQuickSearch")?.value || "").trim().toLowerCase();
-  const rank = document.getElementById("trainingQuickRank")?.value || "ALL";
-  const unit = document.getElementById("trainingQuickUnit")?.value || "ALL";
-  const cctnsGrade = document.getElementById("trainingQuickCctnsGrade")?.value || "ALL";
-  const nlGrade = document.getElementById("trainingQuickNlGrade")?.value || "ALL";
+    if (isDockTrainingLoading) return;
+    isDockTrainingLoading = true;
 
-  const matches = trainingDockRecords.filter((r) => {
-    const pno = String(r["PNO"] || "").trim().toLowerCase();
-    const name = String(r["Name"] || r["Nam"] || "").trim().toLowerCase();
-    const rowRank = String(r["Rank"] || "").trim();
-    const rowUnit = String(r["Posting Unit"] || "").trim();
-    const rowDist = String(r["Posting District"] || "").trim();
+    if (metaEl) metaEl.textContent = "डेटा लोड हो रहा है...";
+    resultsEl.innerHTML = `<div class="data-card text-xs text-slate-400">डेटा सिंक होने की प्रतीक्षा करें।</div>`;
 
-    const matchText =
-      !query ||
-      pno.includes(query) ||
-      name.includes(query) ||
-      rowUnit.toLowerCase().includes(query) ||
-      rowDist.toLowerCase().includes(query);
-
-    const matchRank = rank === "ALL" || rowRank === rank;
-    const matchUnit = unit === "ALL" || rowUnit === unit;
-
-    const cctnsStatus = getTrainingDockStatus(r["CCTNS Best Grade"], r["CCTNS Certified"]);
-    const nlStatus = getTrainingDockStatus(r["New Laws Best Grade"], r["New Laws Certified"]);
-
-    const matchCctns = cctnsGrade === "ALL" || cctnsStatus === cctnsGrade;
-    const matchNl = nlGrade === "ALL" || nlStatus === nlGrade;
-
-    return matchText && matchRank && matchUnit && matchCctns && matchNl;
-  });
-
-  const shown = matches.slice(0, 50);
-
-  if (metaEl) {
-    metaEl.textContent = `${matches.length.toLocaleString()} records found (showing ${shown.length})`;
-  }
-
-  if (!shown.length) {
-    resultsEl.innerHTML = `<div class="p-3 text-xs text-slate-400">कोई रिकॉर्ड नहीं मिला।</div>`;
-    return;
-  }
-
-  resultsEl.innerHTML = shown
-    .map((r, i) => {
-      const displayName = r["Name"] || r["Nam"] || "N/A";
-      const cctnsStatus = getTrainingDockStatus(r["CCTNS Best Grade"], r["CCTNS Certified"]);
-      const nlStatus = getTrainingDockStatus(r["New Laws Best Grade"], r["New Laws Certified"]);
-      const cctnsCert = escapeTrainingDockHtml(r["CCTNS Certified"] || "No");
-      const nlCert = escapeTrainingDockHtml(r["New Laws Certified"] || "No");
-
-      return `
-        <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 transition text-xs space-y-1">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-[11px] text-slate-500 mr-1">${i + 1}.</span>
-              <span class="font-semibold text-white">${escapeTrainingDockHtml(displayName)}</span>
-              <span class="block text-[11px] text-slate-400">${escapeTrainingDockHtml(r["Rank"] || "")}</span>
-            </div>
-            <span class="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] text-cyan-300 shrink-0">
-              ${escapeTrainingDockHtml(r["PNO"] || "")}
-            </span>
-          </div>
-
-          <div class="text-[11px] text-slate-300">
-            ${escapeTrainingDockHtml(r["Posting Unit"] || "N/A")}
-            <span class="text-slate-500">•</span>
-            <span class="text-slate-400">${escapeTrainingDockHtml(r["Posting District"] || "")}</span>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80 text-[11px]">
-            <div>
-              <span class="text-slate-400">CCTNS:</span>
-              <span class="px-1.5 py-0.5 rounded border font-bold ${getTrainingDockGradeBadge(cctnsStatus)}">${escapeTrainingDockHtml(cctnsStatus)}</span>
-              <span class="text-slate-500 ml-0.5">(${cctnsCert})</span>
-            </div>
-            <div>
-              <span class="text-slate-400">NCL:</span>
-              <span class="px-1.5 py-0.5 rounded border font-bold ${getTrainingDockGradeBadge(nlStatus)}">${escapeTrainingDockHtml(nlStatus)}</span>
-              <span class="text-slate-500 ml-0.5">(${nlCert})</span>
-            </div>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
-}
-// यदि CCTNS Training का Google Apps Script अलग है, तो यहाँ उसका URL डालें:
-const TRAINING_SHEET_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxjnXQ2nh-QfdTNA5V20L2oDulgvn1XSIHlFd_kumJOozVnDHXCeTCYUfUNZ2k19fgyAg/exec";
-
-window.openSidePanel = function openSidePanel(side, panelId) {
-  document.querySelectorAll(".side-drawer.open").forEach((el) => {
-    if (el.id !== `side-drawer-${side}`) {
-      el.classList.remove("open");
-    }
-  });
-
-  const drawer = document.getElementById(`side-drawer-${side}`);
-  const backdrop = document.getElementById("drawer-backdrop");
-  const titleEl = document.getElementById(`drawer-title-${side}`);
-  if (!drawer) return;
-
-  drawer.querySelectorAll(".drawer-content").forEach((el) => {
-    el.style.display = "none";
-  });
-
-  const activeSection = document.getElementById(panelId);
-  if (activeSection) {
-    activeSection.style.display = "block";
-    const heading = activeSection.querySelector("h4");
-    if (titleEl) {
-      titleEl.textContent = heading ? heading.textContent : (side === "left" ? "CCTNS TRAINING" : "SEARCH CONTACTS");
+    try {
+      const res = await fetch(`${TRAINING_DOCK_URL}?_t=${Date.now()}`, { redirect: "follow" });
+      const data = await res.json();
+      if (data.status === "success") {
+        dockTrainingRecords = Array.isArray(data.records) ? data.records : [];
+        if (typeof masterData !== "undefined" && masterData.length === 0) {
+          masterData = dockTrainingRecords;
+        }
+        populateTrainingDockFilters();
+        renderTrainingDockList();
+      } else {
+        throw new Error(data.message || "Failed to load training data");
+      }
+    } catch (err) {
+      if (metaEl) metaEl.textContent = "लोड करने में त्रुटि";
+      resultsEl.innerHTML = `<div class="p-3 text-xs text-rose-400">⚠️ ${esc(err.message)}</div>`;
+    } finally {
+      isDockTrainingLoading = false;
     }
   }
 
-  if (panelId === "panel-left-1" && typeof window.fetchTrainingDockData === "function") {
-    window.fetchTrainingDockData(false);
+  function renderTrainingDockList() {
+    const metaEl = document.getElementById("trainingQuickMeta");
+    const resultsEl = document.getElementById("trainingQuickResults");
+    if (!resultsEl) return;
+
+    const query = (document.getElementById("trainingQuickSearch")?.value || "").trim().toLowerCase();
+    const rank = document.getElementById("trainingQuickRank")?.value || "ALL";
+    const unit = document.getElementById("trainingQuickUnit")?.value || "ALL";
+    const cctnsGrade = document.getElementById("trainingQuickCctnsGrade")?.value || "ALL";
+    const nlGrade = document.getElementById("trainingQuickNlGrade")?.value || "ALL";
+
+    const assignedRows = getAssignedTrainingRows();
+
+    const matches = assignedRows.filter((r) => {
+      const pno = val(r, "PNO").toLowerCase();
+      const name = val(r, "Name", "Nam").toLowerCase();
+      const mobile = val(r, "Mobile", "Mobile Number").toLowerCase();
+      const rowRank = val(r, "Rank");
+      const rowUnit = val(r, "Posting Unit");
+
+      const matchText =
+        !query ||
+        pno.includes(query) ||
+        name.includes(query) ||
+        mobile.includes(query) ||
+        rowUnit.toLowerCase().includes(query);
+
+      const matchRank = rank === "ALL" || rowRank === rank;
+      const matchUnit = unit === "ALL" || rowUnit === unit;
+
+      const cctnsStatus = normalizeGradeStatus(val(r, "CCTNS Best Grade"), val(r, "CCTNS Certified"));
+      const nlStatus = normalizeGradeStatus(val(r, "New Laws Best Grade"), val(r, "New Laws Certified"));
+
+      const matchCctns = cctnsGrade === "ALL" || cctnsStatus === cctnsGrade;
+      const matchNl = nlGrade === "ALL" || nlStatus === nlGrade;
+
+      return matchText && matchRank && matchUnit && matchCctns && matchNl;
+    });
+
+    const shown = matches.slice(0, 50);
+
+    if (metaEl) {
+      metaEl.textContent = `Total ${matches.length.toLocaleString()} Records (Showing ${shown.length})`;
+    }
+
+    if (!shown.length) {
+
+      resultsEl.innerHTML = `<div class="data-card text-xs text-slate-400">No Record Found</div>`;
+
+      return;
+    }
+
+    resultsEl.innerHTML = shown
+      .map((r, i) => {
+        const pno = val(r, "PNO");
+        const name = val(r, "Name", "Nam") || "N/A";
+        const rankVal = val(r, "Rank");
+        const unitVal = val(r, "Posting Unit") || "N/A";
+        const mobileVal = val(r, "Mobile", "Mobile Number");
+        const assignedVal = val(r, "CCTNS Assigned") || "Yes";
+        const cctnsCertVal = val(r, "CCTNS Certified") || "No";
+        const cctnsGradeVal = val(r, "CCTNS Best Grade") || "-";
+        const nlCertVal = val(r, "New Laws Certified") || "No";
+        const nlGradeVal = val(r, "New Laws Best Grade") || "-";
+
+        const cctnsStatus = normalizeGradeStatus(cctnsGradeVal, cctnsCertVal);
+        const nlStatus = normalizeGradeStatus(nlGradeVal, nlCertVal);
+
+        return `
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 transition text-xs space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-semibold text-white">${esc(name)}</span>
+                <span class="block text-[11px] text-slate-400">${esc(rankVal)}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] text-cyan-300 shrink-0">
+                ${esc(pno)}
+              </span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              <span class="text-slate-400">POSTING UNIT:</span> ${esc(unitVal)} 
+              ${mobileVal ? `<span class="text-slate-500 mx-1"></span>` : ""}
+		<div class="text-[11px] text-slate-300">
+              <span>COMMISSIONERATE LUCKNOW</span>
+		</div>
+    </div>
+
+
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80 text-[11px]">
+              <div>
+                <span class="text-slate-400">CCTNS: </span> <span class="text-slate-200">${esc(cctnsCertVal)}</span>
+ 		<span class="text-slate-400 ml-1">Grade: </span><span class="px-1.5 py-0.5 rounded border font-bold ${gradeBadgeClass(cctnsStatus)}">${esc(cctnsGradeVal)}</span>
+              </div>
+              <div>
+                <span class="text-slate-400">NCL: </span> <span class="text-slate-200">${esc(nlCertVal)}</span>
+                <span class="text-slate-400 ml-1">Grade: </span><span class="px-1.5 py-0.5 rounded border font-bold ${gradeBadgeClass(nlStatus)}">${esc(nlGradeVal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
   }
 
-  if (panelId === "panel-cctns-quick") {
-    if (typeof window.populateQuickLookupFilters === "function") window.populateQuickLookupFilters();
-    if (typeof window.renderQuickLookupList === "function") window.renderQuickLookupList();
+  window.copyQuickMobile = function (num, btnEl) {
+    if (!num || !navigator.clipboard) return;
+    navigator.clipboard.writeText(num).then(() => {
+      if (!btnEl) return;
+      const prev = btnEl.textContent;
+      btnEl.textContent = "Copied!";
+      setTimeout(() => { btnEl.textContent = prev; }, 1200);
+    }).catch(() => {});
+  };
+
+window.openSidePanel = function (side, panelId) {
+    document.querySelectorAll(".side-drawer.open").forEach((el) => {
+      if (el.id !== `side-drawer-${side}`) {
+        el.classList.remove("open");
+      }
+    });
+
+    const drawer = document.getElementById(`side-drawer-${side}`);
+    const backdrop = document.getElementById("drawer-backdrop");
+    const titleEl = document.getElementById(`drawer-title-${side}`);
+    if (!drawer) return;
+
+    drawer.querySelectorAll(".drawer-content").forEach((el) => {
+      el.style.display = "none";
+    });
+
+    const activeSection = document.getElementById(panelId);
+    if (activeSection) {
+      activeSection.style.display = "block";
+      if (titleEl) {
+        titleEl.textContent = side === "left" ? "CCTNS TRAINING" : "CCTNS PHONEBOOK";
+      }
+    }
+
+    // 1. CCTNS Training पैनल खुलने पर फ़िल्टर रीसेट करें
+    if (panelId === "panel-left-1") {
+      const searchEl = document.getElementById("trainingQuickSearch");
+      const rankEl = document.getElementById("trainingQuickRank");
+      const unitEl = document.getElementById("trainingQuickUnit");
+      const cctnsGradeEl = document.getElementById("trainingQuickCctnsGrade");
+      const nlGradeEl = document.getElementById("trainingQuickNlGrade");
+
+      if (searchEl) searchEl.value = "";
+      if (rankEl) rankEl.value = "ALL";
+      if (unitEl) unitEl.value = "ALL";
+      if (cctnsGradeEl) cctnsGradeEl.value = "ALL";
+      if (nlGradeEl) nlGradeEl.value = "ALL";
+
+      fetchTrainingDockData(false);
+    }
+
+    // 2. CCTNS Phonebook पैनल खुलने पर फ़िल्टर रीसेट करें
+    if (panelId === "panel-cctns-quick") {
+      const searchEl = document.getElementById("quickLookupSearch");
+      const rankEl = document.getElementById("quickLookupRank");
+      const unitEl = document.getElementById("quickLookupUnit");
+
+      if (searchEl) searchEl.value = "";
+      if (rankEl) rankEl.value = "ALL";
+      if (unitEl) unitEl.value = "ALL";
+
+      populateQuickLookupFilters();
+      renderQuickLookupList();
+    }
+
+    drawer.classList.add("open");
+    if (backdrop) backdrop.classList.add("show");
+    document.body.classList.add("drawer-open");
+  };
+
+  window.populateQuickLookupFilters = populateQuickLookupFilters;
+  window.renderQuickLookupList = renderQuickLookupList;
+  window.populateTrainingDockFilters = populateTrainingDockFilters;
+  window.fetchTrainingDockData = fetchTrainingDockData;
+  window.renderTrainingDockList = renderTrainingDockList;
+// 1. Training Dock के फ़िल्टर रीसेट करने के लिए
+  function resetTrainingDockFilters() {
+    const searchEl = document.getElementById("trainingQuickSearch");
+    const rankEl = document.getElementById("trainingQuickRank");
+    const unitEl = document.getElementById("trainingQuickUnit");
+    const cctnsGradeEl = document.getElementById("trainingQuickCctnsGrade");
+    const nlGradeEl = document.getElementById("trainingQuickNlGrade");
+
+    if (searchEl) searchEl.value = "";
+    if (rankEl) rankEl.value = "ALL";
+    if (unitEl) unitEl.value = "ALL";
+    if (cctnsGradeEl) cctnsGradeEl.value = "ALL";
+    if (nlGradeEl) nlGradeEl.value = "ALL";
+
+    populateTrainingDockFilters();
+    renderTrainingDockList();
   }
 
-  drawer.classList.add("open");
-  if (backdrop) backdrop.classList.add("show");
-  document.body.classList.add("drawer-open");
-};
+  // 2. Phonebook (Quick Lookup) Dock के फ़िल्टर रीसेट करने के लिए
+  function resetQuickLookupFilters() {
+    const searchEl = document.getElementById("quickLookupSearch");
+    const rankEl = document.getElementById("quickLookupRank");
+    const unitEl = document.getElementById("quickLookupUnit");
 
-window.closeSidePanel = function closeSidePanel() {
-  document.querySelectorAll(".side-drawer.open").forEach((el) => {
-    el.classList.remove("open");
-  });
-  const backdrop = document.getElementById("drawer-backdrop");
-  if (backdrop) backdrop.classList.remove("show");
-  document.body.classList.remove("drawer-open");
-};
-window.fetchTrainingDockData = fetchTrainingDockData;
-window.renderTrainingDockList = renderTrainingDockList;
+    if (searchEl) searchEl.value = "";
+    if (rankEl) rankEl.value = "ALL";
+    if (unitEl) unitEl.value = "ALL";
+
+    populateQuickLookupFilters();
+    renderQuickLookupList();
+  }
+
+  // दोनों को ग्लोबल (window) पर उपलब्ध कराएं ताकि HTML बटन से कॉल हो सकें
+  window.resetTrainingDockFilters = resetTrainingDockFilters;
+  window.resetQuickLookupFilters = resetQuickLookupFilters;
+})();
 
 </script>      
 <script>
@@ -4146,31 +4691,32 @@ window.renderTrainingDockList = renderTrainingDockList;
       marqueeEl.textContent = finalText;
     }
 
-    // टेक्स्ट की लंबाई के हिसाब से ऑटोमैटिक स्पीड तय करना (ताकि बहुत तेज या धीमा न चले)
     const textLength = marqueeEl.textContent.length;
     const calculatedDuration = baseSpeed || Math.max(12, Math.round(textLength * 0.22));
 
-    // एनिमेशन रीसेट और अप्लाई करें
     marqueeEl.style.animation = "none";
-    marqueeEl.offsetHeight; // Reflow
+    marqueeEl.offsetHeight;
     marqueeEl.style.animation = `marqueeRTL ${calculatedDuration}s linear infinite`;
   }
 
-  // पेज लोड होने पर उदाहरण के लिए रन करें
   document.addEventListener("DOMContentLoaded", () => {
     const weeklyCourses = [
-      "🔥 इस सप्ताह का कोर्स: Advanced JavaScript & DOM Manipulation",
-      "🎯 अगला लाइव सेशन: शनिवार शाम 7:00 बजे"
+      "किसी भी चैनल को Play करने के लिए उसको Select करें।",
+      "किसी भी चैनल को Search करने के लिए Searchbar का प्रयोग करें"
     ];
 
     updateWeeklyCourseTicker(weeklyCourses);
   });
 </script>
- <img id="robotCursor" src="./robo-hand.png" alt="" />
-    <style>
-      /* Desktop par asli cursor hide karein */
+<img
+  id="robotCursor"
+  src="https://itsirg.github.io/ITSOLUTION/robo-hand.png"
+  alt="Robo Hand Cursor"
+/>
+
+<style>
   @media (pointer: fine) {
-    body, a, button {
+    *, *::before, *::after {
       cursor: none !important;
     }
   }
@@ -4179,64 +4725,419 @@ window.renderTrainingDockList = renderTrainingDockList;
     position: fixed;
     top: 0;
     left: 0;
-    width: 70px;
-    height: auto;
-    pointer-events: none; /* Taaki buttons aur links par click block na ho */
-    z-index: 99999;
-    opacity: 0; /* Shuru mein hidden, move ya touch karte hi dikhega */
-    /* Ungli ki tip ko exact touch/click point par rakhne ke liye offset */
-    transform: translate(-20px, -4px);
-    transition: opacity 0.2s ease, transform 0.08s ease-out;
-    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 2147483647;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.15s ease;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
   }
 
-  /* Tap ya Click karne par halka sa press/tilt animation */
   #robotCursor.active-tap {
-    transform: translate(-20px, -4px) scale(0.9) rotate(-8deg);
-    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.9));
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.95));
   }
-    </style>
-    <script>
-      const cursor = document.getElementById('robotCursor');
-  let hideTimeout;
+</style>
 
-  function moveCursor(x, y) {
-    cursor.style.opacity = '1';
-    cursor.style.left = x + 'px';
-    cursor.style.top = y + 'px';
-  }
+<script>
+  (function () {
+    const roboCursor = document.getElementById("robotCursor");
+    if (!roboCursor) return;
 
-  // --- 1. DESKTOP (Mouse Events) ---
-  document.addEventListener('mousemove', (e) => {
-    moveCursor(e.clientX, e.clientY);
-  });
+    const isFinePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    if (!isFinePointer) {
+      roboCursor.style.display = "none";
+      return;
+    }
 
-  document.addEventListener('mousedown', () => cursor.classList.add('active-tap'));
-  document.addEventListener('mouseup', () => cursor.classList.remove('active-tap'));
+    const fallbackSvg =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <path d="M22 34V14a4 4 0 0 1 8 0v16M30 28V10a4 4 0 0 1 8 0v20M38 30V14a4 4 0 0 1 8 0v20M46 34V20a4 4 0 0 1 8 0v18c0 11-7 18-18 18h-4c-9 0-16-6-18-15l-4-9a3.5 3.5 0 0 1 6.2-3.2L22 34z" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="34" cy="41" r="3" fill="#38bdf8"/>
+        </svg>`
+      );
 
-  // --- 2. MOBILE (Touch Events) ---
-  document.addEventListener('touchstart', (e) => {
-    clearTimeout(hideTimeout);
-    const touch = e.touches[0];
-    moveCursor(touch.clientX, touch.clientY);
-    cursor.classList.add('active-tap');
-  }, { passive: true });
+    roboCursor.addEventListener("error", function onImgError() {
+      roboCursor.removeEventListener("error", onImgError);
+      roboCursor.src = fallbackSvg;
+    });
 
-  document.addEventListener('touchmove', (e) => {
-    clearTimeout(hideTimeout);
-    const touch = e.touches[0];
-    moveCursor(touch.clientX, touch.clientY);
-  }, { passive: true });
+    let mouseX = -100;
+    let mouseY = -100;
+    let isPressed = false;
+    let rafId = null;
 
-  document.addEventListener('touchend', () => {
-    cursor.classList.remove('active-tap');
-    // Ungli hatane ke 0.8 second baad hand fade-out ho jayega taaki screen saaf rahe
-    hideTimeout = setTimeout(() => {
-      cursor.style.opacity = '0';
-    }, 800);
-  }, { passive: true });
-    </script>
-    
+    function renderCursor() {
+      rafId = null;
+      const tapTransform = isPressed ? " scale(0.9) rotate(-8deg)" : "";
+      roboCursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-18px, -4px)${tapTransform}`;
+    }
 
+    function scheduleRender() {
+      if (!rafId) {
+        rafId = requestAnimationFrame(renderCursor);
+      }
+    }
+
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        roboCursor.style.opacity = "1";
+        scheduleRender();
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mousedown", () => {
+      isPressed = true;
+      roboCursor.classList.add("active-tap");
+      scheduleRender();
+    });
+
+    document.addEventListener("mouseup", () => {
+      isPressed = false;
+      roboCursor.classList.remove("active-tap");
+      scheduleRender();
+    });
+
+    document.addEventListener("mouseleave", () => {
+      roboCursor.style.opacity = "0";
+    });
+  })();
+</script>
+<script>
+    const PLAYLIST_FILE = "https://shobbdlko.github.io/INDIANIPTV/playlist.m3u";
+    const ONLY_INDIA_FILTER = true;
+    const PREFERRED_START_INDEX = 11;
+
+    const video = document.getElementById("video");
+    const playlistEl = document.getElementById("playlist");
+    const statusEl = document.getElementById("status");
+    const searchInput = document.getElementById("iptvSearchInput") || document.getElementById("searchInput");
+    const resetChannelBtn = document.getElementById("resetChannelBtn");
+
+    let hls = null;
+    let channels = [];
+    let selectedIndex = -1;
+
+    const INDIA_KEYWORDS = [
+      "india"
+    ];
+
+    const FALLBACK_M3U = `#EXTM3U
+#EXTINF:-1 tvg-country="IN" group-title="India" tvg-name="DD India",DD India
+./dd_india.mp4`;
+
+    function isIndiaChannel(ch) {
+      if (!ONLY_INDIA_FILTER) return true;
+
+      const text = `${ch.country || ""} ${ch.group || ""} ${ch.name || ""} ${ch.url || ""}`.toLowerCase();
+      if (/\b(in|ind)\b/i.test(ch.country || "") || /\b(in|ind)\b/i.test(ch.group || "")) {
+        return true;
+      }
+      return INDIA_KEYWORDS.some((kw) => text.includes(kw));
+    }
+
+    function parseM3U(text) {
+      const lines = text.split(/\r?\n/);
+      const parsed = [];
+      let pending = null;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        if (line.startsWith("#EXTINF:")) {
+          const groupMatch = line.match(/group-title="([^"]*)"/i);
+          const countryMatch = line.match(/tvg-country="([^"]*)"/i);
+          const commaIdx = line.lastIndexOf(",");
+          const title = commaIdx !== -1 ? line.slice(commaIdx + 1).trim() : "Channel";
+          pending = {
+            name: title || "Channel",
+            group: groupMatch ? groupMatch[1] : "India",
+            country: countryMatch ? countryMatch[1] : "",
+            url: ""
+          };
+        } else if (!line.startsWith("#")) {
+          if (pending) {
+            pending.url = line;
+            parsed.push(pending);
+            pending = null;
+          } else {
+            parsed.push({ name: line, group: "India", country: "", url: line });
+          }
+        }
+      }
+
+      return parsed.filter(isIndiaChannel);
+    }
+
+    function tryStartPlayback(channelName) {
+      if (!video) return;
+      const promise = video.play();
+      if (promise && typeof promise.catch === "function") {
+        promise.catch(() => {
+          video.muted = true;
+          video.play().catch(() => {
+            if (statusEl) {
+              statusEl.textContent = `Autoplay रुका — "${channelName}" के लिए प्लेयर पर क्लिक करें।`;
+            }
+          });
+        });
+      }
+    }
+
+    function playChannelByIndex(index) {
+      if (!Array.isArray(channels) || channels.length === 0) return;
+
+      const safeIndex = (index >= 0 && index < channels.length) ? index : 0;
+      selectedIndex = safeIndex;
+      const channel = channels[selectedIndex];
+      const url = channel.url.trim();
+
+      document.querySelectorAll(".channel").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.index) === selectedIndex);
+      });
+
+      if (statusEl) {
+        statusEl.textContent = `Playing: ${channel.name}`;
+      }
+
+      if (hls) {
+        hls.destroy();
+        hls = null;
+      }
+
+      if (url.includes(".m3u8") && window.Hls && window.Hls.isSupported()) {
+        hls = new window.Hls();
+        hls.loadSource(url);
+        hls.attachMedia(video);
+        hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+          tryStartPlayback(channel.name);
+        });
+        hls.on(window.Hls.Events.ERROR, (_, data) => {
+          if (data.fatal && statusEl) {
+            statusEl.textContent = `HLS error (${data.type}).`;
+          }
+        });
+      } else if (video) {
+        video.src = url;
+        tryStartPlayback(channel.name);
+      }
+    }
+
+    function renderPlaylist(filterText = "") {
+      if (!playlistEl) return;
+      const q = filterText.trim().toLowerCase();
+      playlistEl.innerHTML = "";
+
+      const filtered = channels
+        .map((ch, idx) => ({ ch, idx }))
+        .filter(({ ch }) =>
+          !q || ch.name.toLowerCase().includes(q) || ch.group.toLowerCase().includes(q)
+        );
+
+      if (!filtered.length) {
+        playlistEl.innerHTML = `<div class="channel"><span class="channel-name">Channel Not Found</span></div>`;
+        return;
+      }
+
+      filtered.forEach(({ ch, idx }) => {
+        const row = document.createElement("div");
+        row.className = "channel" + (idx === selectedIndex ? " active" : "");
+        row.dataset.index = String(idx);
+        row.innerHTML = `
+          <div>
+            <div class="channel-name">${escapeHtml(ch.name)}</div>
+            <div class="channel-group">${escapeHtml(ch.group)}</div>
+          </div>
+        `;
+        row.addEventListener("click", () => playChannelByIndex(idx));
+        playlistEl.appendChild(row);
+      });
+    }
+
+    function syncSearchState() {
+      const currentQuery = searchInput ? searchInput.value : "";
+      if (resetChannelBtn) {
+        resetChannelBtn.classList.toggle("has-query", currentQuery.trim().length > 0);
+      }
+      renderPlaylist(currentQuery);
+    }
+
+    function resetChannelSearch() {
+      if (!searchInput) return;
+      searchInput.value = "";
+      syncSearchState();
+      searchInput.focus();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadDefaultPlaylist() {
+      if (statusEl) {
+        statusEl.textContent = "Loading Please Wait...";
+      }
+      try {
+        const res = await fetch(PLAYLIST_FILE, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        channels = parseM3U(text);
+        syncSearchState();
+
+        if (channels.length > 0) {
+          playChannelByIndex(PREFERRED_START_INDEX);
+        } else if (statusEl) {
+          statusEl.textContent = "कोई Indian चैनल नहीं मिला";
+        }
+      } catch (err) {
+        channels = parseM3U(FALLBACK_M3U);
+        syncSearchState();
+        if (channels.length > 0) {
+          playChannelByIndex(0);
+          if (statusEl) {
+            statusEl.textContent = `ऑफ़लाइन फ़ॉलबैक लोड हुआ (${err.message}) — लोकल सर्वर या GitHub Pages पर playlist.m3u सीधे पढ़ी जाएगी।`;
+          }
+        } else if (statusEl) {
+          statusEl.textContent = `playlist.m3u लोड नहीं हो सकी (${err.message}).`;
+        }
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", syncSearchState);
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          resetChannelSearch();
+        }
+      });
+    }
+
+    if (resetChannelBtn) {
+      resetChannelBtn.addEventListener("click", resetChannelSearch);
+    }
+
+    loadDefaultPlaylist();
+</script>
+<script>
+  (function () {
+    const GATE_SCRIPT_URL =
+      (typeof SCRIPT_URL !== "undefined" && SCRIPT_URL) ||
+      "https://script.google.com/macros/s/AKfycbyEPYfFNb5KF7FjuY_lho9fPB1gMOZDME-Dr_SPKh9tMXrIssJVmX8GFg7g9b-iyuQnDQ/exec";
+
+    const gateEl = document.getElementById("siteAccessGate");
+    const cardEl = document.getElementById("cyberLoginCard");
+    const formEl = document.getElementById("siteGateForm");
+    const idInput = document.getElementById("gateUserId");
+    const passInput = document.getElementById("gatePassword");
+    const togglePassBtn = document.getElementById("toggleGatePassBtn");
+    const feedbackEl = document.getElementById("gateFeedback");
+    const submitBtn = document.getElementById("gateSubmitBtn");
+    const statusPill = document.getElementById("gateStatusPill");
+
+    if (!gateEl || !formEl) return;
+
+    document.body.classList.add("gate-locked");
+    setTimeout(() => {
+      if (idInput) idInput.focus();
+    }, 120);
+
+    if (togglePassBtn && passInput) {
+      togglePassBtn.addEventListener("click", () => {
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        togglePassBtn.textContent = isHidden ? "Hide" : "Show";
+      });
+    }
+
+    function showGateError(msg) {
+      feedbackEl.style.color = "#fb7185";
+      feedbackEl.textContent = msg;
+      if (cardEl) {
+        cardEl.classList.remove("shake");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("shake");
+      }
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const idVal = (idInput ? idInput.value : "").trim();
+      const passVal = passInput ? passInput.value.trim() : "";
+
+      if (!idVal || !passVal) {
+        showGateError("⚠️ कृपया ID और Password दोनों दर्ज करें।");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.textContent = "⏳ ID और Password जाँचे जा रहे हैं...";
+      feedbackEl.style.color = "#38bdf8";
+      feedbackEl.textContent = "Google Sheet से सत्यापन हो रहा है...";
+
+      try {
+        const res = await fetch(GATE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          body: JSON.stringify({
+            action: "siteLogin",
+            id: idVal,
+            password: passVal
+          })
+        });
+
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("सर्वर से मान्य JSON नहीं मिला (Apps Script Deployment जाँचें)");
+        }
+
+        if (data.status === "success") {
+          const displayUsrname = data.usrname || idVal;
+          feedbackEl.style.color = "#34d399";
+          feedbackEl.textContent = `✅ स्वागत है ${displayUsrname}! Index पेज अनलॉक हो रहा है...`;
+
+          if (statusPill) {
+            statusPill.textContent = "VERIFIED";
+            statusPill.classList.add("verified");
+          }
+
+          sessionStorage.setItem("its_gate_id", data.id || idVal);
+          sessionStorage.setItem("its_gate_usrname", displayUsrname);
+
+          setTimeout(() => {
+            document.body.classList.remove("gate-locked");
+            gateEl.classList.add("unlocked");
+          }, 350);
+        } else {
+          showGateError(`❌ ${data.message || "गलत ID या Password!"}`);
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      } catch (err) {
+        console.error("Login Gate Error:", err);
+        showGateError(`❌ ${err.message || "सर्वर से संपर्क नहीं हो सका।"}`);
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+  })();
+</script>
 </body>
 </html>
